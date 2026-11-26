@@ -17,6 +17,10 @@ NB_PASSAGES = 8
 NB_CANDIDATS = 30
 RRF_K = 60
 
+# Mode de recherche et seuils de refus avant appel (calibrés aux tâches 8 et 11 ; vides = pas de refus avant appel)
+MODE_RECHERCHE = "hybride_reclasse"
+SEUILS: dict[str, float] = {}
+
 # Limites
 TAILLE_MAX_PASSAGE = 2500
 QUESTION_MAX = 1000

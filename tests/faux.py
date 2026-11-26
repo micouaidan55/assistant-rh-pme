@@ -14,9 +14,14 @@ class FauxVectoriseur:
 
     def __init__(self):
         self.types_recus = []
+        self.nb_appels = 0
+        self.derniere_question = None
 
     def vectoriser(self, textes, type_entree):
         self.types_recus.append(type_entree)
+        self.nb_appels += 1
+        if type_entree == "query":
+            self.derniere_question = textes[0]
         sortie = np.zeros((len(textes), DIM))
         for i, t in enumerate(textes):
             for mot in tokeniser(t):
@@ -49,6 +54,10 @@ class FauxClientAnthropic:
         self.appels: list[tuple[str, dict]] = []
         self.messages = _FauxMessages(self, "messages")
         self.beta = _FauxBeta(self)
+
+    @property
+    def nb_appels(self):
+        return len(self.appels)
 
 
 def citation_sr(index, texte_cite, source="s", titre="t"):

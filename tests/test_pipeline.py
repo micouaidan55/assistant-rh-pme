@@ -1,0 +1,125 @@
+import anthropic
+import httpx
+import pytest
+import voyageai.error
+
+from assistant_rh import pipeline
+from assistant_rh.pipeline import Assistant, ServiceIndisponible
+from assistant_rh.recherche.hybride import Recherche
+from assistant_rh.recherche.motscles import IndexMotsCles
+from assistant_rh.recherche.vecteurs import IndexVecteurs
+from assistant_rh.reponse.consigne import MESSAGE_REFUS
+from tests.faux import FauxClientAnthropic, FauxVectoriseur, citation_sr, fausse_reponse
+from tests.test_hybride import FauxReclasseur, _gros_corpus
+
+PASSAGES = _gros_corpus()
+
+
+def _assistant(reponse=None, seuils=None, client=None, vectoriseur=None):
+    fv = vectoriseur or FauxVectoriseur()
+    recherche = Recherche(PASSAGES, IndexMotsCles.construire(PASSAGES), IndexVecteurs.construire(PASSAGES, fv),
+                          fv, FauxReclasseur())
+    if client is None:
+        reponse = reponse or fausse_reponse([("Le congé dure 4 jours.", [citation_sr(0, "mariage")])])
+        client = FauxClientAnthropic(reponse)
+    return Assistant(recherche, client, "claude-opus-5-5", "hybride_reclasse", seuils or {}), client, fv
+
+
+def test_question_vide_pas_d_appel():
+    a, client, fv = _assistant()
+    nb = fv.nb_appels  # appels de la construction de l'index
+    r = a.repondre("   ")
+    assert r.refus and r.raison_refus == "question vide" and r.cout_usd == 0
+    assert client.nb_appels == 0 and fv.nb_appels == nb
+
+
+def test_question_trop_longue_coupee_a_1000():
+    a, _, fv = _assistant()
+    a.repondre("x" * 5000)
+    assert len(fv.derniere_question) == 1000
+
+
+def test_refus_avant_appel_ne_paie_pas_claude():
+    a, client, _ = _assistant(seuils={"reclasseur": 99.0})
+    r = a.repondre("TVA ?")
+    assert r.refus and client.nb_appels == 0 and r.texte == MESSAGE_REFUS
+    assert r.citations == [] and len(r.passages) == 8 and r.cout_usd == 0
+
+
+def test_refus_apres_appel_garde_passages_et_cout():
+    a, client, _ = _assistant(reponse=fausse_reponse([("Je ne sais pas.", [])]))
+    r = a.repondre("mariage ?")
+    assert r.refus and r.texte == MESSAGE_REFUS and r.citations == [] and len(r.passages) == 8 and r.cout_usd > 0
+
+
+def _requete():
+    return httpx.Request("POST", "https://api.anthropic.com/v1/messages")
+
+
+class _ClientEnPanne:
+    nb_appels = 0
+
+    def __init__(self, erreur):
+        self.erreur = erreur
+        self.beta = self
+        self.messages = self
+
+    def create(self, **kw):
+        raise self.erreur
+
+
+def test_panne_anthropic_leve_service_indisponible():
+    err = anthropic.APIConnectionError(request=_requete())
+    a, _, _ = _assistant(client=_ClientEnPanne(err))
+    with pytest.raises(ServiceIndisponible) as e:
+        a.repondre("mariage ?")
+    assert e.value.__cause__ is err
+
+
+def test_erreur_serveur_500_leve_service_indisponible():
+    err = anthropic.InternalServerError("boom", response=httpx.Response(500, request=_requete()), body=None)
+    a, _, _ = _assistant(client=_ClientEnPanne(err))
+    with pytest.raises(ServiceIndisponible):
+        a.repondre("mariage ?")
+
+
+def test_erreur_400_ne_est_pas_avalee():
+    err = anthropic.BadRequestError("mauvaise requête", response=httpx.Response(400, request=_requete()), body=None)
+    a, _, _ = _assistant(client=_ClientEnPanne(err))
+    with pytest.raises(anthropic.BadRequestError):
+        a.repondre("mariage ?")
+
+
+def test_panne_voyage_leve_service_indisponible():
+    class VoyagePanne(FauxVectoriseur):
+        panne = False
+
+        def vectoriser(self, textes, type_entree):
+            if self.panne:
+                raise voyageai.error.RateLimitError("trop de requêtes")
+            return super().vectoriser(textes, type_entree)
+
+    fv = VoyagePanne()
+    a, _, _ = _assistant(vectoriseur=fv)
+    fv.panne = True
+    with pytest.raises(ServiceIndisponible):
+        a.repondre("mariage ?")
+
+
+def test_erreur_de_programmation_remonte():
+    a, _, _ = _assistant(client=_ClientEnPanne(KeyError("bug")))
+    with pytest.raises(KeyError):
+        a.repondre("mariage ?")
+
+
+def test_reponse_complete_porte_cout_duree_modele_et_passages():
+    a, _, _ = _assistant()
+    r = a.repondre("mariage ?")
+    assert not r.refus and len(r.citations) == 1
+    assert r.cout_usd > 0 and r.duree_s >= 0 and r.modele == "claude-opus-5-5" and len(r.passages) == 8
+
+
+def test_charger_assistant_sans_index_leve_une_erreur_claire(tmp_path, monkeypatch):
+    monkeypatch.setattr(pipeline, "INDEX_DIR", tmp_path)
+    with pytest.raises(FileNotFoundError, match="vecteurs.npy"):
+        pipeline.charger_assistant()
