@@ -26,6 +26,9 @@
   référence validée, les articles attendus, la réponse et, pour chaque citation, le texte cité et la phrase de
   la réponse qui s'appuie dessus. Sa consigne rappelle la hiérarchie des normes (L2253-1 à L2253-3, L1321-3,
   planchers d'ordre public) et interdit de la réduire à « le plus favorable l'emporte ».
+- Rattachement des phrases aux citations : le correctif f0918b2 (une citation répétée plus loin garde aussi les
+  phrases suivantes qui s'appuient sur elle) est venu **après** la mesure. « Citations fidèles » a donc été jugé
+  avec l'ancien rattachement, où seul le premier bloc d'une citation répétée lui servait d'appui.
 - Règles de calcul (`evals/metriques.py`, `calculer_metriques`) :
   - **réponse correcte** : sur les 21 questions test qui ne doivent pas être refusées. Un refus ou un « je ne
     peux pas trancher » est faux, sauf sur une référence marquée incertaine (c03), où il est juste ;
@@ -51,13 +54,13 @@
 |---|---|---|---|---|
 | Bon article retrouvé | ≥ 90 % | 76 % ✗ | 76 % ✗ | 76 % ✗ |
 | Réponse correcte | ≥ 85 % | 86 % | 86 % | 57 % ✗ |
-| Citations fidèles | ≥ 95 % | 97 % | 97 % | 95 % ✗ |
+| Citations fidèles | ≥ 95 % | 97 % | 97 % | 94,9 % ✗ |
 | Affirmations sans source | 0 | 23 ✗ | 27 ✗ | 34 ✗ |
 | Refus corrects | ≥ 90 % | 100 % | 100 % | 100 % |
 | Refus à tort | ≤ 5 % | 5 % | 5 % | 33 % ✗ |
 | Conflits bien tranchés | ≥ 80 % | 100 % | 100 % | 60 % ✗ |
-| Coût moyen par question | ≤ 0,03 $ | 0.0394 $ ✗ | 0.0176 $ | 0.0014 $ |
-| Temps moyen | ≤ 10 s | 6.3 s | 3.3 s | 7.0 s |
+| Coût moyen par question | ≤ 0,03 $ | 0,0394 $ ✗ | 0,0176 $ | 0,0014 $ |
+| Temps moyen | ≤ 10 s | 6,3 s | 3,3 s | 7,0 s |
 
 Effectifs sur test : 21 questions comptées pour l'article et la réponse, 6 à refuser, 5 conflits, 21 appels à
 Claude (les 6 autres sont refusées avant l'appel par le seuil). Citations jugées : 65 (Opus), 65 (Sonnet), 39
@@ -77,8 +80,8 @@ Dev (le seuil y a été calibré, et la recherche réglée à la tâche 8) :
 | Refus corrects | ≥ 90 % | 100 % | 100 % | 100 % |
 | Refus à tort | ≤ 5 % | 2 % | 2 % | 22 % ✗ |
 | Conflits bien tranchés | ≥ 80 % | 90 % | 80 % | 50 % ✗ |
-| Coût moyen par question | ≤ 0,03 $ | 0.0390 $ ✗ | 0.0178 $ | 0.0014 $ |
-| Temps moyen | ≤ 10 s | 5.9 s | 3.8 s | 7.0 s |
+| Coût moyen par question | ≤ 0,03 $ | 0,0390 $ ✗ | 0,0178 $ | 0,0014 $ |
+| Temps moyen | ≤ 10 s | 5,9 s | 3,8 s | 7,0 s |
 
 Total des 80 questions :
 
@@ -91,8 +94,8 @@ Total des 80 questions :
 | Refus corrects | ≥ 90 % | 100 % | 100 % | 100 % |
 | Refus à tort | ≤ 5 % | 3 % | 3 % | 26 % ✗ |
 | Conflits bien tranchés | ≥ 80 % | 93 % | 87 % | 53 % ✗ |
-| Coût moyen par question | ≤ 0,03 $ | 0.0391 $ ✗ | 0.0177 $ | 0.0014 $ |
-| Temps moyen | ≤ 10 s | 6.0 s | 3.6 s | 7.0 s |
+| Coût moyen par question | ≤ 0,03 $ | 0,0391 $ ✗ | 0,0177 $ | 0,0014 $ |
+| Temps moyen | ≤ 10 s | 6,0 s | 3,6 s | 7,0 s |
 
 ## Choix du modèle
 

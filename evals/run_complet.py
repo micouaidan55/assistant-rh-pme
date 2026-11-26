@@ -283,9 +283,9 @@ def _fmt(cle, v):
     if cle == "affirmations_sans_source":
         return str(v)
     if cle == "cout_moyen_usd":
-        return f"{v:.4f} $"
+        return f"{v:.4f} $".replace(".", ",")
     if cle == "temps_moyen_s":
-        return f"{v:.1f} s"
+        return f"{v:.1f} s".replace(".", ",")
     return f"{100 * v:.0f} %"
 
 

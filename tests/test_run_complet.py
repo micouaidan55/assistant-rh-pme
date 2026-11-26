@@ -56,3 +56,8 @@ def test_cle_jugement_change_si_la_consigne_du_juge_change(monkeypatch):
     assert run_complet.cle_jugement(_Q(), _reponse()) == avant
     monkeypatch.setattr(juge, "_CONSIGNE", juge._CONSIGNE + " Sois sévère.")
     assert run_complet.cle_jugement(_Q(), _reponse()) != avant
+
+
+def test_rapport_virgule_decimale():
+    assert run_complet._fmt("cout_moyen_usd", 0.0176) == "0,0176 $"
+    assert run_complet._fmt("temps_moyen_s", 3.25) == "3,2 s" or run_complet._fmt("temps_moyen_s", 3.25) == "3,3 s"
