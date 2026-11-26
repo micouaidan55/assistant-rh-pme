@@ -1,0 +1,155 @@
+import json
+from datetime import datetime
+from pathlib import Path
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+from app.exemples import EXEMPLES
+from app.plafond import PARIS
+from assistant_rh.config import PLAFOND_QUESTIONS_JOUR
+from assistant_rh.pipeline import ServiceIndisponible
+from tests.reponses_faites import reponse_conflit, reponse_refus
+
+APP = str(Path(__file__).resolve().parent.parent / "app" / "main.py")
+
+
+class FauxAssistant:
+    def __init__(self, reponse=None, erreur=None):
+        self.reponse = reponse or reponse_conflit()
+        self.erreur = erreur
+        self.questions = []
+
+    def repondre(self, question):
+        self.questions.append(question)
+        if self.erreur:
+            raise self.erreur
+        return self.reponse
+
+
+@pytest.fixture
+def env(tmp_path, monkeypatch):
+    exemples = tmp_path / "exemples.json"
+    reponses = [reponse_conflit(), reponse_conflit(), reponse_refus(), reponse_conflit(), reponse_conflit()]
+    exemples.write_text(json.dumps({"exemples": [{"question": q, "reponse": r.model_dump(mode="json")}
+                                                 for q, r in zip(EXEMPLES, reponses)]}), encoding="utf-8")
+    monkeypatch.setenv("ASSISTANT_RH_EXEMPLES", str(exemples))
+    monkeypatch.setenv("ASSISTANT_RH_COMPTEUR_DIR", str(tmp_path / "compteur"))
+    return tmp_path
+
+
+def _lancer(assistant=None) -> AppTest:
+    at = AppTest.from_file(APP, default_timeout=60)
+    at.session_state["assistant"] = assistant or FauxAssistant()
+    at.run()
+    assert not at.exception, at.exception
+    return at
+
+
+def _textes(at) -> str:
+    morceaux = [e.value for liste in (at.markdown, at.caption, at.warning, at.info, at.error) for e in liste]
+    morceaux += [e.label for e in at.expander]
+    return "\n".join(str(m) for m in morceaux)
+
+
+def _plafond_atteint(tmp_path):
+    jour = datetime.now(PARIS).date().isoformat()
+    (tmp_path / "compteur").mkdir(exist_ok=True)
+    (tmp_path / "compteur" / "compteur.json").write_text(json.dumps({jour: PLAFOND_QUESTIONS_JOUR}))
+
+
+def _bouton(at, debut):
+    return next(b for b in at.button if b.label.startswith(debut))
+
+
+def test_trois_onglets_et_cinq_exemples(env):
+    at = _lancer()
+    assert [t.label for t in at.tabs] == ["Poser une question", "Évaluation", "Coûts"]
+    for q in EXEMPLES:
+        assert any(b.label == q for b in at.button)
+
+
+def test_exemples_servis_sans_appel_meme_plafond_atteint(env):
+    _plafond_atteint(env)
+    faux = FauxAssistant()
+    at = _lancer(faux)
+    for q in EXEMPLES:
+        _bouton(at, q).click().run()
+        assert not at.exception
+    assert faux.questions == []
+    assert "préparée à l'avance" in _textes(at)
+
+
+def test_question_libre_appelle_l_assistant_et_compte(env):
+    faux = FauxAssistant()
+    at = _lancer(faux)
+    at.text_area(key="question").input("Combien de jours pour un Pacs ?")
+    _bouton(at, "Demander").click().run()
+    assert not at.exception
+    assert faux.questions == ["Combien de jours pour un Pacs ?"]
+    compteur = json.loads((env / "compteur" / "compteur.json").read_text())
+    assert list(compteur.values()) == [1]
+    assert "0,018 $" in _textes(at)
+
+
+def test_question_libre_bloquee_quand_plafond_atteint(env):
+    _plafond_atteint(env)
+    faux = FauxAssistant()
+    at = _lancer(faux)
+    at.text_area(key="question").input("Combien de jours pour un Pacs ?")
+    _bouton(at, "Demander").click().run()
+    assert faux.questions == []
+    assert any("limite" in w.value.lower() for w in at.warning)
+
+
+def test_panne_message_simple(env):
+    at = _lancer(FauxAssistant(erreur=ServiceIndisponible("ANTHROPIC_API_KEY absente")))
+    at.text_area(key="question").input("Combien de jours pour un Pacs ?")
+    _bouton(at, "Demander").click().run()
+    assert not at.exception
+    assert any("ne répond pas" in e.value for e in at.error)
+    assert "API_KEY" not in _textes(at)
+
+
+def test_avertissement_et_date_toujours_affiches(env):
+    at = _lancer()
+    assert "pas un conseil juridique" in _textes(at) and "08/11/2026" in _textes(at)
+    _bouton(at, EXEMPLES[0]).click().run()
+    avertissements = [t for t in _textes(at).split("\n") if "pas un conseil juridique" in t]
+    assert len(avertissements) >= 2  # en haut de la page et sous la réponse
+
+
+def test_reponse_numerotee_et_sources_a_droite(env):
+    at = _lancer()
+    _bouton(at, EXEMPLES[0]).click().run()
+    textes = _textes(at)
+    assert "[1]" in textes and "[3]" in textes
+    labels = [e.label for e in at.expander]
+    assert labels[0].startswith("[1]") and labels[2].startswith("[3]")
+    assert any(l.startswith("Autres textes consultés") for l in labels)
+    assert "<mark>" in textes
+    assert "sans-source" in textes
+
+
+def test_document_invente_marque_dans_les_sources(env):
+    at = _lancer()
+    _bouton(at, EXEMPLES[0]).click().run()
+    source_accord = next(e for e in at.expander if e.label.startswith("[1]"))
+    assert "document inventé" in source_accord.label
+    assert "Cabinet dentaire des Tilleuls" in source_accord.label
+
+
+def test_refus_dans_un_encadre_avec_ce_qui_a_ete_cherche(env):
+    at = _lancer()
+    _bouton(at, EXEMPLES[2]).click().run()
+    encadre = "\n".join(w.value for w in at.warning if "pas couvert" in w.value)
+    assert "L3141-3" in encadre and "Article 7" in encadre
+
+
+def test_onglets_evaluation_et_couts_lus_depuis_les_resultats(env):
+    textes = _textes(_lancer())
+    assert "Claude Sonnet 5.5" in textes
+    assert "en attente" in textes  # relecture humaine
+    tableaux = " ".join(df.value.to_csv() for df in _lancer().dataframe)
+    assert "Bon article retrouvé" in tableaux and "76 %" in tableaux
+    assert "0,0176 $" in tableaux

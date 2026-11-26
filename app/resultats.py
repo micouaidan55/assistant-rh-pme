@@ -1,0 +1,135 @@
+"""Chiffres des onglets Évaluation et Coûts, lus dans `evals/resultats/complet_*_tous_*.json` et
+`evals/RESULTATS.md` (rien n'est recopié à la main)."""
+
+import re
+from pathlib import Path
+
+from assistant_rh.config import EFFORT_RETENU, MODELE_RETENU, RACINE
+from evals.metriques import calculer_metriques
+from evals.run_complet import CONFIGS, OBJECTIFS, RESULTATS, lire_resultats, tient
+
+RESULTATS_MD = RACINE / "evals" / "RESULTATS.md"
+ORDRE = ["opus_low", "sonnet_low", "haiku", "opus_medium"]
+NOMS_MODELES = {"claude-opus-5-5": "Claude Opus 5.5", "claude-sonnet-5-5": "Claude Sonnet 5.5",
+                "claude-haiku-5-5": "Claude Haiku 5.5"}
+EFFORTS = {"low": "effort bas", "medium": "effort moyen", "high": "effort haut"}
+
+# Ce que veut dire chaque mesure, sans jargon.
+EXPLICATIONS = {
+    "article_retrouve": "Parmi les textes donnés à Claude, il y a bien tous les articles qui répondent.",
+    "reponse_correcte": "La réponse dit la même chose que la réponse de référence validée par Michael.",
+    "citations_fideles": "Le passage cité dit bien ce que la phrase de la réponse lui fait dire.",
+    "affirmations_sans_source": "Phrases avec un chiffre ou un mot de règle (jours, préavis…) sans citation.",
+    "refus_corrects": "Questions hors de ses textes où l'assistant refuse au lieu d'inventer.",
+    "refus_a_tort": "Questions couvertes par ses textes où l'assistant refuse quand même.",
+    "conflits_bien_tranches": "Loi, convention et accord se contredisent : le bon texte est désigné, pour la bonne raison.",
+    "cout_moyen_usd": "Prix payé à Claude pour une question (le juge n'est pas compté).",
+    "temps_moyen_s": "Temps d'attente, recherche comprise.",
+}
+
+
+def nom_modele(modele: str) -> str:
+    return NOMS_MODELES.get(modele, modele)
+
+
+def nom_config(config: str) -> str:
+    modele, effort = CONFIGS[config]
+    return f"{nom_modele(modele)} ({EFFORTS.get(effort, effort)})"
+
+
+def fichiers(dossier: Path = RESULTATS) -> dict[str, Path]:
+    """Dernier fichier complet sur les 80 questions, par configuration, dans l'ordre d'affichage."""
+    trouves = {}
+    for f in sorted(dossier.glob("complet_*_tous_2*.json")):
+        m = re.fullmatch(r"complet_(.+)_tous_[\d-]+\.json", f.name)
+        if m and m.group(1) in CONFIGS:
+            trouves[m.group(1)] = f
+    return {c: trouves[c] for c in sorted(trouves, key=lambda c: ORDRE.index(c) if c in ORDRE else 99)}
+
+
+def lignes(config: str):
+    _, ls = lire_resultats(fichiers()[config])
+    return ls
+
+
+def mesures(jeu: str = "test") -> dict[str, dict]:
+    return {c: calculer_metriques([l[:3] for l in lignes(c) if jeu == "tous" or l[0].jeu == jeu])
+            for c in fichiers()}
+
+
+def fmt(cle: str, v) -> str:
+    if v is None:
+        return "-"
+    if cle == "affirmations_sans_source":
+        return str(v)
+    if cle == "cout_moyen_usd":
+        return f"{v:.4f} $".replace(".", ",")
+    if cle == "temps_moyen_s":
+        return f"{v:.1f} s".replace(".", ",")
+    return f"{100 * v:.0f} %"
+
+
+def tableau_objectifs(m: dict[str, dict]) -> list[dict]:
+    """Une ligne par mesure : objectif, puis le résultat de chaque configuration (✓ tenu, ✗ manqué)."""
+    rangs = []
+    for cle, nom, objectif in OBJECTIFS:
+        rang = {"Mesure": nom, "Objectif": objectif}
+        for c, mc in m.items():
+            rang[nom_config(c)] = f"{fmt(cle, mc[cle])} {'✓' if tient(cle, mc[cle]) else '✗'}"
+        rang["Ce que ça veut dire"] = EXPLICATIONS[cle]
+        rangs.append(rang)
+    return rangs
+
+
+def objectifs_tenus(mc: dict) -> int:
+    return sum(tient(cle, mc[cle]) for cle, _, _ in OBJECTIFS)
+
+
+def config_retenue() -> str | None:
+    return next((c for c, (mod, eff) in CONFIGS.items() if (mod, eff) == (MODELE_RETENU, EFFORT_RETENU)
+                 and c in fichiers()), None)
+
+
+def pourquoi_retenu(m: dict[str, dict]) -> str:
+    c = config_retenue()
+    if c is None or c not in m:
+        return f"Modèle retenu : {nom_modele(MODELE_RETENU)}."
+    tenus = {k: objectifs_tenus(v) for k, v in m.items()}
+    autres = ", ".join(f"{nom_config(k)} : {n}" for k, n in tenus.items() if k != c)
+    return (f"**Modèle retenu : {nom_config(c)}.** Règle : le moins cher qui tient tous les objectifs, sinon "
+            f"celui qui en tient le plus. Il en tient **{tenus[c]} sur {len(OBJECTIFS)}** sur les questions de test "
+            f"(les autres : {autres}), pour **{fmt('cout_moyen_usd', m[c]['cout_moyen_usd'])}** par question.")
+
+
+def relecture_en_attente(chemin: Path = RESULTATS_MD) -> bool:
+    try:
+        return "en attente de relecture" in chemin.read_text(encoding="utf-8")
+    except OSError:
+        return True
+
+
+def section(titre_commence_par: str, chemin: Path = RESULTATS_MD) -> str:
+    """Texte d'une section de RESULTATS.md (jusqu'au titre suivant de même niveau ou plus haut)."""
+    try:
+        texte = chemin.read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    m = re.search(rf"^(#+) {re.escape(titre_commence_par)}.*?$", texte, re.M)
+    if not m:
+        return ""
+    niveau = len(m.group(1))
+    suite = texte[m.end():]
+    fin = re.search(rf"^#{{1,{niveau}}} ", suite, re.M)
+    return suite[:fin.start() if fin else None].strip()
+
+
+def couts_par_config(m: dict[str, dict]) -> list[dict]:
+    return [{"Configuration": nom_config(c), "Coût moyen par question": fmt("cout_moyen_usd", mc["cout_moyen_usd"]),
+             "Temps moyen": fmt("temps_moyen_s", mc["temps_moyen_s"]), "Questions envoyées à Claude": mc["n_appels"]}
+            for c, mc in m.items()]
+
+
+def couts_par_question(config: str) -> list[dict]:
+    return [{"Question": q.id, "Type": q.type, "Coût ($)": round(r.cout_usd, 4), "Temps (s)": round(r.duree_s, 1),
+             "Refus avant Claude": r.cout_usd == 0}
+            for q, r, _, _ in lignes(config) if q.jeu == "test"]
