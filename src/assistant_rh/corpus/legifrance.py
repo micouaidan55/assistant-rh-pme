@@ -23,6 +23,9 @@ THEMES_CODE_DU_TRAVAIL: dict[str, list[str]] = {
     "arret_maladie": ["L1226-1", "D1226-1:D1226-8"],
     "travail_du_dimanche": ["L3132-3:L3132-3", "L3132-20:L3132-25-6"],
     "accords_de_branche": ["L2253-1:L2253-3"],
+    "reglement_interieur_et_discipline": ["L1311-2", "L1321-1:L1321-6", "L1331-1:L1331-2", "L1332-1:L1332-5"],
+    "accords_petites_entreprises": ["L2232-21:L2232-23"],
+    "entretien_prealable": ["L1232-4"],
 }
 
 # Textes attachés d'une convention retenus (mots du titre, en minuscules). Le texte de base est
@@ -32,6 +35,23 @@ MOTS_TEXTES_ATTACHES = (
     "temps partiel", "temps de travail", "durée du travail", "journée de solidarité",
     "congés", "absences", "période d'essai", "annexe i", "emplois d'", "salaires au 1er janvier 2026",
 )
+
+# Articles d'avenants qui ne font que réécrire un article déjà consolidé dans le texte de base
+# (« Modification de l'article 6.5… », « L'article 6.2 est annulé et remplacé… ») : doublons périmés.
+_REECRITURE_DEBUT = re.compile(
+    r"^\s*(modification de l'article|(la\s+)?nouvelle rédaction|«\s*(article|annexe)\b)", re.IGNORECASE
+)
+_REECRITURE = re.compile(
+    r"\b(est|sont)\s+(annulée?s?|supprimée?s?)\s+et\s+remplacée?s?\b"
+    r"|\b(l'article|l'annexe)\b[^.]{0,120}?\b(est|sont)\s+modifiée?s?\b",
+    re.IGNORECASE,
+)
+
+
+def reecrit_un_article(texte: str) -> bool:
+    """Vrai si un article de texte attaché ne fait que réécrire un autre article (début du texte)."""
+    return bool(_REECRITURE_DEBUT.match(texte) or _REECRITURE.search(texte[:500]))
+
 
 URL_LEGI = "https://www.legifrance.gouv.fr/codes/article_lc/{id}"
 URL_KALI = "https://www.legifrance.gouv.fr/conv_coll/article/{id}"
@@ -155,6 +175,7 @@ def importer_convention(source: Path, idcc: str, date_version: date) -> list[Pas
     ids_passages: set[str] = set()
 
     sans_libelle = 0
+    reecritures: list[str] = []
 
     def parcourir_section(identifiant: str, base: bool, court: str, chemin: tuple) -> None:
         fichier = _fichier(source, "section_ta", identifiant)
@@ -200,6 +221,9 @@ def importer_convention(source: Path, idcc: str, date_version: date) -> list[Pas
         if not texte:
             return
         num = (racine.findtext(".//META_ARTICLE/NUM") or "").strip()
+        if not base and reecrit_un_article(texte):
+            reecritures.append(f"{identifiant} ({court}) : {texte[:60]!r}")
+            return
         rubrique = (racine.findtext(".//META_ARTICLE/TITRE") or "").strip()
         etiquette = libelle(num, rubrique, base, court, chemin)
         if etiquette is None:
@@ -243,6 +267,11 @@ def importer_convention(source: Path, idcc: str, date_version: date) -> list[Pas
                 parcourir_section(lien.get("id"), base, court or idtxt, ())
             elif lien.tag == "LIEN_ART":
                 ajouter_article(lien.get("id"), base, court or idtxt, ())
+    if reecritures:
+        logger.info(
+            "IDCC %s : %d articles d'avenant écartés (réécriture d'un article consolidé) :\n  %s",
+            idcc, len(reecritures), "\n  ".join(reecritures),
+        )
     if sans_libelle:
         logger.info("IDCC %s : %d articles sans numéro ni titre écartés", idcc, sans_libelle)
     return passages

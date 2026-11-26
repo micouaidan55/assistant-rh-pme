@@ -6,6 +6,7 @@ import pytest
 from assistant_rh.corpus.entreprise import importer_document_entreprise
 
 FIX = Path(__file__).parent / "fixtures"
+ENTREPRISE = Path(__file__).parents[1] / "data" / "entreprise"
 D = date(2026, 11, 27)
 
 
@@ -47,3 +48,19 @@ def test_document_sans_article_refuse(tmp_path):
     f.write_text("Document inventé pour la démonstration.\n\nAucun article.\n", encoding="utf-8")
     with pytest.raises(ValueError):
         importer_document_entreprise(f, "accord_entreprise", "Accord", D)
+
+
+def test_titre_de_niveau_2_mal_forme_refuse(tmp_path):
+    f = tmp_path / "mal.md"
+    f.write_text("## Article 1 : Objet\n\nTexte.\n\n## Annexe : barème\n\nTexte.\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        importer_document_entreprise(f, "accord_entreprise", "Accord", D)
+
+
+@pytest.mark.parametrize(
+    ("fichier", "niveau", "nombre"),
+    [("reglement_interieur.md", "reglement_interieur", 12), ("accord_entreprise.md", "accord_entreprise", 10)],
+)
+def test_vrais_documents_articles_contigus(fichier, niveau, nombre):
+    p = importer_document_entreprise(ENTREPRISE / fichier, niveau, "Titre", D)
+    assert [x.article for x in p] == [f"Article {n}" for n in range(1, nombre + 1)]

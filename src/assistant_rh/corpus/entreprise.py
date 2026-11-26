@@ -22,6 +22,9 @@ def importer_document_entreprise(
     if niveau not in CODES_ENTREPRISE:
         raise ValueError(f"Niveau {niveau!r} : seuls {sorted(CODES_ENTREPRISE)} sont des documents d'entreprise")
     contenu = Path(chemin).read_text(encoding="utf-8")
+    for ligne in contenu.splitlines():
+        if ligne.startswith("## ") and not _ENTETE.match(ligne):
+            raise ValueError(f"Titre de niveau 2 hors du format « ## Article N : titre » dans {chemin} : {ligne!r}")
     entetes = list(_ENTETE.finditer(contenu))
     if not entetes:
         raise ValueError(f"Aucun « ## Article N : titre » dans {chemin}")

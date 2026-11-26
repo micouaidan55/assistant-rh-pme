@@ -26,11 +26,15 @@ Dès que le travail effectif atteint 6 heures consécutives, le salarié prend u
 
 Chaque salarié bénéficie d'un repos quotidien d'au moins 12 heures consécutives et d'un repos hebdomadaire d'au moins 24 heures consécutives, auquel s'ajoutent les 12 heures de repos quotidien, incluant le dimanche sauf dimanche de garde ou d'astreinte.
 
+Le non-respect des horaires du planning, des pauses ou des repos peut être sanctionné dans les conditions des articles 11 et 12.
+
 ## Article 3 : Décompte du temps de travail
 
 Les heures de travail effectif sont relevées chaque semaine sur une fiche signée par le salarié et par le praticien titulaire.
 
 Les heures supplémentaires ne peuvent être accomplies qu'à la demande du praticien titulaire ou avec son accord préalable.
+
+Le défaut de remise de la fiche ou une fausse déclaration d'heures peut être sanctionné dans les conditions des articles 11 et 12.
 
 ## Article 4 : Retards
 
@@ -62,6 +66,8 @@ Les demandes de congés payés sont faites par écrit auprès du praticien titul
 
 L'ordre des départs est fixé selon les critères de la convention collective. Sauf cas de force majeure, les dates de départ ne sont pas modifiées dans le mois qui précède le départ.
 
+Un départ en congé sans accord préalable sur les dates peut être sanctionné dans les conditions des articles 11 et 12.
+
 Pour un congé pour événement familial ou une absence pour enfant malade, le salarié prévient le cabinet au plus tôt et remet le justificatif (acte d'état civil, certificat médical). La durée de ces congés est celle prévue par l'accord d'entreprise, la convention collective et la loi.
 
 ## Article 8 : Hygiène
@@ -92,6 +98,8 @@ Les membres de l'équipe, salariés comme praticiens, se doivent un respect mutu
 
 Aucun salarié ne doit subir des agissements répétés de harcèlement moral, des faits de harcèlement sexuel ou des agissements sexistes. Aucun salarié ne peut être sanctionné pour avoir subi, refusé de subir, témoigné de tels agissements ou les avoir relatés. Tout salarié auteur de tels agissements s'expose à une sanction disciplinaire.
 
+Le salarié qui signale ou divulgue, de bonne foi, des informations dans les conditions prévues pour les lanceurs d'alerte par la loi du 9 décembre 2016 bénéficie de la protection prévue par cette loi et ne peut être sanctionné pour ce motif.
+
 ## Article 11 : Sanctions disciplinaires
 
 Tout manquement à la discipline ou au présent règlement peut entraîner, selon sa gravité, l'une des sanctions suivantes :
@@ -102,13 +110,15 @@ Tout manquement à la discipline ou au présent règlement peut entraîner, selo
 4. la rétrogradation ;
 5. le licenciement pour faute, avec ou sans préavis selon la gravité de la faute.
 
+La mutation et la rétrogradation modifient le contrat de travail : elles ne peuvent être imposées qu'avec l'accord du salarié, qui peut les refuser. En cas de refus, le cabinet peut prononcer une autre sanction à la place, après un nouvel entretien.
+
 Aucune amende ni autre sanction pécuniaire ne peut être infligée.
 
 ## Article 12 : Droits de la défense et entrée en vigueur
 
 Aucune sanction ne peut être prise sans que le salarié ait été informé par écrit des griefs retenus contre lui.
 
-Pour toute sanction autre qu'un avertissement, le salarié est convoqué par écrit à un entretien préalable, où il peut se faire assister par une personne de son choix appartenant au personnel du cabinet. La sanction ne peut intervenir moins de deux jours ouvrables ni plus d'un mois après le jour de l'entretien. Elle est motivée et notifiée par écrit.
+Pour toute sanction autre qu'un avertissement, le salarié est convoqué par écrit à un entretien préalable, où il peut se faire assister par une personne de son choix appartenant au personnel du cabinet. Lorsque la sanction envisagée est un licenciement, le cabinet n'ayant pas de représentant du personnel, le salarié peut aussi se faire assister par un conseiller du salarié inscrit sur la liste dressée par l'autorité administrative ; la lettre de convocation l'indique, avec l'adresse où cette liste peut être consultée. La sanction ne peut intervenir moins de deux jours ouvrables ni plus d'un mois après le jour de l'entretien. Elle est motivée et notifiée par écrit.
 
 Aucun fait fautif ne peut donner lieu à lui seul à une procédure disciplinaire au-delà de deux mois à compter du jour où le praticien titulaire en a eu connaissance.
 

@@ -12,7 +12,7 @@ Il complète la convention collective nationale des cabinets dentaires (IDCC 161
 
 ## Article 2 : Rémunération d'embauche des aides dentaires
 
-Pendant leurs douze premiers mois de présence au cabinet, les aides dentaires sont rémunérés au taux horaire de 12,30 euros brut.
+Pendant leurs douze premiers mois de présence au cabinet, les aides dentaires sont rémunérés au taux horaire de 12,10 euros brut.
 
 À l'issue de ces douze mois, ils sont rémunérés au taux de la grille de la convention collective.
 
