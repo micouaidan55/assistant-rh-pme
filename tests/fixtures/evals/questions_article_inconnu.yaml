@@ -1,0 +1,9 @@
+- id: s01
+  type: simple
+  question: Que dit l'article L9999-9 ?
+  reponse_reference: Rien, il n'existe pas.
+  articles_attendus: ["CT:L3142-4", "CT:L9999-9"]
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false

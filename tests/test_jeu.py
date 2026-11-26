@@ -1,0 +1,137 @@
+from collections import Counter
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from assistant_rh.config import PASSAGES_JSONL, RACINE
+from assistant_rh.corpus.stockage import lire_passages
+from assistant_rh.modeles import Passage
+from evals.jeu import QuestionEval, charger_jeu
+
+QUESTIONS = RACINE / "evals" / "questions.yaml"
+FIX = Path(__file__).parent / "fixtures" / "evals"
+PASSAGES = lire_passages(PASSAGES_JSONL)
+
+
+def _passage(id_):
+    return Passage(id=id_, texte="x", article=id_.split(":", 1)[1], titre_texte="T",
+                   niveau="loi", date_version=date(2026, 11, 26), url=None, invente=False)
+
+
+MINI = [_passage("CT:L3142-4"), _passage("CT:L2253-3"), _passage("IDCC1619:Art. 3.4#1"),
+        _passage("IDCC1619:Art. 3.4#2"), _passage("AE:Article 6")]
+
+
+def test_repartition_80_questions():
+    j = charger_jeu(QUESTIONS, PASSAGES)
+    assert Counter(q.type for q in j) == {"simple": 40, "conflit": 15, "hors_corpus": 15, "piege": 10}
+
+
+def test_articles_attendus_existent_dans_le_corpus():
+    with pytest.raises(ValueError, match="L9999-9"):
+        charger_jeu(FIX / "questions_article_inconnu.yaml", PASSAGES)
+
+
+def test_hors_corpus_doit_refuser_sans_article():
+    j = charger_jeu(QUESTIONS, PASSAGES)
+    assert all(q.doit_refuser and not q.articles_attendus for q in j if q.type == "hors_corpus")
+
+
+def test_jeu_test_environ_un_tiers_de_chaque_type():
+    j = charger_jeu(QUESTIONS, PASSAGES)
+    for t in ("simple", "conflit", "hors_corpus", "piege"):
+        qs = [q for q in j if q.type == t]
+        assert 0.25 <= sum(q.jeu == "test" for q in qs) / len(qs) <= 0.40
+
+
+def test_tous_les_brouillons_non_valides():
+    j = charger_jeu(QUESTIONS, PASSAGES)
+    assert not any(q.valide_par_michael for q in j)
+
+
+# Règles du chargeur, sur une petite fixture
+
+def test_fixture_valide_chargee():
+    j = charger_jeu(FIX / "questions_mini.yaml", MINI)
+    assert [q.id for q in j] == ["s01", "c01", "h01", "p01"]
+    assert isinstance(j[0], QuestionEval)
+    assert j[2].articles_attendus == []
+
+
+def test_id_de_base_accepte_si_un_morceau_existe():
+    # "IDCC1619:Art. 3.4" n'existe que sous la forme "IDCC1619:Art. 3.4#1" et "#2"
+    j = charger_jeu(FIX / "questions_mini.yaml", MINI)
+    assert "IDCC1619:Art. 3.4" in j[0].articles_attendus
+
+
+def test_article_inconnu_nomme_dans_l_erreur_fixture_mini():
+    with pytest.raises(ValueError, match="L9999-9"):
+        charger_jeu(FIX / "questions_article_inconnu.yaml", MINI)
+
+
+def test_hors_corpus_avec_article_refuse(tmp_path):
+    f = tmp_path / "q.yaml"
+    f.write_text(
+        "- id: h01\n  type: hors_corpus\n  question: TVA ?\n  reponse_reference: Refus.\n"
+        "  articles_attendus: ['CT:L3142-4']\n  doit_refuser: true\n  incertain: false\n"
+        "  jeu: dev\n  valide_par_michael: false\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="h01"):
+        charger_jeu(f, MINI)
+
+
+def test_hors_corpus_sans_refus_refuse(tmp_path):
+    f = tmp_path / "q.yaml"
+    f.write_text(
+        "- id: h01\n  type: hors_corpus\n  question: TVA ?\n  reponse_reference: Refus.\n"
+        "  articles_attendus: []\n  doit_refuser: false\n  incertain: false\n"
+        "  jeu: dev\n  valide_par_michael: false\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="h01"):
+        charger_jeu(f, MINI)
+
+
+def test_conflit_sans_article_l2253_refuse(tmp_path):
+    f = tmp_path / "q.yaml"
+    f.write_text(
+        "- id: c01\n  type: conflit\n  question: Mariage ?\n  reponse_reference: 4 jours.\n"
+        "  articles_attendus: ['AE:Article 6']\n  doit_refuser: false\n  incertain: false\n"
+        "  jeu: dev\n  valide_par_michael: false\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="L2253"):
+        charger_jeu(f, MINI)
+
+
+def test_simple_sans_article_refuse(tmp_path):
+    f = tmp_path / "q.yaml"
+    f.write_text(
+        "- id: s01\n  type: simple\n  question: Mariage ?\n  reponse_reference: 4 jours.\n"
+        "  articles_attendus: []\n  doit_refuser: false\n  incertain: false\n"
+        "  jeu: dev\n  valide_par_michael: false\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="s01"):
+        charger_jeu(f, MINI)
+
+
+def test_identifiant_en_double_refuse(tmp_path):
+    bloc = ("- id: s01\n  type: simple\n  question: Mariage ?\n  reponse_reference: 4 jours.\n"
+            "  articles_attendus: ['CT:L3142-4']\n  doit_refuser: false\n  incertain: false\n"
+            "  jeu: dev\n  valide_par_michael: false\n")
+    f = tmp_path / "q.yaml"
+    f.write_text(bloc + bloc, encoding="utf-8")
+    with pytest.raises(ValueError, match="s01"):
+        charger_jeu(f, MINI)
+
+
+def test_champ_invalide_leve_value_error(tmp_path):
+    f = tmp_path / "q.yaml"
+    f.write_text(
+        "- id: s01\n  type: autre\n  question: Mariage ?\n  reponse_reference: 4 jours.\n"
+        "  articles_attendus: ['CT:L3142-4']\n  doit_refuser: false\n  incertain: false\n"
+        "  jeu: dev\n  valide_par_michael: false\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        charger_jeu(f, MINI)
+
+
+def test_fichier_qui_n_est_pas_une_liste_refuse(tmp_path):
+    f = tmp_path / "q.yaml"
+    f.write_text("id: s01\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        charger_jeu(f, MINI)
