@@ -45,3 +45,74 @@ morceaux perdus parmi les nombreux passages « temps partiel » voisins.
 | p08 | piege | AE:Article 6, CT:L3142-4, CT:L2253-3 | IDCC1619:Art. 6.4, AE:Article 6, CT:L3142-4, CT:L3142-1, CT:L3141-3, CT:L3141-14, CT:L3141-5-1, CT:L3141-17 |
 | p09 | piege | CT:D3121-24, CT:L3121-30, IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2 | CT:D3121-24, CT:L3121-30, CT:L3121-41, CT:L3121-44, CT:L3121-39, CT:L3121-22, CT:L3121-23, IDCC1619:Temps de travail — 2. Modulation du temps de travail pour les salariés employés à temps plein#1 |
 | p10 | piege | CT:L3132-1, CT:L3132-2, IDCC1619:Art. 6.1#2 | CT:L3132-1, CT:D3121-4, CT:L3121-19, CT:L3121-32, CT:L3121-25, CT:L3121-59, CT:L3131-3, CT:L3121-48 |
+
+## 26/11/2026 : Réglage de la recherche
+
+Jeu **dev uniquement** (41 questions comptées : simple 26, conflit 10, piège 5 ; le jeu test n'a pas été lancé).
+Critère officiel inchangé : **tous** les articles attendus dans les passages donnés à Claude. Indicateur secondaire :
+**au moins un** article attendu. Passages comptés = passages donnés à Claude = les 8 retenus **+ le socle de
+hiérarchie s'il est ajouté** (jusqu'à 12 ; moyenne 11,5 pour la configuration retenue). Chiffres du mode
+`hybride_reclasse` ; détail par mode et par question dans `evals/resultats/recherche_2026-11-26_<essai>.{md,json}`.
+
+| Essai (fichier) | candidats du reclasseur | socle | strict | au moins un |
+|---|---|---|---|---|
+| `base` (départ, = première passe) | fusion RRF 30+30 (≤ 60) | jamais | 56 % (23/41) | 98 % (40/41) |
+| `socle_mixte` | fusion RRF 30+30 | mixte | 76 % (31/41) | 98 % |
+| `socle_toujours` | fusion RRF 30+30 | toujours | 76 % (31/41) | 98 % |
+| `socle_hybride_100` | fusion RRF 50+50 (≤ 100) | mixte | 76 % (31/41) | 98 % |
+| `socle_sens_60` | 60 du sens | mixte | 76 % (31/41) | 98 % |
+| `socle_sens_100` | 100 du sens | mixte | 80 % (33/41) | 98 % |
+| `sens_100_socle_jamais` | 100 du sens | jamais | 61 % (25/41) | 95 % (39/41) |
+| `section_tous_sens_100` ¹ | 100 du sens | mixte | 80 % (33/41) | 98 % |
+| `section_morceaux_sens_100` ¹ | 100 du sens | mixte | 80 % (33/41) | 98 % |
+| `union_100_socle_jamais` | 100 du sens + 10 BM25 | jamais | 61 % (25/41) | 98 % |
+| `union_100_socle_toujours` | 100 du sens + 10 BM25 | toujours | 80 % (33/41) | 98 % |
+| **`retenu`** | **100 du sens + 10 BM25** | **mixte** | **80 % (33/41)** | **98 % (40/41)** |
+
+¹ Essai à la volée (script hors dépôt) : texte reclassé préfixé du chemin de sections KALI (« Titre VI : Durée du
+travail et congés > Congés payés ») pour tous les articles de convention, ou pour les seuls morceaux `#n` ; vecteurs
+inchangés. Aucune question gagnée ni perdue.
+
+Ce qu'on a appris :
+- **Socle de hiérarchie** (Ruling 13 ; L2253-1, -2, -3, L1321-3 ajoutés après les 8, `note_type="socle"`) : +20 points
+  (c03, c04, c07, c08, c11, c15, p06, p08). « mixte » (les 8 mêlent au moins deux niveaux) et « toujours » donnent le
+  même score ; « mixte » est gardé car il n'ajoute rien aux questions d'un seul niveau (moyenne 11,5 passages contre
+  11,9). Le socle ne compte pas pour les seuils de refus (`refus_avant_appel` l'ignore : il n'empêche ni ne déclenche
+  un refus). Effet attendu par construction : ces 4 articles sont exactement ceux que demandent les conflits.
+- **Candidats** : passer de 60 à 100 par la fusion RRF ne change rien ; 100 candidats **du sens seul** gagnent s06
+  (L3141-24) et s36 (L1321-1), +4 points. La fusion RRF coupe la liste du sens à 30 et laisse passer du bruit BM25.
+- **Union** : 100 du sens + les 10 premiers de BM25. Même score strict, mais un article attendu de plus retrouvé
+  (92/104 articles contre 91 ; RI:Article 6 de c13, rang 101 au sens et 1 en BM25, que le reclasseur place premier).
+  Gardé aussi par prudence : une question qui cite un numéro d'article (« L3142-4 ») doit trouver ce passage,
+  ce que le sens seul ne garantit pas.
+- **Morceaux `X#n`** (piste c) : le texte vectorisé et reclassé d'un morceau contient déjà le titre du texte et le
+  numéro d'article parent (`texte_a_vectoriser` : « Convention collective nationale des cabinets dentaires… Art. 6.1
+  … ») ; il manque seulement l'intitulé de section, absent de `Passage`. L'essai ¹ ne gagne rien : **pas de
+  reconstruction des vecteurs ni de BM25**, `Passage` inchangé.
+- Plafond observé : même avec 12 passages reclassés sans socle (simulation sur le cache), 83 % ; les échecs restants
+  sont des articles classés 10e à 55e par le reclasseur.
+
+**Configuration retenue** (`config.py`) : `SOURCE_CANDIDATS = "union"`, `NB_CANDIDATS_RECLASSEMENT = 100`,
+`NB_CANDIDATS_MOTSCLES = 10`, `REGLE_SOCLE = "mixte"`, `SOCLE_HIERARCHIE = [L2253-1, L2253-2, L2253-3, L1321-3]`,
+`MODE_RECHERCHE = "hybride_reclasse"`. **80 % strict, 98 % au moins un : objectif 90 % non atteint.**
+
+Coût Voyage des essais : 2 390 000 jetons de reclassement environ (≈ 0,12 $ au tarif public de rerank-2.5), plus les
+41 questions vectorisées une fois ; les notes du reclasseur sont mises en cache par couple (question, passage) dans
+`evals/.cache/` (hors dépôt). En production, chaque question envoie ~110 passages au reclasseur (~30 000 jetons,
+≈ 0,0015 $) au lieu de ~55.
+
+### Échecs restants (config retenue) : recherche ou référence exigeante ?
+
+| id | manque (rang au reclasseur, 8e note) | cause |
+|---|---|---|
+| s02 | Art. 6.2#1 (10e), RI:Article 7 (17e) | **Recherche** : les deux textes qui répondent sont battus par 8 articles généraux du Code (L3141-*). |
+| s14 | CT:L3121-11 (11e) | **Référence exigeante** : question « simple » qui attend 4 articles ; AE art. 9, Art. 6.1#2 et L2253-3 (socle) sont là. |
+| s20 | CT:L3121-1 (13e ; 7e au sens) | Surtout **référence exigeante** : Art. 6.1#1 et L3121-2 suffisent à répondre ; L3121-1 est un appui. |
+| s21 | Art. 9.1 (Temps partiel) (30e), Art. 6.1#1 (15e) | **Recherche** : 9.1 (minimum de 17 h) est le texte central ; noyé parmi les nombreux articles « temps partiel ». |
+| c10 | Art. 1.6#2 (rang 132 au sens, jamais candidat) | **Référence exigeante** : l'article sert à montrer que la convention *ne* stipule *pas* de verrou ; texte sans lien lexical avec la prime. |
+| c13 | Art. 3.6#1 (33e), CT:L1226-1 (25e ; 4e au sens) | **Recherche** : la règle des 48 heures (convention et loi) est le cœur de la réponse. |
+| p09 | Art. 3 (ARTT) (2)#2 (13e) | Plutôt **référence exigeante** : D3121-24 et L3121-30, qui répondent, sont là. |
+| p10 | CT:L3132-2 (55e), Art. 6.1#2 (31e) | Mixte : L3132-1 (interdiction de 7 jours) est là ; L3132-2 et 6.1#2 sont des appuis. |
+
+Avec une référence plus souple sur s14, s20, c10, p09 (signalé seulement : `evals/questions.yaml` validé par Michael,
+non modifié), le strict passerait à 90 % (37/41). Vrais échecs de recherche : s02, s21, c13 (et p10 en partie).

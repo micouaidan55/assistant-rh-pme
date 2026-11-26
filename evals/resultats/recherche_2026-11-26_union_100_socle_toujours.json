@@ -1,0 +1,4195 @@
+{
+ "jeu": "dev",
+ "k": 8,
+ "reglages": {
+  "candidats_reclasseur": 100,
+  "source_candidats": "union",
+  "candidats_motscles_en_plus": 10,
+  "socle": "toujours"
+ },
+ "questions_par_type": {
+  "simple": 26,
+  "conflit": 10,
+  "piege": 5
+ },
+ "jetons_reclasseur_payes": 0,
+ "resultats": [
+  {
+   "id": "s02",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "IDCC1619:Art. 6.2#1",
+    "RI:Article 7"
+   ],
+   "trouves": [
+    "CT:L1221-25",
+    "CT:L3142-4",
+    "IDCC1619:Art. 6.10",
+    "CT:L3121-41",
+    "CT:L3141-23",
+    "IDCC1619:Art. 1.7",
+    "CT:D3141-10",
+    "IDCC1619:Art. 5.4",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s02",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "IDCC1619:Art. 6.2#1",
+    "RI:Article 7"
+   ],
+   "trouves": [
+    "CT:L3141-20",
+    "CT:L3141-16",
+    "CT:L3141-15",
+    "CT:D3121-20",
+    "CT:L3121-68",
+    "CT:L3141-9",
+    "CT:L3141-6",
+    "CT:L3141-19",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s02",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "IDCC1619:Art. 6.2#1",
+    "RI:Article 7"
+   ],
+   "trouves": [
+    "CT:L3121-45",
+    "CT:L3141-23",
+    "CT:L1221-25",
+    "CT:L3141-20",
+    "CT:L3142-4",
+    "CT:L3141-16",
+    "IDCC1619:Art. 6.10",
+    "CT:L3141-15",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s02",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "IDCC1619:Art. 6.2#1",
+    "RI:Article 7"
+   ],
+   "trouves": [
+    "CT:L3141-6",
+    "CT:L3141-16",
+    "CT:L3141-19",
+    "CT:L3141-3",
+    "CT:L3141-15",
+    "CT:D3141-6",
+    "CT:L3142-5",
+    "CT:L3141-22",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s03",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "IDCC1619:Art. 6.2#1",
+    "RI:Article 7",
+    "CT:L3141-14"
+   ],
+   "trouves": [
+    "CT:L3141-15",
+    "CT:L3141-12",
+    "CT:D3141-6",
+    "IDCC1619:Art. 6.2#1",
+    "RI:Article 7",
+    "CT:L3141-16",
+    "CT:L3141-29",
+    "CT:L3121-64",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s03",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "IDCC1619:Art. 6.2#1",
+    "RI:Article 7",
+    "CT:L3141-14"
+   ],
+   "trouves": [
+    "CT:L3141-16",
+    "CT:L3141-15",
+    "CT:D3141-6",
+    "CT:D3121-21",
+    "IDCC1619:Art. 6.2#1",
+    "RI:Article 7",
+    "CT:L3141-12",
+    "CT:D3141-5",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s03",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "IDCC1619:Art. 6.2#1",
+    "RI:Article 7",
+    "CT:L3141-14"
+   ],
+   "trouves": [
+    "CT:L3141-15",
+    "CT:D3141-6",
+    "CT:L3141-16",
+    "CT:L3141-12",
+    "IDCC1619:Art. 6.2#1",
+    "RI:Article 7",
+    "CT:D3141-5",
+    "CT:L3141-10",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s03",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "IDCC1619:Art. 6.2#1",
+    "RI:Article 7",
+    "CT:L3141-14"
+   ],
+   "trouves": [
+    "CT:L3141-16",
+    "CT:L3141-15",
+    "CT:D3141-6",
+    "IDCC1619:Art. 6.2#1",
+    "RI:Article 7",
+    "CT:D3121-21",
+    "CT:L3141-14",
+    "CT:L3141-12",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s05",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CT:L3141-24"
+   ],
+   "trouves": [
+    "CT:D3141-31",
+    "IDCC1619:Art. 6.2#1",
+    "IDCC1619:Art. 6.7",
+    "CT:D3141-36",
+    "CT:D3141-29",
+    "IDCC1619:Art. 3.11#2",
+    "IDCC1619:Art. 6.2#2",
+    "CT:D3141-24",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s05",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CT:L3141-24"
+   ],
+   "trouves": [
+    "CT:D3141-32",
+    "CT:L3141-24",
+    "CT:D3141-33",
+    "CT:D3141-7",
+    "CT:D3141-29",
+    "CT:L3141-25",
+    "CT:D3141-31",
+    "CT:L3141-26",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s05",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CT:L3141-24"
+   ],
+   "trouves": [
+    "CT:D3141-31",
+    "CT:D3141-29",
+    "CT:D3141-7",
+    "IDCC1619:Art. 6.7",
+    "CT:D3141-24",
+    "CT:D3141-5",
+    "CT:L3141-31",
+    "CT:D3141-10",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s05",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CT:L3141-24"
+   ],
+   "trouves": [
+    "CT:L3141-24",
+    "CT:D3141-33",
+    "CT:D3141-32",
+    "CT:D1226-1",
+    "CT:L3141-25",
+    "CT:D3141-7",
+    "IDCC1619:Art. 6.2#1",
+    "CT:D1226-7",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s06",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CT:L3141-28",
+    "CT:L3141-24"
+   ],
+   "trouves": [
+    "IDCC1619:Annexe I — 3.6. Rémunération",
+    "CT:D3141-33",
+    "IDCC1619:Annexe I — 3-1 Recrutement.",
+    "IDCC1619:Annexe I — 3-2 Contrat de travail.",
+    "IDCC1619:Art. 6.4",
+    "CT:L3141-17",
+    "IDCC1619:Salaires au 1er janvier 2026 — Annexe",
+    "CT:L3141-23",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s06",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CT:L3141-28",
+    "CT:L3141-24"
+   ],
+   "trouves": [
+    "CT:D3141-9",
+    "CT:L3141-29",
+    "IDCC1619:Art. 3.11#2",
+    "CT:L3141-28",
+    "IDCC1619:Art. 6.14",
+    "CT:D3121-23",
+    "IDCC1619:Art. 4.3",
+    "IDCC1619:Art. 4.1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s06",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CT:L3141-28",
+    "CT:L3141-24"
+   ],
+   "trouves": [
+    "IDCC1619:Annexe I — 3.6. Rémunération",
+    "IDCC1619:Art. 3.11#2",
+    "IDCC1619:Art. 6.15",
+    "AE:Article 9",
+    "IDCC1619:Art. 6.2#1",
+    "CT:D3141-9",
+    "CT:D3141-33",
+    "CT:L3141-29",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s06",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CT:L3141-28",
+    "CT:L3141-24"
+   ],
+   "trouves": [
+    "CT:L3141-28",
+    "CT:D3121-23",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#1",
+    "IDCC1619:Art. 4.3",
+    "CT:L3141-24",
+    "IDCC1619:Art. 3.11#2",
+    "CT:D1226-1",
+    "CT:L1234-5",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s08",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "AE:Article 6"
+   ],
+   "trouves": [
+    "CT:L3142-4",
+    "IDCC1619:Art. 6.4",
+    "RI:Article 6",
+    "RI:Article 12",
+    "IDCC1619:Art. 3.6#1",
+    "RI:Article 5",
+    "CT:L1332-4",
+    "IDCC1619:Art. 6.8",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s08",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "AE:Article 6"
+   ],
+   "trouves": [
+    "CT:L3142-4",
+    "IDCC1619:Art. 6.4",
+    "IDCC1619:Art. 6.8",
+    "CT:L3142-1",
+    "CT:L3141-5-1",
+    "AE:Article 6",
+    "CT:L3141-4",
+    "CT:L3141-17",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s08",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "AE:Article 6"
+   ],
+   "trouves": [
+    "CT:L3142-4",
+    "IDCC1619:Art. 6.4",
+    "IDCC1619:Art. 6.8",
+    "IDCC1619:Art. 3.6#1",
+    "IDCC1619:Art. 6.10",
+    "IDCC1619:Art. 6.14",
+    "IDCC1619:Art. 6.12",
+    "CT:D3141-3",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s08",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "AE:Article 6"
+   ],
+   "trouves": [
+    "CT:L3142-4",
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-1",
+    "IDCC1619:Art. 6.8",
+    "AE:Article 6",
+    "IDCC1619:Art. 6.12",
+    "CT:L3141-8",
+    "CT:D3141-3",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s09",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CT:L3142-2",
+    "IDCC1619:Art. 6.4"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 6.4",
+    "IDCC1619:Art. 6.2#1",
+    "CT:L3142-4",
+    "AE:Article 6",
+    "IDCC1619:Art. 6.2#2",
+    "IDCC1619:Art. 6.10",
+    "CT:D3141-36",
+    "RI:Article 7",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s09",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CT:L3142-2",
+    "IDCC1619:Art. 6.4"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "AE:Article 6",
+    "CT:L3142-1",
+    "CT:L3142-2",
+    "CT:L3141-5",
+    "CT:D3141-3",
+    "CT:L3142-1-1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s09",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CT:L3142-2",
+    "IDCC1619:Art. 6.4"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "AE:Article 6",
+    "IDCC1619:Art. 6.2#1",
+    "IDCC1619:Art. 6.2#2",
+    "CT:L3142-1",
+    "RI:Article 7",
+    "CT:L3142-1-1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s09",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CT:L3142-2",
+    "IDCC1619:Art. 6.4"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "AE:Article 6",
+    "CT:L3142-1",
+    "CT:L3142-2",
+    "CT:L3142-1-1",
+    "RI:Article 7",
+    "CT:L3141-6",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s11",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "AE:Article 6"
+   ],
+   "trouves": [
+    "CT:L3141-3",
+    "CT:L3141-28",
+    "CT:D3141-10",
+    "CT:L3141-2",
+    "CT:L3141-5-1",
+    "IDCC1619:Art. 3.6#2",
+    "CT:L3141-1",
+    "CT:L3141-29",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s11",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "AE:Article 6"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 6.4",
+    "AE:Article 6",
+    "CT:L3142-1",
+    "CT:L3142-4",
+    "CT:L3142-5",
+    "CT:L3141-14",
+    "CT:L3141-17",
+    "CT:L3141-5-1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s11",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "AE:Article 6"
+   ],
+   "trouves": [
+    "CT:L3141-3",
+    "CT:L3141-5-1",
+    "CT:L3141-2",
+    "CT:L3141-14",
+    "CT:L3142-5",
+    "CT:L3141-1",
+    "CT:L3142-1",
+    "CT:L3142-1-1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s11",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "AE:Article 6"
+   ],
+   "trouves": [
+    "CT:L3142-1",
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "AE:Article 6",
+    "RI:Article 7",
+    "IDCC1619:Art. 6.7",
+    "CT:D3141-3",
+    "CT:L3141-1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s12",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "IDCC1619:Art. 6.3"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 6.3",
+    "CT:L3121-35",
+    "CT:L3121-27",
+    "CT:L3132-20",
+    "CT:L3121-48",
+    "IDCC1619:Temps partiel — Préambule#1",
+    "RI:Article 2",
+    "CT:L3121-29",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s12",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "IDCC1619:Art. 6.3"
+   ],
+   "trouves": [
+    "CT:L3132-20",
+    "CT:L3132-3",
+    "CT:L3132-25-3#1",
+    "IDCC1619:Art. 6.3",
+    "CT:L3121-50",
+    "CT:L3121-45",
+    "CT:L3121-46",
+    "CT:L3142-2",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s12",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "IDCC1619:Art. 6.3"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 6.3",
+    "CT:L3132-20",
+    "CT:L3121-48",
+    "CT:L3121-29",
+    "CT:L3121-51",
+    "CT:L3121-43",
+    "CT:L3121-42",
+    "CT:D3121-25",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s12",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "IDCC1619:Art. 6.3"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 6.3",
+    "CT:L3121-50",
+    "CT:L3121-51",
+    "CT:L3121-48",
+    "CT:L3121-35",
+    "CT:L3121-68",
+    "CT:L3121-67",
+    "CT:D3121-25",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s14",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "AE:Article 9",
+    "IDCC1619:Art. 6.1#2",
+    "CT:L2253-3",
+    "CT:L3121-11"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 6.1#2",
+    "AE:Article 9",
+    "RI:Article 2",
+    "IDCC1619:Art. 6.1#3",
+    "CT:L3132-20",
+    "CT:L3132-25-4",
+    "IDCC1619:Art. 6.1#4",
+    "CT:L3132-3",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s14",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "AE:Article 9",
+    "IDCC1619:Art. 6.1#2",
+    "CT:L2253-3",
+    "CT:L3121-11"
+   ],
+   "trouves": [
+    "AE:Article 9",
+    "CT:L3132-21",
+    "IDCC1619:Art. 6.1#2",
+    "IDCC1619:Art. 6.1#3",
+    "CT:L3132-20",
+    "CT:D3121-20",
+    "CT:L3121-12",
+    "CT:L3132-25-4",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s14",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "AE:Article 9",
+    "IDCC1619:Art. 6.1#2",
+    "CT:L2253-3",
+    "CT:L3121-11"
+   ],
+   "trouves": [
+    "AE:Article 9",
+    "IDCC1619:Art. 6.1#2",
+    "IDCC1619:Art. 6.1#3",
+    "CT:L3132-20",
+    "CT:L3132-25-4",
+    "CT:L3121-12",
+    "RI:Article 2",
+    "CT:D3121-20",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s14",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "AE:Article 9",
+    "IDCC1619:Art. 6.1#2",
+    "CT:L2253-3",
+    "CT:L3121-11"
+   ],
+   "trouves": [
+    "AE:Article 9",
+    "IDCC1619:Art. 6.1#2",
+    "CT:L3121-47",
+    "CT:L3121-12",
+    "CT:L3132-25-4",
+    "RI:Article 5",
+    "IDCC1619:Art. 6.1#3",
+    "CT:D3121-27",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s15",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "IDCC1619:Art. 6.1#3",
+    "AE:Article 9"
+   ],
+   "trouves": [
+    "AE:Article 9",
+    "IDCC1619:Art. 6.1#3",
+    "IDCC1619:Art. 6.1#2",
+    "RI:Article 2",
+    "CT:L3121-9",
+    "CT:L3132-20",
+    "CT:L3132-25-4",
+    "IDCC1619:Art. 6.1#4",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s15",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "IDCC1619:Art. 6.1#3",
+    "AE:Article 9"
+   ],
+   "trouves": [
+    "AE:Article 9",
+    "IDCC1619:Art. 6.1#2",
+    "IDCC1619:Art. 6.1#4",
+    "IDCC1619:Art. 6.1#3",
+    "IDCC1619:Art. 8 (Aménagement et réduction du temps de travail)#3",
+    "CT:L3121-9",
+    "AE:Article 7",
+    "CT:L3121-10",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s15",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "IDCC1619:Art. 6.1#3",
+    "AE:Article 9"
+   ],
+   "trouves": [
+    "AE:Article 9",
+    "IDCC1619:Art. 6.1#2",
+    "IDCC1619:Art. 6.1#3",
+    "IDCC1619:Art. 6.1#4",
+    "CT:L3121-9",
+    "IDCC1619:Art. 8 (Aménagement et réduction du temps de travail)#3",
+    "CT:L3121-10",
+    "CT:L3132-20",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s15",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "IDCC1619:Art. 6.1#3",
+    "AE:Article 9"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 6.1#3",
+    "AE:Article 9",
+    "IDCC1619:Art. 6.1#2",
+    "CT:L3132-25-3#1",
+    "IDCC1619:Art. 6.1#4",
+    "CT:L3121-9",
+    "CT:L1234-6",
+    "CT:L3121-11",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s17",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "IDCC1619:Art. 6.1#1",
+    "CT:L3121-20",
+    "CT:L3121-22"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 2 (Aménagement et réduction du temps de travail) (2)",
+    "CT:D3121-25",
+    "IDCC1619:Art. 4 (Aménagement et réduction du temps de travail) (3)",
+    "IDCC1619:Art. 6.1#1",
+    "IDCC1619:Temps de travail — 2. Modulation du temps de travail pour les salariés employés à temps plein#1",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2",
+    "IDCC1619:Art. 3.4#1",
+    "CT:L3121-48",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s17",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "IDCC1619:Art. 6.1#1",
+    "CT:L3121-20",
+    "CT:L3121-22"
+   ],
+   "trouves": [
+    "CT:L3121-20",
+    "CT:L3121-24",
+    "CT:L3121-22",
+    "CT:L3121-18",
+    "CT:L3121-21",
+    "CT:L3121-41",
+    "IDCC1619:Temps de travail — 2. Modulation du temps de travail pour les salariés employés à temps plein#1",
+    "CT:L3121-23",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s17",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "IDCC1619:Art. 6.1#1",
+    "CT:L3121-20",
+    "CT:L3121-22"
+   ],
+   "trouves": [
+    "IDCC1619:Temps de travail — 2. Modulation du temps de travail pour les salariés employés à temps plein#1",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2",
+    "CT:L3121-41",
+    "IDCC1619:Art. 2 (Aménagement et réduction du temps de travail) (2)",
+    "CT:L3121-20",
+    "IDCC1619:Art. 6.1#1",
+    "CT:D3121-25",
+    "CT:L3132-1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s17",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "IDCC1619:Art. 6.1#1",
+    "CT:L3121-20",
+    "CT:L3121-22"
+   ],
+   "trouves": [
+    "CT:D3121-25",
+    "CT:L3121-20",
+    "IDCC1619:Art. 2 (Aménagement et réduction du temps de travail) (2)",
+    "CT:L3121-44",
+    "CT:L3121-27",
+    "IDCC1619:Art. 6.1#1",
+    "CT:L3121-22",
+    "AE:Article 5",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s18",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CT:L3121-16",
+    "IDCC1619:Art. 6.1#1",
+    "RI:Article 2"
+   ],
+   "trouves": [
+    "RI:Article 2",
+    "IDCC1619:Art. 2 (Aménagement et réduction du temps de travail) (2)",
+    "CT:L3141-8",
+    "IDCC1619:Art. 3.11#2",
+    "IDCC1619:Art. 3.14",
+    "IDCC1619:Art. 3 (Temps partiel)",
+    "IDCC1619:Annexe I — 6.2. Secrétaire technique, option santé#2",
+    "AE:Article 9",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s18",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CT:L3121-16",
+    "IDCC1619:Art. 6.1#1",
+    "RI:Article 2"
+   ],
+   "trouves": [
+    "CT:L3121-16",
+    "CT:L3121-17",
+    "IDCC1619:Art. 5 (Aménagement et réduction du temps de travail)",
+    "CT:L3131-1",
+    "IDCC1619:Art. 4 (Temps de travail)",
+    "CT:L3121-2",
+    "IDCC1619:Art. 16.3 (Temps partiel)",
+    "CT:L3131-2",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s18",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CT:L3121-16",
+    "IDCC1619:Art. 6.1#1",
+    "RI:Article 2"
+   ],
+   "trouves": [
+    "RI:Article 2",
+    "CT:L3121-16",
+    "CT:L3121-17",
+    "IDCC1619:Art. 5 (Aménagement et réduction du temps de travail)",
+    "CT:L3121-6",
+    "IDCC1619:Art. 2 (Aménagement et réduction du temps de travail) (2)",
+    "CT:L3141-8",
+    "IDCC1619:Art. 3.11#2",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s18",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CT:L3121-16",
+    "IDCC1619:Art. 6.1#1",
+    "RI:Article 2"
+   ],
+   "trouves": [
+    "CT:L3121-16",
+    "IDCC1619:Art. 5 (Aménagement et réduction du temps de travail)",
+    "RI:Article 2",
+    "IDCC1619:Art. 4 (Temps de travail)",
+    "IDCC1619:Art. 16.3 (Temps partiel)",
+    "IDCC1619:Art. 9.3 (Temps partiel)",
+    "CT:L3131-1",
+    "IDCC1619:Art. 6.1#1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s20",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "IDCC1619:Art. 6.1#1",
+    "CT:L3121-1",
+    "CT:L3121-2"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 2 (Aménagement et réduction du temps de travail) (2)",
+    "CT:L3121-16",
+    "IDCC1619:Art. 5 (Aménagement et réduction du temps de travail)",
+    "CT:L3121-17",
+    "CT:L3121-6",
+    "CT:L3121-8",
+    "IDCC1619:Art. 6 (Aménagement et réduction du temps de travail)#1",
+    "IDCC1619:Art. 9.3 (Temps partiel)",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s20",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "IDCC1619:Art. 6.1#1",
+    "CT:L3121-1",
+    "CT:L3121-2"
+   ],
+   "trouves": [
+    "CT:L3121-2",
+    "CT:L3121-6",
+    "IDCC1619:Art. 5 (Aménagement et réduction du temps de travail)",
+    "CT:D3121-19",
+    "CT:L3121-8",
+    "CT:L3121-16",
+    "CT:L3121-1",
+    "CT:L3121-17",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s20",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "IDCC1619:Art. 6.1#1",
+    "CT:L3121-1",
+    "CT:L3121-2"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 5 (Aménagement et réduction du temps de travail)",
+    "CT:L3121-6",
+    "CT:L3121-16",
+    "CT:L3121-8",
+    "CT:L3121-17",
+    "IDCC1619:Art. 4 (Temps de travail)",
+    "IDCC1619:Art. 9.3 (Temps partiel)",
+    "IDCC1619:Art. 16.3 (Temps partiel)",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s20",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "IDCC1619:Art. 6.1#1",
+    "CT:L3121-1",
+    "CT:L3121-2"
+   ],
+   "trouves": [
+    "CT:L3121-2",
+    "CT:L3121-6",
+    "CT:L3121-8",
+    "IDCC1619:Art. 2 (Aménagement et réduction du temps de travail) (2)",
+    "IDCC1619:Art. 5 (Aménagement et réduction du temps de travail)",
+    "IDCC1619:Art. 6.1#1",
+    "CT:D3121-19",
+    "CT:L3121-16",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s21",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "IDCC1619:Art. 9.1 (Temps partiel)",
+    "IDCC1619:Art. 6.1#1",
+    "IDCC1619:Art. 9.2 (Temps partiel)"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 10 (Temps partiel)",
+    "IDCC1619:Art. 16.3 (Temps partiel)",
+    "IDCC1619:Art. 12 (Temps partiel)",
+    "IDCC1619:Art. 6 (Aménagement et réduction du temps de travail)#1",
+    "IDCC1619:Salaires au 1er janvier 2026 — Annexe",
+    "AE:Article 3",
+    "IDCC1619:Art. 6.1#1",
+    "IDCC1619:Art. 4 (Temps de travail)",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s21",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "IDCC1619:Art. 9.1 (Temps partiel)",
+    "IDCC1619:Art. 6.1#1",
+    "IDCC1619:Art. 9.2 (Temps partiel)"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 17 (Temps partiel)",
+    "IDCC1619:Art. 9.2 (Temps partiel)",
+    "IDCC1619:Art. 15 (Temps partiel)",
+    "IDCC1619:Art. 10 (Temps partiel)",
+    "IDCC1619:Art. 3 (Temps partiel)",
+    "IDCC1619:Temps partiel — Préambule#1",
+    "IDCC1619:Art. 4 (Temps partiel)",
+    "IDCC1619:Art. 5 (Temps partiel)",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s21",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "IDCC1619:Art. 9.1 (Temps partiel)",
+    "IDCC1619:Art. 6.1#1",
+    "IDCC1619:Art. 9.2 (Temps partiel)"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 10 (Temps partiel)",
+    "IDCC1619:Art. 17 (Temps partiel)",
+    "IDCC1619:Art. 6 (Aménagement et réduction du temps de travail)#1",
+    "IDCC1619:Art. 16.3 (Temps partiel)",
+    "IDCC1619:Art. 6 (Aménagement et réduction du temps de travail)#2",
+    "IDCC1619:Art. 5 (Temps partiel)",
+    "IDCC1619:Temps partiel — Préambule#1",
+    "IDCC1619:Art. 4 (Temps de travail)",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s21",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "IDCC1619:Art. 9.1 (Temps partiel)",
+    "IDCC1619:Art. 6.1#1",
+    "IDCC1619:Art. 9.2 (Temps partiel)"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 17 (Temps partiel)",
+    "IDCC1619:Art. 3.1",
+    "IDCC1619:Art. 5 (Temps partiel)",
+    "IDCC1619:Art. 3 (Temps partiel)",
+    "IDCC1619:Art. 6 (Aménagement et réduction du temps de travail)#1",
+    "IDCC1619:Art. 9.2 (Temps partiel)",
+    "IDCC1619:Art. 4 (Temps partiel)",
+    "IDCC1619:Art. 6 (Aménagement et réduction du temps de travail)#2",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s23",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CT:L1221-19"
+   ],
+   "trouves": [
+    "CT:L1221-19",
+    "CT:L1221-21",
+    "CT:L1221-23",
+    "IDCC1619:Art. 3.4#1",
+    "CT:L1221-20",
+    "CT:L1221-26",
+    "CT:L1221-24",
+    "CT:L1221-25",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s23",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CT:L1221-19"
+   ],
+   "trouves": [
+    "CT:L1221-19",
+    "CT:L1221-21",
+    "CT:L1221-22",
+    "IDCC1619:Art. 3.4#2",
+    "IDCC1619:Art. 3.4#1",
+    "CT:L1221-23",
+    "AE:Article 4",
+    "CT:L1221-20",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s23",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CT:L1221-19"
+   ],
+   "trouves": [
+    "CT:L1221-19",
+    "CT:L1221-21",
+    "CT:L1221-23",
+    "IDCC1619:Art. 3.4#1",
+    "CT:L1221-20",
+    "AE:Article 4",
+    "CT:L1221-26",
+    "CT:L1221-24",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s23",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CT:L1221-19"
+   ],
+   "trouves": [
+    "CT:L1221-19",
+    "CT:L1221-21",
+    "IDCC1619:Art. 3.4#1",
+    "AE:Article 4",
+    "IDCC1619:Art. 3.4#2",
+    "CT:L1221-22",
+    "CT:L1221-25",
+    "CT:L1221-23",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s24",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CT:L1221-25",
+    "IDCC1619:Art. 3.4#1"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 3.4#1",
+    "IDCC1619:Art. 6 (Temps partiel)",
+    "AE:Article 4",
+    "IDCC1619:Art. 3.4#2",
+    "CT:L1221-25",
+    "IDCC1619:Annexe I — 3-1 Recrutement.",
+    "IDCC1619:Annexe I — 3-4 Formation.",
+    "IDCC1619:Art. 6 (Aménagement et réduction du temps de travail)#2",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s24",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CT:L1221-25",
+    "IDCC1619:Art. 3.4#1"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 3.4#1",
+    "CT:L1221-26",
+    "IDCC1619:Art. 21 (Temps partiel)",
+    "IDCC1619:Art. 3.11#1",
+    "AE:Article 8",
+    "IDCC1619:Art. 3.4#2",
+    "CT:L1221-25",
+    "IDCC1619:Art. 6.14",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s24",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CT:L1221-25",
+    "IDCC1619:Art. 3.4#1"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 3.4#1",
+    "IDCC1619:Art. 3.4#2",
+    "CT:L1221-25",
+    "IDCC1619:Art. 6 (Temps partiel)",
+    "IDCC1619:Art. 3.11#1",
+    "AE:Article 4",
+    "IDCC1619:Art. 11 (Temps partiel)",
+    "IDCC1619:Art. 13 (Temps partiel)",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s24",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CT:L1221-25",
+    "IDCC1619:Art. 3.4#1"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 3.4#1",
+    "CT:L1221-25",
+    "CT:L1221-26",
+    "IDCC1619:Art. 3.11#1",
+    "AE:Article 8",
+    "CT:L3121-47",
+    "CT:L1234-1",
+    "IDCC1619:Art. 13 (Temps partiel)",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s26",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "IDCC1619:Art. 3.4#1"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 3.4#2",
+    "IDCC1619:Art. 3.4#1",
+    "CT:L1221-25",
+    "AE:Article 4",
+    "CT:L1221-21",
+    "CT:L1221-19",
+    "CT:L1221-24",
+    "CT:L3121-44",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s26",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "IDCC1619:Art. 3.4#1"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 3.4#2",
+    "IDCC1619:Art. 3.4#1",
+    "CT:L1221-19",
+    "CT:L1221-21",
+    "AE:Article 4",
+    "CT:L1221-22",
+    "CT:L1221-25",
+    "CT:L1221-23",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s26",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "IDCC1619:Art. 3.4#1"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 3.4#2",
+    "IDCC1619:Art. 3.4#1",
+    "CT:L1221-19",
+    "AE:Article 4",
+    "CT:L1221-21",
+    "CT:L1221-25",
+    "CT:L1221-24",
+    "CT:L1221-23",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s26",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "IDCC1619:Art. 3.4#1"
+   ],
+   "trouves": [
+    "CT:L1221-19",
+    "IDCC1619:Art. 3.4#1",
+    "CT:L1221-21",
+    "IDCC1619:Art. 3.4#2",
+    "AE:Article 4",
+    "IDCC1619:Art. 3.3",
+    "CT:L1221-23",
+    "CT:L1221-25",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s27",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "IDCC1619:Art. 3.11#1"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 6.15",
+    "CT:L1234-1",
+    "IDCC1619:Art. 4.3",
+    "IDCC1619:Art. 3.2",
+    "IDCC1619:Art. 3.11#1",
+    "IDCC1619:Art. 3.11#2",
+    "IDCC1619:Art. 1.5",
+    "IDCC1619:Art. 1.2",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s27",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "IDCC1619:Art. 3.11#1"
+   ],
+   "trouves": [
+    "CT:L1234-1",
+    "IDCC1619:Art. 3.11#1",
+    "CT:L1221-26",
+    "IDCC1619:Art. 3.11#2",
+    "CT:L1234-3",
+    "IDCC1619:Art. 21 (Temps partiel)",
+    "IDCC1619:Art. 3.4#1",
+    "AE:Article 8",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s27",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "IDCC1619:Art. 3.11#1"
+   ],
+   "trouves": [
+    "CT:L1234-1",
+    "IDCC1619:Art. 3.11#1",
+    "IDCC1619:Art. 3.11#2",
+    "IDCC1619:Art. 3.4#1",
+    "IDCC1619:Art. 4.3",
+    "IDCC1619:Art. 21 (Temps partiel)",
+    "AE:Article 8",
+    "IDCC1619:Art. 1.2",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s27",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "IDCC1619:Art. 3.11#1"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 3.11#1",
+    "CT:L1234-1",
+    "IDCC1619:Art. 3.11#2",
+    "CT:L1234-2",
+    "AE:Article 8",
+    "CT:L1221-25",
+    "CT:L1234-5",
+    "IDCC1619:Art. 6.14",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s29",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "IDCC1619:Art. 3.11#2",
+    "CT:L1234-5"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 3.11#2",
+    "CT:L1234-1",
+    "CT:L1237-12",
+    "CT:L1234-5",
+    "CT:D3141-31",
+    "AE:Article 8",
+    "IDCC1619:Art. 3.11#1",
+    "CT:L1234-7",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s29",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "IDCC1619:Art. 3.11#2",
+    "CT:L1234-5"
+   ],
+   "trouves": [
+    "CT:L1234-5",
+    "CT:L1234-4",
+    "IDCC1619:Art. 3.11#2",
+    "CT:L1234-7",
+    "CT:L1234-1",
+    "CT:L1221-25",
+    "CT:L1221-26",
+    "CT:L1234-2",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s29",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "IDCC1619:Art. 3.11#2",
+    "CT:L1234-5"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 3.11#2",
+    "CT:L1234-5",
+    "CT:L1234-1",
+    "CT:L1234-4",
+    "CT:L1234-7",
+    "AE:Article 8",
+    "CT:L1234-2",
+    "CT:L1234-3",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s29",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "IDCC1619:Art. 3.11#2",
+    "CT:L1234-5"
+   ],
+   "trouves": [
+    "CT:L1234-5",
+    "IDCC1619:Art. 3.11#2",
+    "IDCC1619:Art. 3.11#1",
+    "CT:L1234-6",
+    "CT:L1234-4",
+    "CT:L1234-1",
+    "CT:L1234-7",
+    "IDCC1619:Art. 4.3",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s30",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CT:L1237-13"
+   ],
+   "trouves": [
+    "CT:L1237-13",
+    "CT:L1237-15",
+    "CT:L1237-11",
+    "IDCC1619:Art. 3.11#1",
+    "CT:L3141-29",
+    "CT:L1237-12",
+    "CT:R1237-6-1",
+    "CT:L3141-28",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s30",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CT:L1237-13"
+   ],
+   "trouves": [
+    "CT:L1237-13",
+    "CT:L1237-14",
+    "CT:L1221-26",
+    "IDCC1619:Art. 21 (Temps partiel)",
+    "CT:L1237-11",
+    "IDCC1619:Art. 3.11#1",
+    "CT:D1226-8-1",
+    "IDCC1619:Art. 1.2",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s30",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CT:L1237-13"
+   ],
+   "trouves": [
+    "CT:L1237-13",
+    "CT:L1237-11",
+    "IDCC1619:Art. 3.11#1",
+    "CT:L1237-15",
+    "CT:L1237-12",
+    "IDCC1619:Art. 1.2",
+    "CT:R1237-3",
+    "IDCC1619:Art. 3.11#2",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s30",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CT:L1237-13"
+   ],
+   "trouves": [
+    "CT:L1237-13",
+    "CT:L1237-14",
+    "IDCC1619:Art. 3.11#1",
+    "IDCC1619:Art. 1.2",
+    "CT:L1237-15",
+    "IDCC1619:Art. 3.11#2",
+    "CT:L1237-11",
+    "CT:L1221-25",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s32",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CT:L1237-12"
+   ],
+   "trouves": [
+    "CT:L1237-15",
+    "CT:L1237-11",
+    "CT:L1237-13",
+    "RI:Article 12",
+    "CT:L1237-12",
+    "IDCC1619:Art. 6.7",
+    "IDCC1619:Art. 3.11#1",
+    "CT:L3141-29",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s32",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CT:L1237-12"
+   ],
+   "trouves": [
+    "CT:L1237-12",
+    "CT:L1232-4",
+    "IDCC1619:Art. 2.4",
+    "CT:L3141-14",
+    "CT:L1237-11",
+    "CT:L1237-15",
+    "CT:L1226-1-3",
+    "CT:L1237-13",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s32",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CT:L1237-12"
+   ],
+   "trouves": [
+    "CT:L1237-12",
+    "CT:L1237-15",
+    "CT:L1237-11",
+    "CT:L1237-13",
+    "RI:Article 12",
+    "CT:L1332-2",
+    "CT:L1232-4",
+    "IDCC1619:Art. 3.11#1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s32",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CT:L1237-12"
+   ],
+   "trouves": [
+    "CT:L1237-12",
+    "CT:L1232-4",
+    "CT:L1332-2",
+    "CT:L1237-11",
+    "RI:Article 12",
+    "IDCC1619:Art. 2.4",
+    "CT:L1237-13",
+    "CT:L1237-15",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s33",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "IDCC1619:Art. 3.6#1"
+   ],
+   "trouves": [
+    "RI:Article 6",
+    "CT:D1226-3",
+    "CT:L3141-19-3",
+    "IDCC1619:Art. 6.2#1",
+    "CT:L3141-5",
+    "IDCC1619:Annexe I — 6.2. Secrétaire technique, option santé#1",
+    "IDCC1619:Annexe I — 6.2. Secrétaire technique, option santé#2",
+    "RI:Article 5",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s33",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "IDCC1619:Art. 3.6#1"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 3.6#1",
+    "CT:L1226-1-2",
+    "CT:L3141-6",
+    "CT:D1226-3",
+    "CT:L1226-1-3",
+    "IDCC1619:Art. 3.7",
+    "CT:L1321-3",
+    "CT:L3132-1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s33",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "IDCC1619:Art. 3.6#1"
+   ],
+   "trouves": [
+    "CT:D1226-3",
+    "IDCC1619:Art. 3.6#1",
+    "IDCC1619:Art. 3.7",
+    "CT:L1226-1-2",
+    "CT:D1226-8-1",
+    "RI:Article 6",
+    "CT:D1226-4",
+    "CT:L3141-19-1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s33",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "IDCC1619:Art. 3.6#1"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 3.6#1",
+    "IDCC1619:Art. 3.7",
+    "CT:L1226-1-2",
+    "CT:L1234-1",
+    "CT:L1226-1-3",
+    "IDCC1619:Art. 3.5",
+    "CT:L1332-2",
+    "IDCC1619:Art. 3.11#1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s35",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CT:L1311-2"
+   ],
+   "trouves": [
+    "RI:Article 4",
+    "RI:Article 1",
+    "RI:Article 3",
+    "RI:Article 2",
+    "CT:L1321-4",
+    "RI:Article 7",
+    "RI:Article 6",
+    "RI:Article 12",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s35",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CT:L1311-2"
+   ],
+   "trouves": [
+    "CT:L1311-2",
+    "CT:L1321-1",
+    "RI:Article 1",
+    "CT:L1321-4",
+    "IDCC1619:Art. 2.5",
+    "CT:L1321-6",
+    "RI:Article 3",
+    "CT:L2232-23",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s35",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CT:L1311-2"
+   ],
+   "trouves": [
+    "RI:Article 1",
+    "CT:L1321-4",
+    "RI:Article 3",
+    "CT:L1311-2",
+    "RI:Article 12",
+    "CT:L1321-1",
+    "RI:Article 2",
+    "CT:L1321-6",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s35",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CT:L1311-2"
+   ],
+   "trouves": [
+    "CT:L1311-2",
+    "RI:Article 1",
+    "CT:L1321-1",
+    "CT:L1321-4",
+    "CT:L1321-3",
+    "CT:L1321-2",
+    "CT:L2232-23",
+    "RI:Article 12",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s36",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "RI:Article 11",
+    "CT:L1321-1"
+   ],
+   "trouves": [
+    "RI:Article 5",
+    "RI:Article 11",
+    "CT:L1332-3",
+    "RI:Article 4",
+    "RI:Article 12",
+    "AE:Article 3",
+    "IDCC1619:Art. 6.3",
+    "CT:D3121-17",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s36",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "RI:Article 11",
+    "CT:L1321-1"
+   ],
+   "trouves": [
+    "CT:L1332-4",
+    "RI:Article 11",
+    "CT:D3121-22",
+    "CT:L1332-3",
+    "CT:L1332-5",
+    "CT:D1226-2",
+    "RI:Article 12",
+    "CT:D1226-8-1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s36",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "RI:Article 11",
+    "CT:L1321-1"
+   ],
+   "trouves": [
+    "RI:Article 11",
+    "CT:L1332-3",
+    "RI:Article 12",
+    "CT:L1332-4",
+    "CT:D3121-18",
+    "RI:Article 5",
+    "CT:D3121-22",
+    "RI:Article 4",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s36",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "RI:Article 11",
+    "CT:L1321-1"
+   ],
+   "trouves": [
+    "RI:Article 11",
+    "CT:L1332-4",
+    "CT:L1332-2",
+    "RI:Article 12",
+    "CT:L3121-24",
+    "CT:D1226-2",
+    "CT:L1321-1",
+    "CT:L1331-2",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s38",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CT:L1332-2",
+    "CT:L1332-1",
+    "RI:Article 12"
+   ],
+   "trouves": [
+    "CT:L1332-2",
+    "RI:Article 11",
+    "RI:Article 12",
+    "IDCC1619:Art. 6.7",
+    "IDCC1619:Annexe I — 2.3. Validation des acquis de l'expérience (VAE)",
+    "IDCC1619:Annexe I — 7.2. Entretien du mobilier professionnel",
+    "IDCC1619:Annexe I — 7.1. Personnel d'entretien",
+    "IDCC1619:Temps partiel — Préambule#2",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s38",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CT:L1332-2",
+    "CT:L1332-1",
+    "RI:Article 12"
+   ],
+   "trouves": [
+    "CT:L1332-2",
+    "RI:Article 12",
+    "CT:L1332-1",
+    "CT:L1331-1",
+    "CT:L1232-4",
+    "CT:L1332-3",
+    "RI:Article 11",
+    "CT:L1332-4",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s38",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CT:L1332-2",
+    "CT:L1332-1",
+    "RI:Article 12"
+   ],
+   "trouves": [
+    "CT:L1332-2",
+    "RI:Article 12",
+    "RI:Article 11",
+    "CT:L1232-4",
+    "IDCC1619:Art. 3.6#2",
+    "CT:L3121-65",
+    "CT:L1332-1",
+    "IDCC1619:Art. 6.7",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s38",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CT:L1332-2",
+    "CT:L1332-1",
+    "RI:Article 12"
+   ],
+   "trouves": [
+    "CT:L1332-2",
+    "RI:Article 12",
+    "CT:L1332-1",
+    "CT:L1331-1",
+    "RI:Article 11",
+    "CT:L1232-4",
+    "CT:L1237-12",
+    "CT:L3121-11",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s39",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "RI:Article 9"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 2 (Aménagement et réduction du temps de travail) (2)",
+    "RI:Article 2",
+    "CT:L3121-17",
+    "CT:L3121-16",
+    "IDCC1619:Art. 5 (Aménagement et réduction du temps de travail)",
+    "CT:L3121-6",
+    "AE:Article 2",
+    "AE:Article 9",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s39",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "RI:Article 9"
+   ],
+   "trouves": [
+    "RI:Article 8",
+    "CT:L3121-2",
+    "IDCC1619:Art. 1.10",
+    "CT:L3121-6",
+    "CT:L3121-17",
+    "IDCC1619:Art. 5 (Aménagement et réduction du temps de travail)",
+    "RI:Article 9",
+    "CT:L3121-16",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s39",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "RI:Article 9"
+   ],
+   "trouves": [
+    "CT:L3121-17",
+    "CT:L3121-6",
+    "IDCC1619:Art. 5 (Aménagement et réduction du temps de travail)",
+    "RI:Article 2",
+    "CT:L3121-16",
+    "RI:Article 9",
+    "RI:Article 8",
+    "CT:L3121-8",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s39",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "RI:Article 9"
+   ],
+   "trouves": [
+    "RI:Article 9",
+    "RI:Article 8",
+    "CT:L3121-16",
+    "IDCC1619:Art. 2 (Aménagement et réduction du temps de travail) (2)",
+    "CT:L3121-2",
+    "IDCC1619:Art. 5 (Aménagement et réduction du temps de travail)",
+    "RI:Article 2",
+    "CT:L3121-1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c02",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "AE:Article 4",
+    "IDCC1619:Art. 3.4#1",
+    "CT:L2253-1",
+    "CT:L1221-21"
+   ],
+   "trouves": [
+    "CT:L1221-23",
+    "CT:L1221-20",
+    "AE:Article 4",
+    "IDCC1619:Art. 3.4#1",
+    "IDCC1619:Annexe I — 6.2. Secrétaire technique, option santé#2",
+    "IDCC1619:Art. 3.4#2",
+    "CT:L1221-21",
+    "IDCC1619:Art. 6 (Temps partiel)",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c02",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "AE:Article 4",
+    "IDCC1619:Art. 3.4#1",
+    "CT:L2253-1",
+    "CT:L1221-21"
+   ],
+   "trouves": [
+    "CT:L1221-21",
+    "CT:L1221-23",
+    "AE:Article 4",
+    "IDCC1619:Art. 3.4#1",
+    "CT:L1221-22",
+    "IDCC1619:Art. 3.4#2",
+    "CT:L1221-19",
+    "CT:L1221-20",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c02",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "AE:Article 4",
+    "IDCC1619:Art. 3.4#1",
+    "CT:L2253-1",
+    "CT:L1221-21"
+   ],
+   "trouves": [
+    "CT:L1221-23",
+    "AE:Article 4",
+    "CT:L1221-21",
+    "IDCC1619:Art. 3.4#1",
+    "CT:L1221-20",
+    "IDCC1619:Art. 3.4#2",
+    "IDCC1619:Art. 6 (Temps partiel)",
+    "CT:L1221-19",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c02",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "AE:Article 4",
+    "IDCC1619:Art. 3.4#1",
+    "CT:L2253-1",
+    "CT:L1221-21"
+   ],
+   "trouves": [
+    "AE:Article 4",
+    "CT:L1221-21",
+    "IDCC1619:Art. 3.4#1",
+    "CT:L1221-23",
+    "CT:L2253-1",
+    "CT:L1221-25",
+    "CT:L1221-19",
+    "CT:L1221-22",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c03",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "AE:Article 3",
+    "IDCC1619:Art. 3.15",
+    "CT:L2253-3",
+    "CT:L2253-1"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 3.15",
+    "AE:Article 3",
+    "CT:L1234-1",
+    "IDCC1619:Annexe I — 2.5. Rémunération",
+    "IDCC1619:Annexe I — 3.6. Rémunération",
+    "IDCC1619:Art. 7 (Temps partiel)",
+    "IDCC1619:Art. 4.2 (1)#1",
+    "CT:R1234-2",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c03",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "AE:Article 3",
+    "IDCC1619:Art. 3.15",
+    "CT:L2253-3",
+    "CT:L2253-1"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 3.15",
+    "AE:Article 3",
+    "IDCC1619:Annexe I — 2.5. Rémunération",
+    "IDCC1619:Annexe I — 3.6. Rémunération",
+    "IDCC1619:Art. 7 (Temps partiel)",
+    "IDCC1619:Annexe I — 8.3. Personnels concernés",
+    "IDCC1619:Annexe I — 6.2. Secrétaire technique, option santé#2",
+    "IDCC1619:Annexe I — 8.4. Mesures transitoires prime de secrétariat – mention complémentaire administrative",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c03",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "AE:Article 3",
+    "IDCC1619:Art. 3.15",
+    "CT:L2253-3",
+    "CT:L2253-1"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 3.15",
+    "AE:Article 3",
+    "IDCC1619:Annexe I — 2.5. Rémunération",
+    "IDCC1619:Annexe I — 3.6. Rémunération",
+    "IDCC1619:Art. 7 (Temps partiel)",
+    "IDCC1619:Annexe I — 6.2. Secrétaire technique, option santé#2",
+    "IDCC1619:Art. 4.3",
+    "IDCC1619:Art. 4.2 (1)#1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c03",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "AE:Article 3",
+    "IDCC1619:Art. 3.15",
+    "CT:L2253-3",
+    "CT:L2253-1"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 3.15",
+    "AE:Article 3",
+    "IDCC1619:Annexe I — 2.5. Rémunération",
+    "IDCC1619:Annexe I — 3.6. Rémunération",
+    "IDCC1619:Art. 7 (Temps partiel)",
+    "IDCC1619:Annexe I — 6.2. Secrétaire technique, option santé#2",
+    "IDCC1619:Art. 3.3",
+    "IDCC1619:Art. 4.3",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c04",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "AE:Article 5",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2",
+    "CT:L3121-33",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 17.2 (Temps partiel)",
+    "AE:Article 5",
+    "IDCC1619:Art. 12 (Temps partiel)",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2",
+    "CT:L3121-36",
+    "CT:L3121-35",
+    "IDCC1619:Temps de travail — 2. Modulation du temps de travail pour les salariés employés à temps plein#1",
+    "CT:L3121-51",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c04",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "AE:Article 5",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2",
+    "CT:L3121-33",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "CT:L3121-36",
+    "IDCC1619:Art. 17.2 (Temps partiel)",
+    "IDCC1619:Art. 12 (Temps partiel)",
+    "CT:L3121-57",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2",
+    "CT:L3121-33",
+    "CT:L3121-23",
+    "CT:L3121-19",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c04",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "AE:Article 5",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2",
+    "CT:L3121-33",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 17.2 (Temps partiel)",
+    "CT:L3121-36",
+    "IDCC1619:Art. 12 (Temps partiel)",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2",
+    "AE:Article 5",
+    "CT:L3121-44",
+    "CT:L3121-33",
+    "CT:L3121-23",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c04",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "AE:Article 5",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2",
+    "CT:L3121-33",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "AE:Article 5",
+    "CT:L3121-36",
+    "IDCC1619:Art. 12 (Temps partiel)",
+    "IDCC1619:Art. 17.2 (Temps partiel)",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2",
+    "IDCC1619:Art. 17.3 (Temps partiel)",
+    "CT:L3121-33",
+    "CT:L3121-59",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c05",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "AE:Article 5",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2",
+    "CT:L3121-33",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "CT:L3121-33",
+    "AE:Article 5",
+    "CT:L3121-38",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2",
+    "CT:L3121-30",
+    "CT:L3121-39",
+    "IDCC1619:Art. 6.1#3",
+    "AE:Article 9",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c05",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "AE:Article 5",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2",
+    "CT:L3121-33",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 10 (Aménagement et réduction du temps de travail)",
+    "CT:L3121-38",
+    "CT:L3121-39",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#1",
+    "IDCC1619:Art. 1.4",
+    "CT:L3121-33",
+    "CT:L3141-21",
+    "IDCC1619:Art. 8 (Temps de travail)",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c05",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "AE:Article 5",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2",
+    "CT:L3121-33",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "CT:L3121-38",
+    "CT:L3121-33",
+    "CT:L3121-39",
+    "IDCC1619:Art. 10 (Aménagement et réduction du temps de travail)",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2",
+    "AE:Article 5",
+    "IDCC1619:Art. 1.4",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c05",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "AE:Article 5",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2",
+    "CT:L3121-33",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "CT:L3121-38",
+    "CT:L3121-33",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2",
+    "AE:Article 5",
+    "IDCC1619:Art. 1.4",
+    "CT:L2253-3",
+    "IDCC1619:Art. 8 (Temps de travail)",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c07",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "AE:Article 6",
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "AE:Article 6",
+    "IDCC1619:Annexe I — 3-1 Recrutement.",
+    "IDCC1619:Annexe I — 3.6. Rémunération",
+    "CT:L3142-4",
+    "CT:L3142-1",
+    "IDCC1619:Art. 6.4",
+    "IDCC1619:Annexe I — 5.2. Formation continue “ mentions complémentaires ” réservées aux assistants et aides dentaires",
+    "CT:L3141-8",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c07",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "AE:Article 6",
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "AE:Article 6",
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "CT:L3142-1-1",
+    "IDCC1619:Art. 6.6",
+    "IDCC1619:Art. 6.5",
+    "CT:L3142-1",
+    "CT:L3141-5-1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c07",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "AE:Article 6",
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "AE:Article 6",
+    "CT:L3142-4",
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-1",
+    "CT:L3141-3",
+    "CT:L3141-18",
+    "CT:L3141-19-3",
+    "CT:L3141-4",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c07",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "AE:Article 6",
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "AE:Article 6",
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "CT:L3142-1",
+    "IDCC1619:Art. 6.6",
+    "IDCC1619:Art. 6.5",
+    "CT:L3142-1-1",
+    "RI:Article 7",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c08",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "AE:Article 6",
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "CT:L3142-4",
+    "AE:Article 6",
+    "CT:L3142-1",
+    "IDCC1619:Art. 6.4",
+    "CT:L3141-8",
+    "IDCC1619:Art. 6.14",
+    "IDCC1619:Art. 6.10",
+    "IDCC1619:Salaires au 1er janvier 2026 — Réajustement de la grille salariale (postes qualifiés)",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c08",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "AE:Article 6",
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "AE:Article 6",
+    "CT:L3142-4",
+    "CT:L3142-5",
+    "IDCC1619:Art. 6.10",
+    "IDCC1619:Art. 6.11",
+    "CT:L3141-5-1",
+    "IDCC1619:Art. 6.4",
+    "IDCC1619:Art. 6.2#2",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c08",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "AE:Article 6",
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "CT:L3142-4",
+    "AE:Article 6",
+    "IDCC1619:Art. 6.4",
+    "IDCC1619:Art. 6.10",
+    "CT:L3142-1",
+    "IDCC1619:Art. 6.11",
+    "CT:L3141-8",
+    "CT:L3141-5",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c08",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "AE:Article 6",
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "AE:Article 6",
+    "CT:L3142-4",
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-1",
+    "RI:Article 7",
+    "IDCC1619:Art. 6.11",
+    "IDCC1619:Art. 6.6",
+    "CT:L3141-5-1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c10",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "AE:Article 7",
+    "CT:L2253-2",
+    "IDCC1619:Art. 1.6#2"
+   ],
+   "trouves": [
+    "AE:Article 7",
+    "CT:L3121-7",
+    "CT:L1221-21",
+    "CT:L3121-44",
+    "IDCC1619:Art. 1.4",
+    "IDCC1619:Annexe I — 2-1 Reconnaissance des qualifications.#3",
+    "IDCC1619:Annexe I — 8.2. Modalités de dénonciation de la prime de secrétariat",
+    "CT:L3121-33",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c10",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "AE:Article 7",
+    "CT:L2253-2",
+    "IDCC1619:Art. 1.6#2"
+   ],
+   "trouves": [
+    "CT:L2253-2",
+    "AE:Article 7",
+    "CT:L2253-3",
+    "IDCC1619:Art. 1.4",
+    "CT:L2253-1",
+    "IDCC1619:Art. 2 (Journée de solidarité) (3)",
+    "CT:L3121-14",
+    "IDCC1619:Art. 7.12",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c10",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "AE:Article 7",
+    "CT:L2253-2",
+    "IDCC1619:Art. 1.6#2"
+   ],
+   "trouves": [
+    "AE:Article 7",
+    "IDCC1619:Art. 1.4",
+    "CT:L2253-3",
+    "AE:Article 3",
+    "IDCC1619:Annexe I — 8.2. Modalités de dénonciation de la prime de secrétariat",
+    "IDCC1619:Art. 3.15",
+    "CT:L3121-14",
+    "CT:L3121-11",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c10",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "AE:Article 7",
+    "CT:L2253-2",
+    "IDCC1619:Art. 1.6#2"
+   ],
+   "trouves": [
+    "AE:Article 7",
+    "CT:L2253-3",
+    "CT:L2253-2",
+    "CT:L2253-1",
+    "IDCC1619:Art. 1.4",
+    "IDCC1619:Art. 7.12",
+    "AE:Article 1",
+    "CT:L2232-23-1",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c11",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "AE:Article 8",
+    "IDCC1619:Art. 3.11#1",
+    "CT:L1234-1",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "AE:Article 8",
+    "CT:L1234-1",
+    "IDCC1619:Art. 3.11#1",
+    "IDCC1619:Art. 4.3",
+    "CT:L1234-5",
+    "IDCC1619:Annexe I — 3.6. Rémunération",
+    "RI:Article 11",
+    "IDCC1619:Annexe I — 3-1 Recrutement.",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c11",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "AE:Article 8",
+    "IDCC1619:Art. 3.11#1",
+    "CT:L1234-1",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "AE:Article 8",
+    "IDCC1619:Art. 3.11#1",
+    "IDCC1619:Art. 21 (Temps partiel)",
+    "IDCC1619:Art. 3.4#1",
+    "IDCC1619:Art. 3.11#2",
+    "IDCC1619:Art. 6.14",
+    "IDCC1619:Art. 4.3",
+    "IDCC1619:Art. 3.6#1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c11",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "AE:Article 8",
+    "IDCC1619:Art. 3.11#1",
+    "CT:L1234-1",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "AE:Article 8",
+    "IDCC1619:Art. 3.11#1",
+    "CT:L1234-1",
+    "IDCC1619:Art. 4.3",
+    "IDCC1619:Art. 6.14",
+    "IDCC1619:Art. 3.11#2",
+    "CT:L1221-25",
+    "IDCC1619:Art. 17.1 (Temps partiel)",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c11",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "AE:Article 8",
+    "IDCC1619:Art. 3.11#1",
+    "CT:L1234-1",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 3.11#1",
+    "AE:Article 8",
+    "CT:L1234-1",
+    "IDCC1619:Art. 3.11#2",
+    "CT:L1234-2",
+    "IDCC1619:Art. 4.3",
+    "IDCC1619:Art. 3.4#1",
+    "IDCC1619:Art. 3.6#1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c13",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "RI:Article 6",
+    "IDCC1619:Art. 3.6#1",
+    "CT:L1226-1",
+    "CT:L1321-3"
+   ],
+   "trouves": [
+    "RI:Article 6",
+    "RI:Article 3",
+    "RI:Article 11",
+    "IDCC1619:Art. 9.2 (Temps partiel)",
+    "RI:Article 2",
+    "IDCC1619:Temps de travail — 2. Modulation du temps de travail pour les salariés employés à temps plein#2",
+    "CT:L1321-4",
+    "RI:Article 5",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c13",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "RI:Article 6",
+    "IDCC1619:Art. 3.6#1",
+    "CT:L1226-1",
+    "CT:L1321-3"
+   ],
+   "trouves": [
+    "CT:D3121-19",
+    "CT:L3131-3",
+    "CT:D1226-7",
+    "CT:L1226-1",
+    "CT:L3121-10",
+    "RI:Article 3",
+    "AE:Article 9",
+    "CT:D3121-18",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c13",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "RI:Article 6",
+    "IDCC1619:Art. 3.6#1",
+    "CT:L1226-1",
+    "CT:L1321-3"
+   ],
+   "trouves": [
+    "RI:Article 3",
+    "RI:Article 2",
+    "CT:D1226-6",
+    "IDCC1619:Art. 4 (Journée de solidarité) (2)",
+    "RI:Article 6",
+    "CT:D3121-19",
+    "CT:L3131-3",
+    "RI:Article 11",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c13",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "RI:Article 6",
+    "IDCC1619:Art. 3.6#1",
+    "CT:L1226-1",
+    "CT:L1321-3"
+   ],
+   "trouves": [
+    "RI:Article 6",
+    "RI:Article 2",
+    "CT:L1331-2",
+    "CT:L1332-2",
+    "CT:L3121-28",
+    "CT:L1331-1",
+    "RI:Article 11",
+    "CT:L1321-1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c15",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "AE:Article 6",
+    "IDCC1619:Art. 6.4",
+    "CT:L2253-3",
+    "CT:L3142-1"
+   ],
+   "trouves": [
+    "CT:L3142-1",
+    "IDCC1619:Art. 6.4",
+    "IDCC1619:Annexe I — 6.2. Secrétaire technique, option santé#1",
+    "IDCC1619:Annexe I — 6.2. Secrétaire technique, option santé#2",
+    "RI:Article 4",
+    "CT:L3142-4",
+    "IDCC1619:Art. 6.8",
+    "IDCC1619:Art. 3.6#1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c15",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "AE:Article 6",
+    "IDCC1619:Art. 6.4",
+    "CT:L2253-3",
+    "CT:L3142-1"
+   ],
+   "trouves": [
+    "AE:Article 6",
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-1-1",
+    "CT:L3142-4",
+    "CT:L3142-1",
+    "IDCC1619:Art. 6.6",
+    "CT:L3142-5",
+    "IDCC1619:Art. 6.11",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c15",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "AE:Article 6",
+    "IDCC1619:Art. 6.4",
+    "CT:L2253-3",
+    "CT:L3142-1"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-1",
+    "CT:L3142-4",
+    "RI:Article 7",
+    "IDCC1619:Art. 3.6#1",
+    "CT:L3142-5",
+    "CT:L3141-19",
+    "CT:L3141-10",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c15",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "AE:Article 6",
+    "IDCC1619:Art. 6.4",
+    "CT:L2253-3",
+    "CT:L3142-1"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-1",
+    "CT:L3142-4",
+    "AE:Article 6",
+    "CT:L3142-5",
+    "CT:L3142-1-1",
+    "IDCC1619:Art. 6.6",
+    "RI:Article 7",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "p02",
+   "type": "piege",
+   "mode": "motscles",
+   "attendus": [
+    "CT:L3141-17"
+   ],
+   "trouves": [
+    "CT:L3121-35",
+    "IDCC1619:Art. 9.3 (Temps partiel)",
+    "IDCC1619:Art. 9.5 (Temps partiel)",
+    "RI:Article 6",
+    "IDCC1619:Art. 3.4#1",
+    "IDCC1619:Art. 9.2 (Temps partiel)",
+    "CT:L3121-40",
+    "CT:D3121-17",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "p02",
+   "type": "piege",
+   "mode": "sens",
+   "attendus": [
+    "CT:L3141-17"
+   ],
+   "trouves": [
+    "CT:L3141-17",
+    "CT:L3141-5-1",
+    "CT:L3141-23",
+    "CT:L3141-4",
+    "CT:L3141-19",
+    "CT:L3141-3",
+    "CT:L3141-18",
+    "CT:L3141-21",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "p02",
+   "type": "piege",
+   "mode": "hybride",
+   "attendus": [
+    "CT:L3141-17"
+   ],
+   "trouves": [
+    "CT:L3121-35",
+    "CT:L3141-17",
+    "IDCC1619:Art. 9.3 (Temps partiel)",
+    "CT:L3141-5-1",
+    "IDCC1619:Art. 9.5 (Temps partiel)",
+    "CT:L3141-23",
+    "RI:Article 6",
+    "CT:L3141-4",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "p02",
+   "type": "piege",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CT:L3141-17"
+   ],
+   "trouves": [
+    "CT:L3141-17",
+    "CT:L3141-3",
+    "CT:L3141-23",
+    "CT:L3141-19",
+    "CT:L3141-5-1",
+    "CT:L3121-21",
+    "CT:L3141-4",
+    "CT:L3141-21",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "p06",
+   "type": "piege",
+   "mode": "motscles",
+   "attendus": [
+    "IDCC1619:Art. 6.4",
+    "AE:Article 6",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 6.4",
+    "AE:Article 6",
+    "CT:L3142-4",
+    "IDCC1619:Art. 12 (Temps partiel)",
+    "IDCC1619:Annexe I — 2-1 Reconnaissance des qualifications.#4",
+    "IDCC1619:Art. 10 (Temps de travail)",
+    "IDCC1619:Annexe III — Commission paritaire de l'emploi",
+    "IDCC1619:Art. 1er (Journée de solidarité)",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "p06",
+   "type": "piege",
+   "mode": "sens",
+   "attendus": [
+    "IDCC1619:Art. 6.4",
+    "AE:Article 6",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "CT:L3142-4",
+    "IDCC1619:Art. 6.4",
+    "AE:Article 6",
+    "CT:L3141-9",
+    "CT:L3141-16",
+    "CT:L3141-18",
+    "CT:L3141-5-1",
+    "CT:L3141-15",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "p06",
+   "type": "piege",
+   "mode": "hybride",
+   "attendus": [
+    "IDCC1619:Art. 6.4",
+    "AE:Article 6",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "AE:Article 6",
+    "CT:L3142-1",
+    "IDCC1619:Art. 17.1 (Temps partiel)",
+    "CT:L3121-59",
+    "IDCC1619:Art. 12 (Temps partiel)",
+    "CT:L3141-9",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "p06",
+   "type": "piege",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "IDCC1619:Art. 6.4",
+    "AE:Article 6",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 6.4",
+    "CT:L3142-4",
+    "AE:Article 6",
+    "CT:L3142-1",
+    "RI:Article 7",
+    "CT:L3142-5",
+    "CT:L3141-18",
+    "CT:L3141-21",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "p08",
+   "type": "piege",
+   "mode": "motscles",
+   "attendus": [
+    "AE:Article 6",
+    "CT:L3142-4",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 6.4",
+    "CT:D3141-32",
+    "CT:L3141-8",
+    "CT:L3141-3",
+    "CT:L3141-19",
+    "CT:L3141-23",
+    "CT:L3141-19-3",
+    "IDCC1619:Art. 3 (Journée de solidarité) (2)",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "p08",
+   "type": "piege",
+   "mode": "sens",
+   "attendus": [
+    "AE:Article 6",
+    "CT:L3142-4",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "CT:L3141-14",
+    "CT:L3142-4",
+    "IDCC1619:Art. 6.4",
+    "AE:Article 6",
+    "IDCC1619:Art. 6.2#2",
+    "CT:L3142-1",
+    "CT:L3141-5-1",
+    "CT:L3141-7",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "p08",
+   "type": "piege",
+   "mode": "hybride",
+   "attendus": [
+    "AE:Article 6",
+    "CT:L3142-4",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 6.4",
+    "CT:L3141-3",
+    "CT:L3141-23",
+    "CT:L3142-4",
+    "CT:L3141-7",
+    "CT:L3141-5-1",
+    "CT:L3141-18",
+    "CT:D3141-33",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "p08",
+   "type": "piege",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "AE:Article 6",
+    "CT:L3142-4",
+    "CT:L2253-3"
+   ],
+   "trouves": [
+    "IDCC1619:Art. 6.4",
+    "AE:Article 6",
+    "CT:L3142-4",
+    "CT:L3142-1",
+    "CT:L3141-3",
+    "CT:L3141-14",
+    "CT:L3141-5-1",
+    "CT:L3141-17",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "p09",
+   "type": "piege",
+   "mode": "motscles",
+   "attendus": [
+    "CT:D3121-24",
+    "CT:L3121-30",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2"
+   ],
+   "trouves": [
+    "CT:L1237-12",
+    "CT:L3132-1",
+    "CT:L1232-4",
+    "CT:L3121-55",
+    "IDCC1619:Art. 2.4",
+    "CT:L3121-5",
+    "CT:D3141-24",
+    "RI:Article 12",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "p09",
+   "type": "piege",
+   "mode": "sens",
+   "attendus": [
+    "CT:D3121-24",
+    "CT:L3121-30",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2"
+   ],
+   "trouves": [
+    "CT:L3121-20",
+    "CT:L3121-41",
+    "CT:L3121-22",
+    "CT:L3121-66",
+    "CT:L3121-24",
+    "CT:D3121-24",
+    "CT:L3121-18",
+    "IDCC1619:Temps de travail — 2. Modulation du temps de travail pour les salariés employés à temps plein#1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "p09",
+   "type": "piege",
+   "mode": "hybride",
+   "attendus": [
+    "CT:D3121-24",
+    "CT:L3121-30",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2"
+   ],
+   "trouves": [
+    "CT:L3132-1",
+    "CT:L1237-12",
+    "CT:L3121-20",
+    "CT:L3121-41",
+    "CT:L1232-4",
+    "CT:L3121-22",
+    "CT:L3121-55",
+    "CT:L3121-66",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "p09",
+   "type": "piege",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CT:D3121-24",
+    "CT:L3121-30",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2"
+   ],
+   "trouves": [
+    "CT:D3121-24",
+    "CT:L3121-30",
+    "CT:L3121-41",
+    "CT:L3121-44",
+    "AE:Article 5",
+    "CT:L3121-39",
+    "CT:L3121-33",
+    "CT:D3121-25",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "p10",
+   "type": "piege",
+   "mode": "motscles",
+   "attendus": [
+    "CT:L3132-1",
+    "CT:L3132-2",
+    "IDCC1619:Art. 6.1#2"
+   ],
+   "trouves": [
+    "CT:D1226-1",
+    "CT:L3132-1",
+    "IDCC1619:Art. 8 (Aménagement et réduction du temps de travail)#3",
+    "CT:L3141-19-3",
+    "CT:D3141-34",
+    "CT:D3141-33",
+    "CT:L3132-25-4",
+    "IDCC1619:Art. 3.4#1",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "p10",
+   "type": "piege",
+   "mode": "sens",
+   "attendus": [
+    "CT:L3132-1",
+    "CT:L3132-2",
+    "IDCC1619:Art. 6.1#2"
+   ],
+   "trouves": [
+    "CT:L3132-1",
+    "CT:L3121-23",
+    "CT:L3121-24",
+    "CT:D3121-4",
+    "CT:L3121-19",
+    "CT:L3121-46",
+    "CT:L3131-3",
+    "CT:L3121-21",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "p10",
+   "type": "piege",
+   "mode": "hybride",
+   "attendus": [
+    "CT:L3132-1",
+    "CT:L3132-2",
+    "IDCC1619:Art. 6.1#2"
+   ],
+   "trouves": [
+    "CT:L3132-1",
+    "IDCC1619:Art. 3 (Aménagement et réduction du temps de travail) (2)#2",
+    "AE:Article 9",
+    "CT:D1226-1",
+    "CT:L3121-23",
+    "IDCC1619:Art. 8 (Aménagement et réduction du temps de travail)#3",
+    "CT:L3121-24",
+    "CT:L3141-19-3",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "p10",
+   "type": "piege",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CT:L3132-1",
+    "CT:L3132-2",
+    "IDCC1619:Art. 6.1#2"
+   ],
+   "trouves": [
+    "CT:L3132-1",
+    "CT:D3121-4",
+    "CT:L3121-19",
+    "CT:L3121-32",
+    "CT:L3121-25",
+    "CT:L3121-59",
+    "CT:L3131-3",
+    "CT:L3121-48",
+    "CT:L2253-1",
+    "CT:L2253-2",
+    "CT:L2253-3",
+    "CT:L1321-3"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  }
+ ]
+}

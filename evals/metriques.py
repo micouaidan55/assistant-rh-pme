@@ -18,20 +18,28 @@ def rappel_a_k(trouves: list[str], attendus: list[str]) -> bool:
     return all(_trouve(a, trouves) for a in attendus)
 
 
+def au_moins_un(trouves: list[str], attendus: list[str]) -> bool:
+    """Indicateur secondaire : au moins un article attendu est dans les passages trouvés."""
+    return any(_trouve(a, trouves) for a in attendus)
+
+
 def questions_comptees(questions):
     """Exclut les questions hors corpus et celles sans article attendu."""
     return [q for q in questions if q.type != "hors_corpus" and q.articles_attendus]
 
 
-def taux_par_mode_type(questions, resultats: dict[str, dict[str, list[str]]]) -> dict[str, dict[str, tuple[int, int]]]:
-    """resultats[mode][id_question] = ids trouvés. Renvoie {mode: {type|'global': (réussies, comptées)}}."""
+def taux_par_mode_type(questions, resultats: dict[str, dict[str, list[str]]],
+                       critere=rappel_a_k) -> dict[str, dict[str, tuple[int, int]]]:
+    """resultats[mode][id_question] = ids trouvés. Renvoie {mode: {type|'global': (réussies, comptées)}}.
+
+    `critere` : `rappel_a_k` (officiel, tous les attendus) ou `au_moins_un` (secondaire)."""
     comptees = questions_comptees(questions)
     sortie = {}
     for mode, par_q in resultats.items():
         compteurs = {t: [0, 0] for t in TYPES}
         compteurs["global"] = [0, 0]
         for q in comptees:
-            ok = rappel_a_k(par_q[q.id], q.articles_attendus)
+            ok = critere(par_q[q.id], q.articles_attendus)
             for cle in (q.type, "global"):
                 compteurs.setdefault(cle, [0, 0])
                 compteurs[cle][0] += ok

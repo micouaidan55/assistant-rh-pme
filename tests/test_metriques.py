@@ -44,3 +44,17 @@ def test_taux_par_mode_type():
     assert t["hybride"]["global"] == (2, 3)
     md = tableau_markdown(t)
     assert "50 % (1/2)" in md and "67 % (2/3)" in md
+
+
+def test_au_moins_un_article_attendu():
+    from evals.metriques import au_moins_un
+    assert au_moins_un(["a", "CT:L3142-4#2"], ["CT:L3142-4", "b"]) is True
+    assert au_moins_un(["a"], ["b", "c"]) is False
+
+
+def test_taux_avec_critere_secondaire():
+    from evals.metriques import au_moins_un
+    qs = [_q("a", "simple", ["x", "y"]), _q("b", "simple", ["z"])]
+    res = {"m": {"a": ["x"], "b": ["autre"]}}
+    assert taux_par_mode_type(qs, res)["m"]["global"] == (0, 2)
+    assert taux_par_mode_type(qs, res, critere=au_moins_un)["m"]["global"] == (1, 2)
