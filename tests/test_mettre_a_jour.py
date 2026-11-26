@@ -1,0 +1,53 @@
+import subprocess
+
+import yaml
+
+from scripts import mettre_a_jour
+
+
+def test_a_sec_affiche_les_etapes_sans_rien_lancer(monkeypatch, capsys):
+    def interdit(*a, **k):
+        raise AssertionError("aucun sous-processus attendu")
+
+    monkeypatch.setattr(subprocess, "run", interdit)
+    assert mettre_a_jour.main(["--a-sec"]) == 0
+    sortie = capsys.readouterr().out
+    for attendu in ("construire_corpus.py", "construire_index.py", "run_recherche.py --jeu dev",
+                    "run_complet.py passer --config sonnet_low --jeu test --seuil 0.5636"):
+        assert attendu in sortie
+    assert sortie.index("construire_corpus") < sortie.index("construire_index") < sortie.index("run_recherche") \
+        < sortie.index("run_complet")
+
+
+def test_commandes_dans_l_ordre():
+    noms = [c[1].rsplit("/", 1)[-1] for c in mettre_a_jour.commandes()]
+    assert noms == ["construire_corpus.py", "construire_index.py", "run_recherche.py", "run_complet.py"]
+
+
+def test_sans_a_sec_lance_chaque_commande_et_s_arrete_a_la_premiere_erreur(monkeypatch):
+    lancees = []
+
+    def faux_run(cmd, check, cwd):
+        lancees.append(cmd)
+        return subprocess.CompletedProcess(cmd, 1 if len(lancees) == 2 else 0)
+
+    monkeypatch.setattr(subprocess, "run", faux_run)
+    assert mettre_a_jour.main([]) == 1
+    assert len(lancees) == 2
+
+
+def test_config_retenue_existe_dans_run_complet():
+    from evals.run_complet import CONFIGS
+    assert mettre_a_jour.CONFIG_RETENUE in CONFIGS
+
+
+def test_render_yaml_declare_les_cles_sans_valeur():
+    from pathlib import Path
+    conf = yaml.safe_load((Path(__file__).resolve().parents[1] / "render.yaml").read_text(encoding="utf-8"))
+    service = conf["services"][0]
+    assert service["plan"] == "free"
+    env = {e["key"]: e for e in service["envVars"]}
+    for cle in ("ANTHROPIC_API_KEY", "VOYAGE_API_KEY"):
+        assert env[cle] == {"key": cle, "sync": False}
+    assert env["ASSISTANT_RH_COMPTEUR_DIR"]["value"].startswith("/tmp/")
+    assert "$PORT" in service["startCommand"] and "0.0.0.0" in service["startCommand"]

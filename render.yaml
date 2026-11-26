@@ -1,0 +1,28 @@
+# Démo en ligne de l'assistant RH : service web gratuit (Python, Streamlit).
+# Les index et les passages sont dans data/ (versionnés) : rien à construire au déploiement.
+# Render demande à la création les deux clés marquées sync: false (jamais de valeur dans ce fichier).
+services:
+  - type: web
+    name: assistant-rh-pme
+    runtime: python
+    plan: free
+    region: frankfurt
+    # Render n'a pas uv : on l'installe, puis on reprend exactement les versions de uv.lock.
+    buildCommand: pip install uv && uv sync --frozen
+    startCommand: uv run streamlit run app/main.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    healthCheckPath: /_stcore/health
+    envVars:
+      # Même version que .python-version / requires-python (>=3.12).
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      # Utiliser le Python de Render, ne pas en télécharger un autre.
+      - key: UV_PYTHON_DOWNLOADS
+        value: never
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: VOYAGE_API_KEY
+        sync: false
+      # Compteur du plafond de questions par jour : Render gratuit n'a pas de disque durable, donc le compteur
+      # repart à zéro à chaque redémarrage du service. C'est accepté : le coût reste borné par le plafond du jour.
+      - key: ASSISTANT_RH_COMPTEUR_DIR
+        value: /tmp/assistant-rh
