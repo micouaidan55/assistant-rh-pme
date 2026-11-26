@@ -148,15 +148,20 @@ def generer(question: str, passages: list[PassageNote], modele: str, client,
             cit = Citation(passage_id=passages[c.search_result_index].passage.id, texte_cite=c.cited_text)
             if cit not in citations:
                 citations.append(cit)
-                plages_cit.append((pos, pos + len(t)))
+                plages_cit.append([])
+            # Une citation répétée plus loin garde aussi les phrases suivantes qui s'appuient dessus.
+            plages = plages_cit[citations.index(cit)]
+            if (pos, pos + len(t)) not in plages:
+                plages.append((pos, pos + len(t)))
         morceaux.append((t, bool(cits)))
         pos += len(t)
 
     # Phrase(s) entière(s) qui contiennent le bloc cité : ce que la réponse affirme avec cette citation.
     complet = "".join(t for t, _ in morceaux)
     phrases_pos = _decouper(complet)
-    appuis = [" ".join(complet[d:f].strip() for d, f in phrases_pos if d < bf and bd < f and complet[d:f].strip())
-              for bd, bf in plages_cit]
+    appuis = [" ".join(complet[d:f].strip() for d, f in phrases_pos
+                       if complet[d:f].strip() and any(d < bf and bd < f for bd, bf in plages))
+              for plages in plages_cit]
 
     return ResultatGeneration(
         texte="".join(t for t, _ in morceaux).strip(),

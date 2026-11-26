@@ -221,3 +221,13 @@ def test_appui_de_chaque_citation():
     assert r.appuis == ["Le Code du travail prévoit quatre jours pour un mariage.",
                         "La convention des cabinets dentaires en prévoit cinq."]
     assert len(r.appuis) == len(r.citations)
+
+
+def test_meme_citation_dans_deux_blocs_garde_les_deux_appuis():
+    # Claude recite le même passage plus loin : une seule citation, mais les deux phrases s'appuient dessus.
+    cite = PN_L3142_4.passage.texte
+    rep = fausse_reponse([("Quatre jours pour un mariage.", [citation_sr(0, cite)]), (" Phrase sans source.", []),
+                          (" Un jour pour le mariage d'un enfant.", [citation_sr(0, cite)])])
+    r = generer("q", [PN_L3142_4], "claude-opus-5-5", FauxClientAnthropic(rep))
+    assert len(r.citations) == 1
+    assert r.appuis == ["Quatre jours pour un mariage. Un jour pour le mariage d'un enfant."]
