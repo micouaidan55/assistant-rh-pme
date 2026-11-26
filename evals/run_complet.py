@@ -88,7 +88,7 @@ def cle_reponse(modele: str, effort: str, mode: str, question: str, notes: list[
 
 
 def cle_jugement(q, r: Reponse) -> str:
-    return _cle(MODELE_JUGE, EFFORT_JUGE, empreinte(module_juge._CONSIGNE), q.id, q.reponse_reference, r.texte,
+    return _cle(MODELE_JUGE, EFFORT_JUGE, empreinte(module_juge.consigne_juge()), q.id, q.reponse_reference, r.texte,
                 json.dumps([c.model_dump() for c in r.citations], ensure_ascii=False), r.appuis)
 
 
