@@ -116,3 +116,16 @@ Coût Voyage des essais : 2 390 000 jetons de reclassement environ (≈ 0,12 $ a
 
 Avec une référence plus souple sur s14, s20, c10, p09 (signalé seulement : `evals/questions.yaml` validé par Michael,
 non modifié), le strict passerait à 90 % (37/41). Vrais échecs de recherche : s02, s21, c13 (et p10 en partie).
+
+## 26/11/2026 : Modèle de réponse et seuil de refus (tâche 11)
+
+Détail et erreurs commentées : `evals/RESULTATS.md`.
+
+- **Seuil de refus avant appel** : `SEUILS = {"reclasseur": 0.5636}`, calibré sur dev seulement avec Opus `low`
+  (`calibrer_seuil` : le plus de refus corrects avec au plus 5 % de refus à tort). Sur test il refuse une question
+  couverte (p01, note 0,552).
+- **Modèle retenu : Sonnet 5.5, effort `low`** (`MODELE_RETENU`, `EFFORT_RETENU`). 7 objectifs sur 9 sur test ;
+  manqués : bon article retrouvé (76 %, la recherche) et affirmations sans source (27, le détecteur). Opus `low` :
+  mêmes réponses justes sur test mais 0,039 $ par question. Haiku `low` : trop de refus et de « je ne peux pas
+  trancher » (33 % de refus à tort).
+- Accord Michael / juge : en attente de relecture (`evals/relecture_michael.md`).

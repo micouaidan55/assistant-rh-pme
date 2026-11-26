@@ -1,0 +1,10 @@
+{
+ "plafond_usd": 20.0,
+ "depense_usd": 8.032391159999998,
+ "postes": {
+  "assistant_opus_low": 3.0221372000000004,
+  "juge": 3.788692000000001,
+  "assistant_sonnet_low": 1.1338899999999998,
+  "assistant_haiku": 0.08767196000000001
+ }
+}

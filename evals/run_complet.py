@@ -302,11 +302,13 @@ def rapport(configs: list[str]) -> None:
 
 def relecture(config: str, n: int = 10) -> None:
     donnees, lignes = lire_resultats(_dernier(config, "tous"))
-    tirage = random.Random(GRAINE_RELECTURE).sample(lignes, n)
+    jugees = [l for l in lignes if not l[1].refus]  # un refus du pipeline n'a pas de verdict du juge à relire
+    tirage = random.Random(GRAINE_RELECTURE).sample(jugees, n)
     morceaux = [f"# Relecture humaine : {n} réponses tirées au hasard\n",
                 f"Configuration : `{config}` ({donnees['modele']}, effort {donnees['effort']}, seuils "
-                f"{donnees['seuils'] or 'aucun'}). Tirage : `random.Random({GRAINE_RELECTURE}).sample(lignes, {n})` "
-                f"sur les {len(lignes)} questions (dev et test), dans l'ordre du fichier de résultats.\n",
+                f"{donnees['seuils'] or 'aucun'}). Tirage : `random.Random({GRAINE_RELECTURE}).sample(jugees, {n})` "
+                f"parmi les {len(jugees)} réponses jugées (sur {len(lignes)} questions, dev et test ; les refus du pipeline, "
+                f"sans texte à juger, sont exclus), dans l'ordre du fichier de résultats.\n",
                 "Pour chaque réponse : lire la question, la référence, la réponse et les citations, puis cocher "
                 "**d'accord** ou **pas d'accord** avec le verdict du juge (et dire pourquoi si pas d'accord).\n"]
     for k, (q, r, j, _) in enumerate(tirage, start=1):
