@@ -34,3 +34,4 @@ class Reponse(BaseModel):
     cout_usd: float
     duree_s: float
     modele: str
+    appuis: list[str] = []  # pour chaque citation, le texte de la réponse qui s'appuie dessus (même ordre)

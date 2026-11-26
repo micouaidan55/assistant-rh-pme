@@ -21,6 +21,7 @@ class ResultatGeneration(BaseModel):
     citations: list[Citation]
     phrases: list[tuple[str, bool]]  # (phrase, a au moins une citation)
     usage: Any
+    appuis: list[str] = []  # pour chaque citation, le texte de la réponse qui s'appuie dessus (même ordre)
     refus: bool = False  # balise [REFUS] ou stop_reason == "refusal"
     raison_refus: str | None = None
 
@@ -105,11 +106,12 @@ def _phrases(morceaux: list[tuple[str, bool]]) -> list[tuple[str, bool]]:
     return sortie
 
 
-def generer(question: str, passages: list[PassageNote], modele: str, client) -> ResultatGeneration:
+def generer(question: str, passages: list[PassageNote], modele: str, client,
+            effort: str = EFFORT_REPONSE) -> ResultatGeneration:
     params = dict(
         model=modele,
         max_tokens=MAX_TOKENS_REPONSE,
-        output_config={"effort": EFFORT_REPONSE},
+        output_config={"effort": effort},  # Haiku 5.5 accepte aussi l'effort (low à max)
         system=[{"type": "text", "text": CONSIGNE, "cache_control": {"type": "ephemeral"}}],
         messages=[{"role": "user", "content": blocs_search_result(passages) + [{"type": "text", "text": question}]}],
     )
@@ -137,7 +139,7 @@ def generer(question: str, passages: list[PassageNote], modele: str, client) -> 
     brut = "".join(b.text for b in blocs_texte)
     refus = brut.lstrip().startswith(BALISE_REFUS)
 
-    citations, morceaux = [], []
+    citations, appuis, morceaux = [], [], []
     for b in blocs_texte:
         cits = [c for c in (b.citations or []) if getattr(c, "type", None) == "search_result_location"
                 and 0 <= c.search_result_index < len(passages)]
@@ -145,6 +147,7 @@ def generer(question: str, passages: list[PassageNote], modele: str, client) -> 
             cit = Citation(passage_id=passages[c.search_result_index].passage.id, texte_cite=c.cited_text)
             if cit not in citations:
                 citations.append(cit)
+                appuis.append(b.text.replace(BALISE_REFUS, "").strip())
         morceaux.append((b.text.replace(BALISE_REFUS, ""), bool(cits)))
 
     return ResultatGeneration(
@@ -152,6 +155,7 @@ def generer(question: str, passages: list[PassageNote], modele: str, client) -> 
         citations=citations,
         phrases=_phrases(morceaux),
         usage=reponse.usage,
+        appuis=appuis,
         refus=refus,
         raison_refus="Les passages ne contiennent pas la réponse (balise [REFUS])." if refus else None,
     )

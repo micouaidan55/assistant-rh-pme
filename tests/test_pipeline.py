@@ -123,3 +123,23 @@ def test_charger_assistant_sans_index_leve_une_erreur_claire(tmp_path, monkeypat
     monkeypatch.setattr(pipeline, "INDEX_DIR", tmp_path)
     with pytest.raises(FileNotFoundError, match="vecteurs.npy"):
         pipeline.charger_assistant()
+
+
+# --- Tâche 11 ---
+
+def test_effort_par_defaut_low_et_reglable():
+    a, client, _ = _assistant()
+    a.repondre("mariage ?")
+    assert client.appels[-1][1]["output_config"] == {"effort": "low"}
+    fv = FauxVectoriseur()
+    recherche = Recherche(PASSAGES, IndexMotsCles.construire(PASSAGES), IndexVecteurs.construire(PASSAGES, fv),
+                          fv, FauxReclasseur())
+    client2 = FauxClientAnthropic(fausse_reponse([("Le congé dure 4 jours.", [citation_sr(0, "mariage")])]))
+    Assistant(recherche, client2, "claude-opus-5-5", "hybride_reclasse", {}, effort="medium").repondre("mariage ?")
+    assert client2.appels[-1][1]["output_config"] == {"effort": "medium"}
+
+
+def test_reponse_garde_les_appuis():
+    a, _, _ = _assistant()
+    r = a.repondre("mariage ?")
+    assert r.appuis == ["Le congé dure 4 jours."]

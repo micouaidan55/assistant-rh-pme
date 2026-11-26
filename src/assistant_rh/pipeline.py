@@ -7,8 +7,8 @@ import anthropic
 import voyageai.error
 from dotenv import load_dotenv
 
-from assistant_rh.config import (INDEX_DIR, MODE_RECHERCHE, MODELE_BASE, PASSAGES_JSONL, QUESTION_MAX,
-                                 SEUILS)
+from assistant_rh.config import (EFFORT_REPONSE, INDEX_DIR, MODE_RECHERCHE, MODELE_BASE, PASSAGES_JSONL,
+                                 QUESTION_MAX, SEUILS)
 from assistant_rh.corpus.stockage import lire_passages
 from assistant_rh.couts import cout_usd
 from assistant_rh.modeles import Reponse
@@ -32,8 +32,10 @@ class ServiceIndisponible(Exception):
 
 
 class Assistant:
-    def __init__(self, recherche: Recherche, client, modele: str, mode: Mode, seuils: dict[str, float]):
+    def __init__(self, recherche: Recherche, client, modele: str, mode: Mode, seuils: dict[str, float],
+                 effort: str = EFFORT_REPONSE):
         self._recherche = recherche
+        self._effort = effort
         self._client = client
         self._modele = modele
         self._mode = mode
@@ -54,7 +56,7 @@ class Assistant:
             if raison:
                 return self._refus(raison, passages, 0.0, debut)
 
-            resultat = generer(question, notes, self._modele, self._client)
+            resultat = generer(question, notes, self._modele, self._client, effort=self._effort)
         except _PANNES as e:
             raise ServiceIndisponible(str(e) or type(e).__name__) from e
         except anthropic.APIStatusError as e:
@@ -68,7 +70,7 @@ class Assistant:
             return self._refus(resultat.raison_refus or "Aucune citation dans la réponse.", passages, cout, debut)
         return Reponse(texte=resultat.texte, citations=resultat.citations, refus=False, raison_refus=None,
                        phrases_sans_source=sans_source, passages=passages, cout_usd=cout,
-                       duree_s=time.perf_counter() - debut, modele=self._modele)
+                       duree_s=time.perf_counter() - debut, modele=self._modele, appuis=resultat.appuis)
 
     def _refus(self, raison: str, passages, cout: float, debut: float) -> Reponse:
         return Reponse(texte=MESSAGE_REFUS, citations=[], refus=True, raison_refus=raison,

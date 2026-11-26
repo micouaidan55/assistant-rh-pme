@@ -193,3 +193,24 @@ def test_haiku_avec_les_types_non_beta_du_sdk():
     assert [c.passage_id for c in r.citations] == ["IDCC1619:art-7"]
     assert r.phrases == [("Cinq jours ouvrables.", True), ("Le délai court dès le mariage.", False)]
     assert controle_apres_appel(r) == (False, ["Le délai court dès le mariage."])
+
+
+# --- Tâche 11 : effort réglable, phrase d'appui de chaque citation ---
+
+def test_effort_reglable():
+    client = FauxClientAnthropic(REPONSE_2_CITATIONS)
+    generer("q", [PN_L3142_4], "claude-opus-5-5", client, effort="medium")
+    assert client.appels[0][1]["output_config"] == {"effort": "medium"}
+
+
+def test_effort_reglable_aussi_sur_haiku():
+    client = FauxClientAnthropic(REPONSE_2_CITATIONS)
+    generer("q", [PN_L3142_4], "claude-haiku-5-5", client, effort="medium")
+    assert client.appels[0][1]["output_config"] == {"effort": "medium"}
+
+
+def test_appui_de_chaque_citation():
+    r = generer("q", [PN_L3142_4, PN_IDCC], "claude-opus-5-5", FauxClientAnthropic(REPONSE_2_CITATIONS))
+    assert r.appuis == ["Le Code du travail prévoit quatre jours pour un mariage.",
+                        "La convention des cabinets dentaires en prévoit cinq."]
+    assert len(r.appuis) == len(r.citations)
