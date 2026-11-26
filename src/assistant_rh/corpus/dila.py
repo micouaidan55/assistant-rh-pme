@@ -28,7 +28,8 @@ def extraire_convention(archive: Path, idcc: str, destination: Path) -> int:
     """
     textes: set[str] = set()
     ecrits = 0
-    cible = re.compile(rb"<NUM>" + idcc.encode() + rb"</NUM>")
+    # le NUM du conteneur : celui de <META_CONTENEUR>, pas un autre <NUM> du fichier
+    cible = re.compile(rb"<META_CONTENEUR>.*?<NUM>" + re.escape(idcc.encode()) + rb"</NUM>", re.S)
     with tarfile.open(archive, "r|gz") as tar:
         for membre in tar:
             if not membre.isfile():

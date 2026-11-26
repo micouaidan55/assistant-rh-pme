@@ -1,6 +1,7 @@
 """Import du Code du travail (legi-data) et d'une convention collective (dump KALI de la DILA)."""
 
 import json
+import logging
 import re
 import xml.etree.ElementTree as ET
 from datetime import date
@@ -8,6 +9,8 @@ from pathlib import Path
 
 from assistant_rh.decoupage import decouper_article
 from assistant_rh.modeles import Passage
+
+logger = logging.getLogger(__name__)
 
 # Thème -> préfixes d'articles ("L3141-") ou plages inclusives ("L1237-11:L1237-16")
 THEMES_CODE_DU_TRAVAIL: dict[str, list[str]] = {
@@ -151,11 +154,16 @@ def importer_convention(source: Path, idcc: str, date_version: date) -> list[Pas
     ids_articles: set[str] = set()
     ids_passages: set[str] = set()
 
-    def parcourir_section(identifiant: str, base: bool, court: str) -> None:
+    sans_libelle = 0
+
+    def parcourir_section(identifiant: str, base: bool, court: str, chemin: tuple) -> None:
         fichier = _fichier(source, "section_ta", identifiant)
         if fichier is None:
             return
         racine = ET.parse(fichier).getroot()
+        titre_section = re.sub(r"\s+", " ", racine.findtext("TITRE_TA") or "").strip()
+        if titre_section:
+            chemin = chemin + (titre_section,)
         structure = racine.find("STRUCTURE_TA")
         if structure is None:
             return
@@ -163,11 +171,23 @@ def importer_convention(source: Path, idcc: str, date_version: date) -> list[Pas
             if not (lien.get("etat") or "").startswith("VIGUEUR"):
                 continue
             if lien.tag == "LIEN_SECTION_TA":
-                parcourir_section(lien.get("id"), base, court)
+                parcourir_section(lien.get("id"), base, court, chemin)
             elif lien.tag == "LIEN_ART":
-                ajouter_article(lien.get("id"), base, court)
+                ajouter_article(lien.get("id"), base, court, chemin)
 
-    def ajouter_article(identifiant: str, base: bool, court: str) -> None:
+    def libelle(num: str, rubrique: str, base: bool, court: str, chemin: tuple) -> str | None:
+        """Libellé de citation : numéro d'article, sinon rubrique ou titre de section."""
+        if num:
+            etiquette = f"Art. {num}"
+            return etiquette if base else f"{etiquette} ({court})"
+        titres = [t for t in (rubrique, chemin[-1] if chemin else "") if t]
+        if not titres:
+            return None
+        etiquette = " — ".join(([] if base else [court]) + titres[:1] + ([titres[1]] if len(titres) > 1 and titres[1] != titres[0] else []))
+        return etiquette[:150]
+
+    def ajouter_article(identifiant: str, base: bool, court: str, chemin: tuple) -> None:
+        nonlocal sans_libelle
         if identifiant in ids_articles:
             return
         fichier = _fichier(source, "article", identifiant)
@@ -179,16 +199,19 @@ def importer_convention(source: Path, idcc: str, date_version: date) -> list[Pas
         texte = _texte_xml(racine.find("BLOC_TEXTUEL/CONTENU"))
         if not texte:
             return
-        ids_articles.add(identifiant)
         num = (racine.findtext(".//META_ARTICLE/NUM") or "").strip()
         rubrique = (racine.findtext(".//META_ARTICLE/TITRE") or "").strip()
-        etiquette = f"Art. {num}" if num else (rubrique or "Article sans numéro")
-        if not base:
-            etiquette = f"{etiquette} ({court})"
-        if f"{code}:{etiquette}" in ids_passages or any(
-            i.startswith(f"{code}:{etiquette}#") for i in ids_passages
-        ):
-            etiquette = f"{etiquette} [{identifiant[-6:]}]"
+        etiquette = libelle(num, rubrique, base, court, chemin)
+        if etiquette is None:
+            sans_libelle += 1  # ni numéro ni titre : inutilisable comme citation
+            return
+        ids_articles.add(identifiant)
+        pris = {i.split("#")[0] for i in ids_passages}
+        if f"{code}:{etiquette}" in pris:
+            n = 2
+            while f"{code}:{etiquette} ({n})" in pris:
+                n += 1
+            etiquette = f"{etiquette} ({n})"
         meta = {
             "code_texte": code,
             "titre_texte": titre,
@@ -217,7 +240,9 @@ def importer_convention(source: Path, idcc: str, date_version: date) -> list[Pas
             if not (lien.get("etat") or "").startswith("VIGUEUR"):
                 continue
             if lien.tag == "LIEN_SECTION_TA":
-                parcourir_section(lien.get("id"), base, court or idtxt)
+                parcourir_section(lien.get("id"), base, court or idtxt, ())
             elif lien.tag == "LIEN_ART":
-                ajouter_article(lien.get("id"), base, court or idtxt)
+                ajouter_article(lien.get("id"), base, court or idtxt, ())
+    if sans_libelle:
+        logger.info("IDCC %s : %d articles sans numéro ni titre écartés", idcc, sans_libelle)
     return passages

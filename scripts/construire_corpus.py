@@ -4,6 +4,7 @@ Les sources sont des données non fiables : elles sont téléchargées dans data
 lues avec json / xml.etree uniquement, jamais exécutées.
 """
 
+import logging
 import sys
 import urllib.request
 from collections import Counter
@@ -32,6 +33,7 @@ def telecharger(url: str, dest: Path) -> None:
 
 
 def main() -> int:
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
     code_json = BRUT / "legi" / "LEGITEXT000006072050.json"
     archive = BRUT / "dila" / "kali_global.tar.gz"
     extrait = BRUT / "dila" / f"extrait_{IDCC}"
