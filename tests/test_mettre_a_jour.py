@@ -75,3 +75,21 @@ def test_render_yaml_declare_les_cles_sans_valeur():
         assert env[cle] == {"key": cle, "sync": False}
     assert env["ASSISTANT_RH_COMPTEUR_DIR"]["value"].startswith("/tmp/")
     assert "$PORT" in service["startCommand"] and "0.0.0.0" in service["startCommand"]
+
+
+def test_render_installe_sans_les_outils_de_dev_et_streamlit_est_une_dependance_principale():
+    import tomllib
+    from pathlib import Path
+    racine = Path(__file__).resolve().parents[1]
+    service = yaml.safe_load((racine / "render.yaml").read_text(encoding="utf-8"))["services"][0]
+    assert "uv sync --frozen --no-dev" in service["buildCommand"]
+    assert service["startCommand"].startswith("uv run --frozen --no-dev streamlit run app/main.py")
+    projet = tomllib.loads((racine / "pyproject.toml").read_text(encoding="utf-8"))
+    assert any(d.startswith("streamlit") for d in projet["project"]["dependencies"])
+
+
+def test_streamlit_masque_le_detail_des_erreurs():
+    import tomllib
+    from pathlib import Path
+    conf = tomllib.loads((Path(__file__).resolve().parents[1] / ".streamlit" / "config.toml").read_text("utf-8"))
+    assert conf["client"]["showErrorDetails"] == "none"

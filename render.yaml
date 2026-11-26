@@ -7,9 +7,11 @@ services:
     runtime: python
     plan: free
     region: frankfurt
-    # Render n'a pas uv : on l'installe, puis on reprend exactement les versions de uv.lock.
-    buildCommand: pip install uv && uv sync --frozen
-    startCommand: uv run streamlit run app/main.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    # Render n'a pas uv : on l'installe, puis on reprend exactement les versions de uv.lock, sans les outils de
+    # développement (pytest). `uv run` reprend les mêmes options pour ne rien réinstaller au démarrage.
+    # .streamlit/config.toml (racine du dépôt, dossier de lancement) masque le détail des erreurs.
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    startCommand: uv run --frozen --no-dev streamlit run app/main.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
     healthCheckPath: /_stcore/health
     envVars:
       # Même version que .python-version / requires-python (>=3.12).
