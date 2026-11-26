@@ -66,9 +66,16 @@ def test_consigne_contient_la_regle_anti_injection_et_la_balise_refus():
     assert "[REFUS]" in CONSIGNE
 
 
-def test_consigne_cite_les_articles_de_hierarchie():
-    for a in ("L2253-1", "L2253-2", "L2253-3"):
+def test_consigne_regle_3_choix_du_texte_applicable():
+    for a in ("L2253-1", "L2253-3", "L1321-3", "L3142-4", "L3142-5"):
         assert a in CONSIGNE
+    assert "cite le passage sur lequel tu t'appuies" in CONSIGNE
+    assert "ne peux pas trancher" in CONSIGNE
+    assert "N'affirme jamais que le texte le plus favorable l'emporte toujours." in CONSIGNE
+
+
+def test_consigne_demande_des_phrases_sans_liste():
+    assert "sans liste ni puces" in CONSIGNE
 
 
 def test_message_refus_exact():

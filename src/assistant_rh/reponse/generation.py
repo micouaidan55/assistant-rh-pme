@@ -47,9 +47,40 @@ def blocs_search_result(passages: list[PassageNote]) -> list[dict]:
     return blocs
 
 
-# Fin de phrase : ponctuation suivie d'un espace puis d'une majuscule (ou de la fin du texte).
-# « art. 7 » ou « 1.5 » ne coupent donc pas la phrase. Volontairement simple.
-_FIN_PHRASE = re.compile(r"[.!?…]+(?=\s+[A-ZÀ-ÖØ-Þ«\"(]|\s*$)")
+# Fin de phrase : « . ! ? … » suivi d'un espace puis d'une majuscule ou d'un chiffre (ou de la fin
+# du texte). « 1.5 » ne coupe pas (pas d'espace) ; les abréviations ci-dessous non plus. Volontairement simple.
+_FIN_PHRASE = re.compile(r"[.!?…]+(?=\s+[A-ZÀ-ÖØ-Þ0-9«\"(]|\s*$)")
+_ABREVIATIONS = {"art", "al", "cf", "n°", "no"}  # comparées en minuscules ; « M. » à part (majuscule)
+# Puce ou numéro de liste en début de ligne : « - », « • », « * », « 1. », « 1) ».
+# Sans « ^ » : `match(texte, pos)` ancre déjà à `pos` (« ^ » ne marcherait qu'au début du texte).
+_PUCE = re.compile(r"[ \t]*(?:[-•*]|\d+[.)])[ \t]+")
+
+
+def _apres_abreviation(texte: str, fin: int) -> bool:
+    """Vrai si le point en position `fin` termine une abréviation (« art. », « M. »…)."""
+    mot = re.search(r"(\S+)$", texte[:fin])
+    if not mot:
+        return False
+    mot = re.split(r"['’]", mot.group(1).lstrip("(«\""))[-1]  # « l'art » → « art »
+    return mot.lower() in _ABREVIATIONS or mot == "M"
+
+
+def _decouper(texte: str) -> list[tuple[int, int]]:
+    """Plages (début, fin) des phrases : coupe aux retours à la ligne, retire les puces de liste,
+    puis coupe aux fins de phrase."""
+    plages = []
+    for ligne in re.finditer(r"[^\n]+", texte):
+        debut, fin = ligne.start(), ligne.end()
+        puce = _PUCE.match(texte, debut, fin)
+        if puce:
+            debut = puce.end()
+        for m in _FIN_PHRASE.finditer(texte, debut, fin):
+            if m.group().startswith(".") and len(m.group()) == 1 and _apres_abreviation(texte, m.start()):
+                continue
+            plages.append((debut, m.end()))
+            debut = m.end()
+        plages.append((debut, fin))
+    return plages
 
 
 def _phrases(morceaux: list[tuple[str, bool]]) -> list[tuple[str, bool]]:
@@ -61,14 +92,8 @@ def _phrases(morceaux: list[tuple[str, bool]]) -> list[tuple[str, bool]]:
         texte += t
         pos += len(t)
 
-    coupes, debut = [], 0
-    for m in _FIN_PHRASE.finditer(texte):
-        coupes.append((debut, m.end()))
-        debut = m.end()
-    coupes.append((debut, len(texte)))
-
     sortie = []
-    for d, f in coupes:
+    for d, f in _decouper(texte):
         segment = texte[d:f]
         phrase = segment.strip()
         if not phrase:
@@ -97,9 +122,18 @@ def generer(question: str, passages: list[PassageNote], modele: str, client) -> 
     if reponse.stop_reason == "refusal":  # vérifié avant de lire le contenu
         return ResultatGeneration(texte="", citations=[], phrases=[], usage=reponse.usage, refus=True,
                                   raison_refus="Le modèle a refusé de répondre (stop_reason = refusal).")
+    if reponse.stop_reason == "max_tokens":  # réponse coupée : on ne la montre pas
+        return ResultatGeneration(texte="", citations=[], phrases=[], usage=reponse.usage, refus=True,
+                                  raison_refus="réponse incomplète")
 
-    # Seuls les blocs texte comptent : les blocs `thinking` (vides) et `fallback` sont ignorés.
-    blocs_texte = [b for b in reponse.content if getattr(b, "type", None) == "text"]
+    # Avec le repli côté serveur, seul le texte après le dernier bloc `fallback` vient du modèle
+    # qui a répondu ; ce qui précède est la sortie abandonnée du modèle qui a décliné.
+    contenu = list(reponse.content)
+    replis = [i for i, b in enumerate(contenu) if getattr(b, "type", None) == "fallback"]
+    if replis:
+        contenu = contenu[replis[-1] + 1:]
+    # Seuls les blocs texte comptent : les blocs `thinking` (vides) sont ignorés.
+    blocs_texte = [b for b in contenu if getattr(b, "type", None) == "text"]
     brut = "".join(b.text for b in blocs_texte)
     refus = brut.lstrip().startswith(BALISE_REFUS)
 

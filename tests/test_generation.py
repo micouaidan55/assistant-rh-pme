@@ -126,3 +126,70 @@ def test_appel_haiku_sans_repli():
     chemin, kw = client.appels[0]
     assert chemin == "messages" and "betas" not in kw and "fallbacks" not in kw
     assert kw["output_config"] == {"effort": "low"}
+
+
+# --- Correctifs, tour 1 ---
+
+def _phrases_de(blocs, passages=None):
+    passages = passages or [PN_L3142_4]
+    return generer("q", passages, "claude-opus-5-5", FauxClientAnthropic(fausse_reponse(blocs)))
+
+
+def test_liste_a_puces_un_seul_element_cite():
+    r = _phrases_de([("Vos droits :\n- ", []), ("Quatre jours pour un mariage.", [citation_sr(0, "x")]),
+                     ("\n- Trois jours pour un décès.\n• Un jour pour un déménagement.", [])])
+    assert r.phrases == [("Vos droits :", False), ("Quatre jours pour un mariage.", True),
+                         ("Trois jours pour un décès.", False), ("Un jour pour un déménagement.", False)]
+    assert controle_apres_appel(r) == (False, ["Trois jours pour un décès.", "Un jour pour un déménagement."])
+
+
+def test_liste_numerotee():
+    r = _phrases_de([("1. Quatre jours de congé.\n2. Cinq jours selon la convention.", [citation_sr(0, "x")])])
+    assert [p for p, _ in r.phrases] == ["Quatre jours de congé.", "Cinq jours selon la convention."]
+
+
+def test_point_suivi_d_un_chiffre_coupe_la_phrase():
+    r = _phrases_de([("Le congé est de 15 jours. 2 jours en plus.", [citation_sr(0, "x")])])
+    assert [p for p, _ in r.phrases] == ["Le congé est de 15 jours.", "2 jours en plus."]
+
+
+def test_abreviations_ne_coupent_pas():
+    r = _phrases_de([("Selon l'art. L3142-4 du Code du travail, le salarié a droit à quatre jours. "
+                      "Voir aussi l'al. 2, cf. M. Dupont et le n° 3.", [citation_sr(0, "x")])])
+    assert [p for p, _ in r.phrases] == [
+        "Selon l'art. L3142-4 du Code du travail, le salarié a droit à quatre jours.",
+        "Voir aussi l'al. 2, cf. M. Dupont et le n° 3."]
+
+
+def test_texte_apres_le_dernier_bloc_de_repli_seulement():
+    from anthropic.types.beta import BetaFallbackBlock
+    repli = BetaFallbackBlock(**{"type": "fallback", "from": {"model": "claude-opus-5-5"},
+                                 "to": {"model": "claude-opus-5"}, "trigger": {"type": "refusal"}})
+    r = _phrases_de([("Début abandonné sans source.", []), repli,
+                     ("Quatre jours pour un mariage.", [citation_sr(0, "x")])])
+    assert r.texte == "Quatre jours pour un mariage."
+    assert r.phrases == [("Quatre jours pour un mariage.", True)]
+
+
+def test_max_tokens_donne_un_refus_reponse_incomplete():
+    rep = fausse_reponse([("Le congé est de", [citation_sr(0, "x")])], stop_reason="max_tokens")
+    r = generer("q", [PN_L3142_4], "claude-opus-5-5", FauxClientAnthropic(rep))
+    assert r.refus is True and r.raison_refus == "réponse incomplète"
+    assert controle_apres_appel(r)[0] is True
+
+
+def test_haiku_avec_les_types_non_beta_du_sdk():
+    from anthropic.types import CitationsSearchResultLocation, Message, TextBlock, Usage
+    cit = CitationsSearchResultLocation(type="search_result_location", cited_text=PN_IDCC.passage.texte,
+                                        search_result_index=1, source="document:IDCC1619:art-7", title="t",
+                                        start_block_index=0, end_block_index=1)
+    rep = Message(id="msg", type="message", role="assistant", model="claude-haiku-5-5", stop_reason="end_turn",
+                  stop_sequence=None, usage=Usage(input_tokens=10, output_tokens=5),
+                  content=[TextBlock(type="text", text="Cinq jours ouvrables.", citations=[cit]),
+                           TextBlock(type="text", text=" Le délai court dès le mariage.", citations=None)])
+    client = FauxClientAnthropic(rep)
+    r = generer("q", [PN_L3142_4, PN_IDCC], "claude-haiku-5-5", client)
+    assert client.appels[0][0] == "messages"
+    assert [c.passage_id for c in r.citations] == ["IDCC1619:art-7"]
+    assert r.phrases == [("Cinq jours ouvrables.", True), ("Le délai court dès le mariage.", False)]
+    assert controle_apres_appel(r) == (False, ["Le délai court dès le mariage."])
