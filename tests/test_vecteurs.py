@@ -1,32 +1,10 @@
-import hashlib
-import re
-
 import numpy as np
 import pytest
 
 from assistant_rh.recherche import vecteurs as mod
-from assistant_rh.recherche.motscles import tokeniser
 from assistant_rh.recherche.vecteurs import IndexVecteurs, VectoriseurVoyage
+from tests.faux import FauxVectoriseur
 from tests.test_motscles import PASSAGES_TEST
-
-DIM = 64
-
-
-class FauxVectoriseur:
-    """Vecteurs déterministes : sac de mots haché, normalisé."""
-
-    def __init__(self):
-        self.types_recus = []
-
-    def vectoriser(self, textes, type_entree):
-        self.types_recus.append(type_entree)
-        sortie = np.zeros((len(textes), DIM))
-        for i, t in enumerate(textes):
-            for mot in tokeniser(t):
-                h = int(hashlib.md5(mot.encode()).hexdigest(), 16)
-                sortie[i, h % DIM] += 1
-        normes = np.linalg.norm(sortie, axis=1, keepdims=True)
-        return sortie / np.where(normes == 0, 1, normes)
 
 
 def test_document_et_question_envoyes_avec_le_bon_type():
