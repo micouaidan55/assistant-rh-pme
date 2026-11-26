@@ -209,6 +209,13 @@ def test_effort_reglable_aussi_sur_haiku():
     assert client.appels[0][1]["output_config"] == {"effort": "medium"}
 
 
+def test_appui_est_la_phrase_entiere():
+    rep = fausse_reponse([("Le salarié a droit à ", []), ("quatre jours", [citation_sr(0, PN_L3142_4.passage.texte)]),
+                          (" pour son mariage. Autre phrase.", [])])
+    r = generer("q", [PN_L3142_4], "claude-opus-5-5", FauxClientAnthropic(rep))
+    assert r.appuis == ["Le salarié a droit à quatre jours pour son mariage."]
+
+
 def test_appui_de_chaque_citation():
     r = generer("q", [PN_L3142_4, PN_IDCC], "claude-opus-5-5", FauxClientAnthropic(REPONSE_2_CITATIONS))
     assert r.appuis == ["Le Code du travail prévoit quatre jours pour un mariage.",

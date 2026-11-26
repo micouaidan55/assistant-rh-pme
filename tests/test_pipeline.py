@@ -143,3 +143,16 @@ def test_reponse_garde_les_appuis():
     a, _, _ = _assistant()
     r = a.repondre("mariage ?")
     assert r.appuis == ["Le congé dure 4 jours."]
+
+
+def test_charger_assistant_prend_le_modele_retenu(monkeypatch):
+    from assistant_rh import config
+    monkeypatch.setenv("VOYAGE_API_KEY", "x")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "x")
+    monkeypatch.setattr(pipeline, "load_dotenv", lambda *a, **k: None)
+    monkeypatch.setattr(pipeline, "VectoriseurVoyage", lambda: FauxVectoriseur())
+    monkeypatch.setattr(pipeline, "ReclasseurVoyage", lambda: FauxReclasseur())
+    if not (config.INDEX_DIR / "vecteurs.npy").exists():
+        pytest.skip("index absent")
+    a = pipeline.charger_assistant()
+    assert a._modele == config.MODELE_RETENU and a._effort == config.EFFORT_RETENU and a._seuils == config.SEUILS

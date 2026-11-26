@@ -7,6 +7,9 @@ MODELE_BASE = "claude-opus-5-5"
 MODELE_JUGE = "claude-opus-5-5"
 MODELE_SONNET = "claude-sonnet-5-5"
 MODELE_HAIKU = "claude-haiku-5-5"
+# Modèle retenu à la tâche 11 (evals/RESULTATS.md) : le moins cher qui tient le plus d'objectifs sur le jeu test
+MODELE_RETENU = MODELE_SONNET
+EFFORT_RETENU = "low"
 
 # Modèles Voyage : identifiants à vérifier sur docs.voyageai.com
 MODELE_EMBEDDING = "voyage-4"  # vérifié sur docs.voyageai.com le 26/11/2026 (génération 4, multilingue)
@@ -31,7 +34,8 @@ REGLE_SOCLE = "mixte"
 
 # Mode de recherche et seuils de refus avant appel (calibrés aux tâches 8 et 11 ; vides = pas de refus avant appel)
 MODE_RECHERCHE = "hybride_reclasse"
-SEUILS: dict[str, float] = {}
+# Seuil du reclasseur calibré sur dev à la tâche 11 (max de refus corrects, au plus 5 % de refus à tort)
+SEUILS: dict[str, float] = {"reclasseur": 0.5636}
 
 # Limites
 TAILLE_MAX_PASSAGE = 2500

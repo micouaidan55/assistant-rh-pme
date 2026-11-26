@@ -7,8 +7,8 @@ import anthropic
 import voyageai.error
 from dotenv import load_dotenv
 
-from assistant_rh.config import (EFFORT_REPONSE, INDEX_DIR, MODE_RECHERCHE, MODELE_BASE, PASSAGES_JSONL,
-                                 QUESTION_MAX, SEUILS)
+from assistant_rh.config import (EFFORT_REPONSE, EFFORT_RETENU, INDEX_DIR, MODE_RECHERCHE, MODELE_RETENU,
+                                 PASSAGES_JSONL, QUESTION_MAX, SEUILS)
 from assistant_rh.corpus.stockage import lire_passages
 from assistant_rh.couts import cout_usd
 from assistant_rh.modeles import Reponse
@@ -94,4 +94,4 @@ def charger_assistant() -> Assistant:
     passages = lire_passages(PASSAGES_JSONL)
     recherche = Recherche(passages, IndexMotsCles.charger(INDEX_DIR / "bm25.pkl"), IndexVecteurs.charger(INDEX_DIR),
                           VectoriseurVoyage(), ReclasseurVoyage())
-    return Assistant(recherche, anthropic.Anthropic(), MODELE_BASE, MODE_RECHERCHE, SEUILS)
+    return Assistant(recherche, anthropic.Anthropic(), MODELE_RETENU, MODE_RECHERCHE, SEUILS, effort=EFFORT_RETENU)

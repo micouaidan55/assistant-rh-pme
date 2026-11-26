@@ -1,0 +1,361 @@
+"""Évaluation de bout en bout : assistant + juge sur le jeu d'évaluation, sous un budget dur.
+
+Usage :
+  uv run python evals/run_complet.py passer --config opus_low --jeu dev [--limite 5] [--seuil 0.2]
+  uv run python evals/run_complet.py calibrer --config opus_low      (seuil sur dev, d'après le dernier passage)
+  uv run python evals/run_complet.py rapport                         (tableaux des configurations passées)
+  uv run python evals/run_complet.py relecture --config opus_low     (10 réponses tirées au hasard pour Michael)
+
+Caches (hors dépôt, `evals/.cache/`) : réponses par (modèle, effort, mode, question), jugements par
+(juge, effort du juge, question, réponse). Relancer ne repaie que ce qui manque.
+Budget : `evals/resultats/budget.json` cumule tout ce qui est payé à Claude (assistant + juge) ; le passage
+s'arrête proprement si le cumul ou la projection dépasse le budget (20 $ par défaut).
+Le temps mesuré inclut la recherche, mais les appels Voyage sont en cache pour les questions déjà vues.
+"""
+
+import argparse
+import hashlib
+import json
+import random
+import sys
+import time
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import anthropic  # noqa: E402
+import voyageai.error  # noqa: E402
+from dotenv import load_dotenv  # noqa: E402
+
+from assistant_rh.config import (INDEX_DIR, MODE_RECHERCHE, MODELE_BASE, MODELE_HAIKU, MODELE_JUGE,  # noqa: E402
+                                 MODELE_SONNET, PASSAGES_JSONL, RACINE)
+from assistant_rh.corpus.stockage import lire_passages  # noqa: E402
+from assistant_rh.modeles import Reponse  # noqa: E402
+from assistant_rh.pipeline import Assistant  # noqa: E402
+from assistant_rh.recherche.hybride import PassageNote, Recherche  # noqa: E402
+from assistant_rh.recherche.motscles import IndexMotsCles  # noqa: E402
+from assistant_rh.recherche.reclassement import ReclasseurVoyage  # noqa: E402
+from assistant_rh.recherche.vecteurs import IndexVecteurs, VectoriseurVoyage  # noqa: E402
+from assistant_rh.reponse.consigne import MESSAGE_REFUS  # noqa: E402
+from assistant_rh.reponse.controle import refus_avant_appel  # noqa: E402
+from evals.cache import ReclasseurEnCache, VectoriseurEnCache  # noqa: E402
+from evals.jeu import charger_jeu  # noqa: E402
+from evals.juge import EFFORT_JUGE, Jugement, juger, jugement_de_refus  # noqa: E402
+from evals.metriques import calculer_metriques, calibrer_seuil, est_abstention  # noqa: E402
+
+CACHE = RACINE / "evals" / ".cache"
+RESULTATS = RACINE / "evals" / "resultats"
+BUDGET_JSON = RESULTATS / "budget.json"
+BUDGET_USD = 20.0
+NOTE_TYPE = "reclasseur"
+GRAINE_RELECTURE = 20261126
+
+CONFIGS = {
+    "opus_low": (MODELE_BASE, "low"),
+    "sonnet_low": (MODELE_SONNET, "low"),
+    "haiku": (MODELE_HAIKU, "low"),
+    "opus_medium": (MODELE_BASE, "medium"),
+}
+
+
+class BudgetDepasse(Exception):
+    pass
+
+
+def _cle(*parties) -> str:
+    return hashlib.sha256("\x00".join(map(str, parties)).encode()).hexdigest()
+
+
+def _lire(chemin: Path, defaut):
+    return json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else defaut
+
+
+def _ecrire(chemin: Path, donnees) -> None:
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    tmp = chemin.with_suffix(".tmp")
+    tmp.write_text(json.dumps(donnees, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(chemin)
+
+
+class Budget:
+    def __init__(self, plafond: float):
+        self.plafond = plafond
+        self.etat = _lire(BUDGET_JSON, {"plafond_usd": plafond, "depense_usd": 0.0, "postes": {}})
+
+    @property
+    def depense(self) -> float:
+        return self.etat["depense_usd"]
+
+    def ajouter(self, poste: str, montant: float) -> None:
+        self.etat["depense_usd"] += montant
+        self.etat["postes"][poste] = self.etat["postes"].get(poste, 0.0) + montant
+        _ecrire(BUDGET_JSON, self.etat)
+
+    def verifier(self, projection: float | None = None) -> None:
+        if self.depense >= self.plafond:
+            raise BudgetDepasse(f"dépense cumulée {self.depense:.2f} $ ≥ budget {self.plafond:.2f} $")
+        if projection is not None and projection > self.plafond:
+            raise BudgetDepasse(f"projection {projection:.2f} $ > budget {self.plafond:.2f} $ "
+                                f"(dépensé {self.depense:.2f} $)")
+
+
+class RechercheEnregistree:
+    """Laisse passer la recherche et garde les passages notés de la dernière question."""
+
+    def __init__(self, recherche):
+        self._recherche = recherche
+        self.dernieres: list[PassageNote] = []
+
+    def rechercher(self, question, mode, k=None):
+        for essai in range(6):
+            try:
+                self.dernieres = (self._recherche.rechercher(question, mode) if k is None
+                                  else self._recherche.rechercher(question, mode, k=k))
+                return self.dernieres
+            except voyageai.error.RateLimitError:
+                if essai == 5:
+                    raise
+                print("  limite Voyage atteinte, pause de 30 s", flush=True)
+                time.sleep(30)
+
+
+def _meilleures_notes(notes: list[PassageNote]) -> dict[str, float]:
+    sortie: dict[str, float] = {}
+    for pn in notes:
+        if pn.note_type != "socle":
+            sortie[pn.note_type] = max(sortie.get(pn.note_type, float("-inf")), pn.note)
+    return sortie
+
+
+def _notes_depuis(cache_ligne) -> list[PassageNote]:
+    return [PassageNote.model_validate(n) for n in cache_ligne["notes"]]
+
+
+def _refus_seuil(r: Reponse, raison: str) -> Reponse:
+    return Reponse(texte=MESSAGE_REFUS, citations=[], refus=True, raison_refus=raison, phrases_sans_source=[],
+                   passages=r.passages, cout_usd=0.0, duree_s=0.0, modele=r.modele)
+
+
+def _questions(jeu: str):
+    passages = lire_passages(PASSAGES_JSONL)
+    qs = charger_jeu(RACINE / "evals" / "questions.yaml", passages)
+    return passages, [q for q in qs if jeu == "tous" or q.jeu == jeu]
+
+
+def passer(config: str, jeu: str, limite: int | None, seuil: float, budget_usd: float) -> Path:
+    load_dotenv(RACINE / ".env")
+    modele, effort = CONFIGS[config]
+    passages, questions = _questions(jeu)
+    if limite:
+        questions = questions[:limite]
+
+    vectoriseur = VectoriseurEnCache(VectoriseurVoyage(), CACHE / "questions.json")
+    reclasseur = ReclasseurEnCache(ReclasseurVoyage(), CACHE / "reclasseur.json")
+    recherche = RechercheEnregistree(Recherche(passages, IndexMotsCles.charger(INDEX_DIR / "bm25.pkl"),
+                                               IndexVecteurs.charger(INDEX_DIR), vectoriseur, reclasseur))
+    client = anthropic.Anthropic()
+    seuils = {NOTE_TYPE: seuil} if seuil > 0 else {}
+    assistant = Assistant(recherche, client, modele, MODE_RECHERCHE, seuils, effort=effort)
+
+    cache_rep_chemin, cache_jug_chemin = CACHE / "reponses.json", CACHE / "jugements.json"
+    cache_rep, cache_jug = _lire(cache_rep_chemin, {}), _lire(cache_jug_chemin, {})
+    budget = Budget(budget_usd)
+    lignes, payees, paye_ce_passage = [], 0, 0.0
+
+    try:
+        for n, q in enumerate(questions, start=1):
+            budget.verifier()
+            cle_r = _cle(modele, effort, MODE_RECHERCHE, q.question)
+            if cle_r in cache_rep:
+                brut = cache_rep[cle_r]
+                r = Reponse.model_validate(brut["reponse"])
+                notes = _notes_depuis(brut)
+                raison = refus_avant_appel(notes, seuils)
+                if raison:
+                    r = _refus_seuil(r, raison)
+                source = "cache"
+            else:
+                r = assistant.repondre(q.question)
+                notes = recherche.dernieres
+                source = "appel"
+                if r.cout_usd > 0:  # réponse payée : on la garde (un refus avant appel se recalcule gratuitement)
+                    cache_rep[cle_r] = {"reponse": r.model_dump(mode="json"),
+                                        "notes": [pn.model_dump(mode="json") for pn in notes]}
+                    _ecrire(cache_rep_chemin, cache_rep)
+                    budget.ajouter(f"assistant_{config}", r.cout_usd)
+                    paye_ce_passage += r.cout_usd
+
+            if r.refus:
+                j = jugement_de_refus()
+            else:
+                cle_j = _cle(MODELE_JUGE, EFFORT_JUGE, q.id, q.reponse_reference, r.texte,
+                             json.dumps([c.model_dump() for c in r.citations], ensure_ascii=False), r.appuis)
+                if cle_j in cache_jug:
+                    j = Jugement.model_validate(cache_jug[cle_j])
+                else:
+                    budget.verifier()
+                    j = juger(q, r, client)
+                    cache_jug[cle_j] = j.model_dump(mode="json")
+                    _ecrire(cache_jug_chemin, cache_jug)
+                    budget.ajouter("juge", j.cout_usd)
+                    paye_ce_passage += j.cout_usd
+                    source += "+juge"
+
+            if source != "cache":
+                payees += 1
+                if payees >= 5:  # projection : moyenne payée × questions restantes
+                    restantes = len(questions) - n
+                    budget.verifier(budget.depense + paye_ce_passage / payees * restantes)
+
+            lignes.append({"id": q.id, "jeu": q.jeu, "type": q.type, "notes_max": _meilleures_notes(notes),
+                           "reponse": r.model_dump(mode="json"), "jugement": j.model_dump(mode="json")})
+            print(f"{n:>2}/{len(questions)} {q.id:<4} {source:<11} refus={r.refus!s:<5} correcte={j.correcte!s:<5} "
+                  f"cout={r.cout_usd:.4f} juge={j.cout_usd:.4f} t={r.duree_s:.1f}s cumul={budget.depense:.2f} $",
+                  flush=True)
+    except BudgetDepasse as e:
+        print(f"ARRÊT : {e}", flush=True)
+    finally:
+        vectoriseur.sauver()
+        reclasseur.sauver()
+
+    RESULTATS.mkdir(exist_ok=True)
+    nom = f"complet_{config}_{jeu}{'_' + str(limite) if limite else ''}_{date.today().isoformat()}.json"
+    sortie = RESULTATS / nom
+    _ecrire(sortie, {"config": config, "modele": modele, "effort": effort, "mode": MODE_RECHERCHE, "jeu": jeu,
+                     "seuils": seuils, "juge": MODELE_JUGE, "effort_juge": EFFORT_JUGE,
+                     "complet": len(lignes) == len(questions), "lignes": lignes})
+    print(f"écrit : {sortie} ; payé pendant ce passage {paye_ce_passage:.2f} $ ; cumul {budget.depense:.2f} $")
+    return sortie
+
+
+def lire_resultats(chemin: Path):
+    """(données, lignes (question, réponse, jugement, notes_max))."""
+    donnees = _lire(chemin, None)
+    _, questions = _questions("tous")
+    par_id = {q.id: q for q in questions}
+    lignes = [(par_id[l["id"]], Reponse.model_validate(l["reponse"]), Jugement.model_validate(l["jugement"]),
+               l["notes_max"]) for l in donnees["lignes"]]
+    return donnees, lignes
+
+
+def _dernier(config: str, jeu: str) -> Path:
+    fichiers = sorted(RESULTATS.glob(f"complet_{config}_{jeu}_2*.json"))
+    if not fichiers:
+        raise FileNotFoundError(f"aucun résultat complet_{config}_{jeu}_*.json")
+    return fichiers[-1]
+
+
+def calibrer(config: str) -> None:
+    _, lignes = lire_resultats(_dernier(config, "dev"))
+    lignes = [l for l in lignes if l[0].jeu == "dev"]
+    seuil = calibrer_seuil(lignes, NOTE_TYPE)
+    print(f"seuil {NOTE_TYPE} calibré sur dev ({len(lignes)} questions) : {seuil:.4f}")
+    for q, r, j, notes in sorted(lignes, key=lambda l: l[3].get(NOTE_TYPE, 0)):
+        print(f"  {q.id:<4} {q.type:<11} doit_refuser={q.doit_refuser!s:<5} note={notes.get(NOTE_TYPE, 0):.4f} "
+              f"abstention={est_abstention(r, j)}")
+
+
+def _fmt(cle, v):
+    if v is None:
+        return "-"
+    if cle == "affirmations_sans_source":
+        return str(v)
+    if cle == "cout_moyen_usd":
+        return f"{v:.4f} $"
+    if cle == "temps_moyen_s":
+        return f"{v:.1f} s"
+    return f"{100 * v:.0f} %"
+
+
+OBJECTIFS = [("article_retrouve", "Bon article retrouvé", "≥ 90 %"), ("reponse_correcte", "Réponse correcte", "≥ 85 %"),
+             ("citations_fideles", "Citations fidèles", "≥ 95 %"),
+             ("affirmations_sans_source", "Affirmations sans source", "0"),
+             ("refus_corrects", "Refus corrects", "≥ 90 %"), ("refus_a_tort", "Refus à tort", "≤ 5 %"),
+             ("conflits_bien_tranches", "Conflits bien tranchés", "≥ 80 %"),
+             ("cout_moyen_usd", "Coût moyen par question", "≤ 0,03 $"), ("temps_moyen_s", "Temps moyen", "≤ 10 s")]
+
+
+def tient(cle, v) -> bool:
+    if v is None:
+        return False
+    return {"article_retrouve": v >= 0.90, "reponse_correcte": v >= 0.85, "citations_fideles": v >= 0.95,
+            "affirmations_sans_source": v == 0, "refus_corrects": v >= 0.90, "refus_a_tort": v <= 0.05,
+            "conflits_bien_tranches": v >= 0.80, "cout_moyen_usd": v <= 0.03, "temps_moyen_s": v <= 10}[cle]
+
+
+def rapport(configs: list[str]) -> None:
+    for jeu in ("test", "dev", "tous"):
+        print(f"\n### Jeu {jeu}\n")
+        mesures = {}
+        for c in configs:
+            _, lignes = lire_resultats(_dernier(c, "tous"))
+            mesures[c] = calculer_metriques([l[:3] for l in lignes if jeu == "tous" or l[0].jeu == jeu])
+        print("| Mesure | Objectif | " + " | ".join(configs) + " |")
+        print("|---|---|" + "---|" * len(configs))
+        for cle, nom, obj in OBJECTIFS:
+            cells = [f"{_fmt(cle, mesures[c][cle])}{'' if tient(cle, mesures[c][cle]) else ' ✗'}" for c in configs]
+            print(f"| {nom} | {obj} | " + " | ".join(cells) + " |")
+        print("\nEffectifs : " + "; ".join(f"{c} : " + ", ".join(f"{k[2:]} {v}" for k, v in mesures[c].items()
+                                                                  if k.startswith("n_")) for c in configs))
+
+
+def relecture(config: str, n: int = 10) -> None:
+    donnees, lignes = lire_resultats(_dernier(config, "tous"))
+    tirage = random.Random(GRAINE_RELECTURE).sample(lignes, n)
+    morceaux = [f"# Relecture humaine : {n} réponses tirées au hasard\n",
+                f"Configuration : `{config}` ({donnees['modele']}, effort {donnees['effort']}, seuils "
+                f"{donnees['seuils'] or 'aucun'}). Tirage : `random.Random({GRAINE_RELECTURE}).sample(lignes, {n})` "
+                f"sur les {len(lignes)} questions (dev et test), dans l'ordre du fichier de résultats.\n",
+                "Pour chaque réponse : lire la question, la référence, la réponse et les citations, puis cocher "
+                "**d'accord** ou **pas d'accord** avec le verdict du juge (et dire pourquoi si pas d'accord).\n"]
+    for k, (q, r, j, _) in enumerate(tirage, start=1):
+        cits = "\n".join(f"{i}. `{c.passage_id}` : « {c.texte_cite.strip()} »\n   - s'appuie : « "
+                         f"{r.appuis[i - 1] if i - 1 < len(r.appuis) else ''} »\n   - fidèle selon le juge : "
+                         f"{'oui' if i - 1 < len(j.citations_fideles) and j.citations_fideles[i - 1] else 'non'}"
+                         for i, c in enumerate(r.citations, start=1)) or "aucune"
+        conflit = {True: "oui", False: "non", None: "sans objet"}[j.conflit_bien_tranche]
+        morceaux.append(
+            f"\n---\n\n## {k}. {q.id} ({q.type}, jeu {q.jeu})\n\n**Question :** {q.question}\n\n"
+            f"**Réponse de référence :** {q.reponse_reference}\n\n"
+            f"**Articles attendus :** {', '.join(q.articles_attendus) or 'aucun'} ; doit refuser : "
+            f"{'oui' if q.doit_refuser else 'non'}\n\n"
+            f"**Réponse de l'assistant**{' (refus du pipeline : ' + (r.raison_refus or '') + ')' if r.refus else ''} :"
+            f"\n\n> " + r.texte.replace("\n", "\n> ") + f"\n\n**Citations :**\n\n{cits}\n\n"
+            f"**Verdict du juge :** correcte = {'oui' if j.correcte else 'non'} ; conflit bien tranché = {conflit} ; "
+            f"refuse de répondre = {'oui' if j.refuse_de_repondre else 'non'} ; ne tranche pas = "
+            f"{'oui' if j.ne_tranche_pas else 'non'}\n\n> {j.commentaire}\n\n"
+            f"**Michael :** [ ] d'accord   [ ] pas d'accord   — commentaire : \n")
+    chemin = RACINE / "evals" / "relecture_michael.md"
+    chemin.write_text("\n".join(morceaux), encoding="utf-8")
+    print(f"écrit : {chemin}")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    sous = ap.add_subparsers(dest="action", required=True)
+    p = sous.add_parser("passer")
+    p.add_argument("--config", choices=CONFIGS, required=True)
+    p.add_argument("--jeu", choices=("dev", "test", "tous"), default="dev")
+    p.add_argument("--limite", type=int)
+    p.add_argument("--seuil", type=float, default=0.0)
+    p.add_argument("--budget", type=float, default=BUDGET_USD)
+    c = sous.add_parser("calibrer")
+    c.add_argument("--config", choices=CONFIGS, default="opus_low")
+    r = sous.add_parser("rapport")
+    r.add_argument("--configs", nargs="+", default=["opus_low", "sonnet_low", "haiku"])
+    rl = sous.add_parser("relecture")
+    rl.add_argument("--config", choices=CONFIGS, required=True)
+    args = ap.parse_args()
+    if args.action == "passer":
+        passer(args.config, args.jeu, args.limite, args.seuil, args.budget)
+    elif args.action == "calibrer":
+        calibrer(args.config)
+    elif args.action == "rapport":
+        rapport(args.configs)
+    else:
+        relecture(args.config)
+
+
+if __name__ == "__main__":
+    main()

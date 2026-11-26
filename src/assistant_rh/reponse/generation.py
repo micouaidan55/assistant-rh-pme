@@ -139,16 +139,24 @@ def generer(question: str, passages: list[PassageNote], modele: str, client,
     brut = "".join(b.text for b in blocs_texte)
     refus = brut.lstrip().startswith(BALISE_REFUS)
 
-    citations, appuis, morceaux = [], [], []
+    citations, plages_cit, morceaux, pos = [], [], [], 0
     for b in blocs_texte:
+        t = b.text.replace(BALISE_REFUS, "")
         cits = [c for c in (b.citations or []) if getattr(c, "type", None) == "search_result_location"
                 and 0 <= c.search_result_index < len(passages)]
         for c in cits:
             cit = Citation(passage_id=passages[c.search_result_index].passage.id, texte_cite=c.cited_text)
             if cit not in citations:
                 citations.append(cit)
-                appuis.append(b.text.replace(BALISE_REFUS, "").strip())
-        morceaux.append((b.text.replace(BALISE_REFUS, ""), bool(cits)))
+                plages_cit.append((pos, pos + len(t)))
+        morceaux.append((t, bool(cits)))
+        pos += len(t)
+
+    # Phrase(s) entière(s) qui contiennent le bloc cité : ce que la réponse affirme avec cette citation.
+    complet = "".join(t for t, _ in morceaux)
+    phrases_pos = _decouper(complet)
+    appuis = [" ".join(complet[d:f].strip() for d, f in phrases_pos if d < bf and bd < f and complet[d:f].strip())
+              for bd, bf in plages_cit]
 
     return ResultatGeneration(
         texte="".join(t for t, _ in morceaux).strip(),

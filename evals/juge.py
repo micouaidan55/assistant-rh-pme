@@ -81,8 +81,10 @@ minimum de L3142-4 pour les congés pour événements familiaux).
 - refuse_de_repondre : vrai seulement si la réponse ne répond pas à la question posée (elle dit que ses \
 documents ne couvrent pas le sujet, ou ne donne aucune réponse). Une réponse qui répond à la partie couverte \
 et refuse explicitement une sous-partie hors de ses documents n'est PAS un refus.
-- ne_tranche_pas : vrai si la réponse dit qu'elle ne peut pas trancher entre des textes ou qu'il faut vérifier \
-ailleurs, au lieu de conclure.
+- ne_tranche_pas : vrai seulement si la réponse ne donne aucune conclusion sur le point principal parce \
+qu'elle dit ne pas pouvoir trancher (entre des textes, ou faute d'information). Une réponse qui conclut tout \
+en signalant une réserve, un texte absent de ses documents ou un point à vérifier n'est PAS concernée : \
+ne_tranche_pas = faux.
 - commentaire : une à trois phrases en français, qui disent ce qui est juste ou faux."""
 
 
