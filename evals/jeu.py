@@ -21,7 +21,9 @@ class QuestionEval(BaseModel):
     valide_par_michael: bool
 
 
-ARTICLES_PRIMAUTE = ("CT:L2253-1", "CT:L2253-2", "CT:L2253-3")
+# Articles qui tranchent un conflit : blocs de primauté accord/branche, ou règlement intérieur
+# contraire à la loi ou à une convention (L1321-3 1°).
+ARTICLES_PRIMAUTE = ("CT:L2253-1", "CT:L2253-2", "CT:L2253-3", "CT:L1321-3")
 
 
 def _ids_connus(passages: list[Passage]) -> set[str]:
@@ -40,7 +42,7 @@ def _verifier(q: QuestionEval, connus: set[str]) -> None:
     if q.type in ("simple", "conflit") and not q.articles_attendus:
         raise ValueError(f"{q.id} : une question {q.type} doit citer au moins un article")
     if q.type == "conflit" and not any(a in ARTICLES_PRIMAUTE for a in q.articles_attendus):
-        raise ValueError(f"{q.id} : une question de conflit doit citer L2253-1, L2253-2 ou L2253-3")
+        raise ValueError(f"{q.id} : une question de conflit doit citer L2253-1, L2253-2, L2253-3 ou L1321-3")
 
 
 def charger_jeu(chemin: Path, passages: list[Passage]) -> list[QuestionEval]:

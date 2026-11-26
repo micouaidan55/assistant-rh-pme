@@ -20,7 +20,7 @@ def _passage(id_):
 
 
 MINI = [_passage("CT:L3142-4"), _passage("CT:L2253-3"), _passage("IDCC1619:Art. 3.4#1"),
-        _passage("IDCC1619:Art. 3.4#2"), _passage("AE:Article 6")]
+        _passage("IDCC1619:Art. 3.4#2"), _passage("AE:Article 6"), _passage("CT:L1321-3"), _passage("RI:Article 6")]
 
 
 def test_repartition_80_questions():
@@ -97,6 +97,26 @@ def test_conflit_sans_article_l2253_refuse(tmp_path):
         "  articles_attendus: ['AE:Article 6']\n  doit_refuser: false\n  incertain: false\n"
         "  jeu: dev\n  valide_par_michael: false\n", encoding="utf-8")
     with pytest.raises(ValueError, match="L2253"):
+        charger_jeu(f, MINI)
+
+
+def test_conflit_reglement_interieur_avec_l1321_3_accepte(tmp_path):
+    # Un règlement intérieur contraire à un texte supérieur : c'est L1321-3 qui tranche
+    f = tmp_path / "q.yaml"
+    f.write_text(
+        "- id: c01\n  type: conflit\n  question: Arrêt sous 24 h ?\n  reponse_reference: 48 h.\n"
+        "  articles_attendus: ['RI:Article 6', 'CT:L1321-3']\n  doit_refuser: false\n"
+        "  incertain: false\n  jeu: dev\n  valide_par_michael: false\n", encoding="utf-8")
+    assert charger_jeu(f, MINI)[0].id == "c01"
+
+
+def test_conflit_sans_article_de_primaute_nomme_l1321_3(tmp_path):
+    f = tmp_path / "q.yaml"
+    f.write_text(
+        "- id: c01\n  type: conflit\n  question: Arrêt sous 24 h ?\n  reponse_reference: 48 h.\n"
+        "  articles_attendus: ['RI:Article 6']\n  doit_refuser: false\n  incertain: false\n"
+        "  jeu: dev\n  valide_par_michael: false\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="L1321-3"):
         charger_jeu(f, MINI)
 
 
