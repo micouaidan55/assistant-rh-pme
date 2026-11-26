@@ -9,7 +9,7 @@ MODELE_SONNET = "claude-sonnet-5-5"
 MODELE_HAIKU = "claude-haiku-5-5"
 
 # Modèles Voyage : identifiants à vérifier sur docs.voyageai.com
-MODELE_EMBEDDING = "voyage-3.5"  # à vérifier sur docs.voyageai.com
+MODELE_EMBEDDING = "voyage-4"  # vérifié sur docs.voyageai.com le 26/11/2026 (génération 4, multilingue)
 MODELE_RERANK = "rerank-2.5"  # à vérifier sur docs.voyageai.com
 
 # Récupération
