@@ -148,3 +148,28 @@ def test_reponse_payee_gardee_meme_si_le_compteur_ne_s_ecrit_pas(tmp_path, monke
     monkeypatch.setattr(p, "compter", compter_en_panne)
     reponse, message = poser_question("Combien de jours ?", lambda: FauxAssistant(), p)
     assert reponse == "réponse" and message is None
+
+
+class _VerrouEspion:
+    def __init__(self):
+        self.pris = 0
+        self.tenu = False
+
+    def __enter__(self):
+        self.pris += 1
+        self.tenu = True
+
+    def __exit__(self, *a):
+        self.tenu = False
+
+
+def test_peut_poser_lit_le_compteur_sous_le_verrou(tmp_path, monkeypatch):
+    from app import plafond as module
+    espion = _VerrouEspion()
+    monkeypatch.setattr(module, "_VERROU", espion)
+    p = Plafond(tmp_path / "c.json", 2, _a_10h)
+    lu_sous_verrou = []
+    lire = p._lire
+    monkeypatch.setattr(p, "_lire", lambda: (lu_sous_verrou.append(espion.tenu), lire())[1])
+    assert p.peut_poser() is True
+    assert espion.pris == 1 and lu_sous_verrou == [True]

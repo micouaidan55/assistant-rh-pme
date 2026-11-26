@@ -195,9 +195,11 @@ def onglet_couts() -> None:
     if retenue:
         cout = m[retenue]["cout_moyen_usd"]
         st.markdown(f"Avec le modèle retenu ({resultats.nom_config(retenue)}) et la limite de "
-                    f"{PLAFOND_QUESTIONS_JOUR} questions libres par jour, la démo coûte au plus environ "
+                    f"{PLAFOND_QUESTIONS_JOUR} questions libres par jour, la démo coûte environ "
                     f"**{PLAFOND_QUESTIONS_JOUR * cout:.2f} $ par jour**".replace(".", ",") +
-                    ". Les 5 exemples ne coûtent rien : leurs réponses sont calculées une fois pour toutes.")
+                    ", tant que le service ne redémarre pas (le compteur repart à zéro à chaque réveil du "
+                    "serveur gratuit ; la dépense est bornée par la limite mensuelle de la clé API de la démo). "
+                    "Les 5 exemples ne coûtent rien : leurs réponses sont calculées une fois pour toutes.")
         st.markdown("**Question par question (modèle retenu, jeu de test)**")
         detail = resultats.couts_par_question(retenue)
         st.bar_chart({d["Question"]: d["Coût ($)"] for d in detail}, x_label="question", y_label="coût ($)")

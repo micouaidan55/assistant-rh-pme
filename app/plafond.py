@@ -1,8 +1,10 @@
 """Plafond de questions libres par jour (heure de Paris), pour protéger le compte API de la démo.
 
 Le compteur est un petit fichier JSON `{date_paris: n}` dans `ASSISTANT_RH_COMPTEUR_DIR` (par défaut
-`data/compteur/`). Sur Render gratuit, il n'y a pas de disque durable : un redémarrage du service remet le
-compteur à zéro. C'est accepté pour une démo (au pire, quelques dizaines de centimes de plus dans la journée).
+`data/compteur/`). Sur Render gratuit, il n'y a pas de disque durable, et le service se met en veille après
+quelques minutes sans visite : chaque réveil ou redémarrage remet le compteur à zéro. Le plafond limite donc
+les abus dans une même session du service, il ne borne pas la dépense du jour. Le vrai garde-fou est hors du
+code : une clé Anthropic dédiée à la démo avec une limite de dépense mensuelle, et une limite côté Voyage.
 """
 
 import json
@@ -63,7 +65,8 @@ class Plafond:
         return n if isinstance(n, int) else 0
 
     def peut_poser(self) -> bool:
-        return self.nombre_du_jour() < self._limite
+        with _VERROU:  # même verrou que `compter` : pas de lecture pendant une écriture
+            return self.nombre_du_jour() < self._limite
 
     def compter(self) -> None:
         with _VERROU:

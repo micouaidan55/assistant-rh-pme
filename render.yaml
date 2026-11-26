@@ -22,7 +22,9 @@ services:
         sync: false
       - key: VOYAGE_API_KEY
         sync: false
-      # Compteur du plafond de questions par jour : Render gratuit n'a pas de disque durable, donc le compteur
-      # repart à zéro à chaque redémarrage du service. C'est accepté : le coût reste borné par le plafond du jour.
+      # Compteur du plafond de questions par jour : Render gratuit n'a pas de disque durable et met le service en
+      # veille après inactivité, donc le compteur repart à zéro à chaque réveil ou redémarrage. Le plafond ne borne
+      # pas la dépense : le vrai garde-fou est la limite de dépense mensuelle de la clé Anthropic dédiée à la démo
+      # et la limite fixée côté Voyage.
       - key: ASSISTANT_RH_COMPTEUR_DIR
         value: /tmp/assistant-rh

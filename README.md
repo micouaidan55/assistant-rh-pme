@@ -121,7 +121,7 @@ Règle fixée d'avance : le moins cher qui tient tous les objectifs, sinon celui
 ### Coût
 
 - Une question coûte en moyenne **0,0176 $** à Claude (Sonnet), plus environ **0,0015 $** de reclassement chez Voyage. Les refus décidés avant l'appel ne coûtent rien.
-- La démo en ligne limite le nombre de questions libres par jour pour protéger le compte ; les 5 exemples sont calculés une fois pour toutes et ne coûtent rien.
+- La démo en ligne limite le nombre de questions libres par jour ; ce compteur repart à zéro à chaque réveil du serveur gratuit (voir [Mise en ligne](#mise-en-ligne)). Les 5 exemples sont calculés une fois pour toutes et ne coûtent rien.
 - **Dépense totale de l'évaluation : 8,03 $** sur un budget de 20 $ (assistant Opus 3,02 $, Sonnet 1,13 $, Haiku 0,09 $, juge 3,79 $), plus quelques centimes de Voyage.
 
 Pour refaire les mesures : `uv run python evals/run_recherche.py --jeu dev --essai retenu` (recherche), puis `uv run python evals/run_complet.py passer --config sonnet_low --jeu tous --seuil 0.5636` et `rapport` (payant ; les caches de `evals/.cache/` évitent de repayer). Décisions datées : `evals/DECISIONS.md`.
@@ -136,6 +136,10 @@ uv run streamlit run app/main.py
 ```
 
 Les textes, l'index et les vecteurs sont dans le dépôt : rien à construire. Les 5 exemples sont servis depuis `data/exemples.json`, sans appel à Claude ni à Voyage. Une question libre appelle Voyage (recherche) et Claude (réponse), environ 2 centimes. Le dépôt contient aussi la configuration Render de la démo en ligne (`render.yaml`).
+
+### Mise en ligne
+
+La démo tourne sur Render, offre gratuite (`render.yaml`). Le plafond de questions libres par jour est compté dans un fichier de `/tmp` : Render gratuit n'a pas de disque durable et met le service en veille après quelques minutes sans visite, donc le compteur repart à zéro à chaque réveil. Le plafond freine les abus, il ne borne pas la dépense. **Le vrai garde-fou est ailleurs** : la démo utilise une clé Anthropic dédiée, avec une limite de dépense mensuelle fixée dans la console Anthropic, et une limite de dépense côté Voyage AI.
 
 ## Architecture
 
@@ -180,6 +184,7 @@ uv run pytest
 - Une question à la fois, sans conversation. L'assistant cite la règle de calcul, il ne calcule ni paie ni indemnité.
 - Textes figés à leur date de téléchargement : il faut relancer la mise à jour pour suivre les changements de la loi ou de la convention.
 - Le temps mesuré profite d'un cache des appels Voyage : en production, compter environ une seconde de plus.
+- **Plafond du jour non durable** : sur Render gratuit, le compteur de questions repart à zéro à chaque réveil du service. La dépense de la démo est bornée par les limites mensuelles des clés Anthropic et Voyage dédiées, pas par le code.
 
 ## Avertissement
 
