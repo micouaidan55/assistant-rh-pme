@@ -1,9 +1,11 @@
 """Doubles de test partagés."""
 
 import hashlib
+from datetime import date
 
 import numpy as np
 
+from assistant_rh.modeles import Passage
 from assistant_rh.recherche.motscles import tokeniser
 
 DIM = 64
@@ -76,3 +78,23 @@ def fausse_reponse(blocs, stop_reason="end_turn", input_tokens=1000, output_toke
     return BetaMessage(id="msg_faux", type="message", role="assistant", model="claude-opus-5-5",
                        content=contenu, stop_reason=stop_reason, stop_sequence=None,
                        usage=BetaUsage(input_tokens=input_tokens, output_tokens=output_tokens))
+
+
+class FauxReclasseur:
+    """Note chaque texte par le nombre d'occurrences de « mariage » ; enregistre ce qu'il reçoit."""
+
+    def __init__(self):
+        self.nb_textes_recus = 0
+        self.top_k_recu = None
+
+    def reclasser(self, question, textes, top_k):
+        self.nb_textes_recus = len(textes)
+        self.top_k_recu = top_k
+        notes = sorted(enumerate(textes), key=lambda x: -x[1].count("mariage"))
+        return [(i, 1 / (1 + r)) for r, (i, _) in enumerate(notes[:top_k])]
+
+
+def _gros_corpus(n=100):
+    return [Passage(id=f"CT:L{i}", texte=f"mariage congé règle numéro {i} travail", article=f"L{i}",
+                    titre_texte="Code du travail", niveau="loi", date_version=date(2026, 11, 20),
+                    url=None, invente=False) for i in range(n)]

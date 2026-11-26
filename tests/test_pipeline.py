@@ -9,8 +9,8 @@ from assistant_rh.recherche.hybride import Recherche
 from assistant_rh.recherche.motscles import IndexMotsCles
 from assistant_rh.recherche.vecteurs import IndexVecteurs
 from assistant_rh.reponse.consigne import MESSAGE_REFUS
-from tests.faux import FauxClientAnthropic, FauxVectoriseur, citation_sr, fausse_reponse
-from tests.test_hybride import FauxReclasseur, _gros_corpus
+from tests.faux import (FauxClientAnthropic, FauxReclasseur, FauxVectoriseur, _gros_corpus, citation_sr,
+                        fausse_reponse)
 
 PASSAGES = _gros_corpus()
 

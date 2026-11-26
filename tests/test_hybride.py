@@ -9,22 +9,8 @@ from assistant_rh.recherche.hybride import Recherche
 from assistant_rh.recherche.motscles import IndexMotsCles
 from assistant_rh.recherche.reclassement import ReclasseurVoyage
 from assistant_rh.recherche.vecteurs import IndexVecteurs
-from tests.faux import FauxVectoriseur
+from tests.faux import FauxReclasseur, FauxVectoriseur, _gros_corpus
 from tests.test_motscles import PASSAGES_TEST
-
-
-class FauxReclasseur:
-    """Note chaque texte par le nombre d'occurrences de « mariage » ; enregistre ce qu'il reçoit."""
-
-    def __init__(self):
-        self.nb_textes_recus = 0
-        self.top_k_recu = None
-
-    def reclasser(self, question, textes, top_k):
-        self.nb_textes_recus = len(textes)
-        self.top_k_recu = top_k
-        notes = sorted(enumerate(textes), key=lambda x: -x[1].count("mariage"))
-        return [(i, 1 / (1 + r)) for r, (i, _) in enumerate(notes[:top_k])]
 
 
 def _recherche(passages, reclasseur):
@@ -35,12 +21,6 @@ def _recherche(passages, reclasseur):
 
 FAUX_RECLASSEUR = FauxReclasseur()
 RECHERCHE = _recherche(PASSAGES_TEST, FAUX_RECLASSEUR)
-
-
-def _gros_corpus(n=100):
-    return [Passage(id=f"CT:L{i}", texte=f"mariage congé règle numéro {i} travail", article=f"L{i}",
-                    titre_texte="Code du travail", niveau="loi", date_version=date(2026, 11, 20),
-                    url=None, invente=False) for i in range(n)]
 
 
 def test_mode_hybride_reclasse_renvoie_8_notes_du_reclasseur():
