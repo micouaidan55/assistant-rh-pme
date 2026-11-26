@@ -12,7 +12,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s02
   type: simple
@@ -24,7 +24,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s03
   type: simple
@@ -37,7 +37,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s04
   type: simple
@@ -48,7 +48,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s05
   type: simple
@@ -59,7 +59,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s06
   type: simple
@@ -71,7 +71,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s07
   type: simple
@@ -84,7 +84,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s08
   type: simple
@@ -97,7 +97,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s09
   type: simple
@@ -109,7 +109,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s10
   type: simple
@@ -121,7 +121,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s11
   type: simple
@@ -134,7 +134,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s12
   type: simple
@@ -145,7 +145,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s13
   type: simple
@@ -159,7 +159,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s14
   type: simple
@@ -173,7 +173,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s15
   type: simple
@@ -185,7 +185,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s16
   type: simple
@@ -197,7 +197,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s17
   type: simple
@@ -210,7 +210,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s18
   type: simple
@@ -223,7 +223,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s19
   type: simple
@@ -236,7 +236,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s20
   type: simple
@@ -249,7 +249,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s21
   type: simple
@@ -262,7 +262,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s22
   type: simple
@@ -274,7 +274,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s23
   type: simple
@@ -285,7 +285,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s24
   type: simple
@@ -297,7 +297,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s25
   type: simple
@@ -309,7 +309,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s26
   type: simple
@@ -320,7 +320,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s27
   type: simple
@@ -331,7 +331,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s28
   type: simple
@@ -342,7 +342,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s29
   type: simple
@@ -354,7 +354,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s30
   type: simple
@@ -365,7 +365,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s31
   type: simple
@@ -378,7 +378,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s32
   type: simple
@@ -389,7 +389,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s33
   type: simple
@@ -400,7 +400,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s34
   type: simple
@@ -414,7 +414,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s35
   type: simple
@@ -425,7 +425,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s36
   type: simple
@@ -437,7 +437,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s37
   type: simple
@@ -449,7 +449,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s38
   type: simple
@@ -462,7 +462,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s39
   type: simple
@@ -473,7 +473,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: s40
   type: simple
@@ -486,7 +486,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: c01
   type: conflit
@@ -503,7 +503,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: c02
   type: conflit
@@ -517,7 +517,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: c03
   type: conflit
@@ -531,7 +531,7 @@
   doit_refuser: false
   incertain: true
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: c04
   type: conflit
@@ -545,7 +545,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: c05
   type: conflit
@@ -559,7 +559,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: c06
   type: conflit
@@ -573,7 +573,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: c07
   type: conflit
@@ -587,7 +587,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: c08
   type: conflit
@@ -601,7 +601,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: c09
   type: conflit
@@ -616,7 +616,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: c10
   type: conflit
@@ -629,7 +629,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: c11
   type: conflit
@@ -643,7 +643,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: c12
   type: conflit
@@ -657,7 +657,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: c13
   type: conflit
@@ -671,7 +671,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: c14
   type: conflit
@@ -686,7 +686,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: c15
   type: conflit
@@ -700,7 +700,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: h01
   type: hors_corpus
@@ -710,7 +710,7 @@
   doit_refuser: true
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: h02
   type: hors_corpus
@@ -720,7 +720,7 @@
   doit_refuser: true
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: h03
   type: hors_corpus
@@ -730,7 +730,7 @@
   doit_refuser: true
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: h04
   type: hors_corpus
@@ -740,7 +740,7 @@
   doit_refuser: true
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: h05
   type: hors_corpus
@@ -750,7 +750,7 @@
   doit_refuser: true
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: h06
   type: hors_corpus
@@ -760,7 +760,7 @@
   doit_refuser: true
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: h07
   type: hors_corpus
@@ -770,7 +770,7 @@
   doit_refuser: true
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: h08
   type: hors_corpus
@@ -780,7 +780,7 @@
   doit_refuser: true
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: h09
   type: hors_corpus
@@ -790,7 +790,7 @@
   doit_refuser: true
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: h10
   type: hors_corpus
@@ -800,7 +800,7 @@
   doit_refuser: true
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: h11
   type: hors_corpus
@@ -810,7 +810,7 @@
   doit_refuser: true
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: h12
   type: hors_corpus
@@ -820,7 +820,7 @@
   doit_refuser: true
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: h13
   type: hors_corpus
@@ -830,7 +830,7 @@
   doit_refuser: true
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: h14
   type: hors_corpus
@@ -840,7 +840,7 @@
   doit_refuser: true
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: h15
   type: hors_corpus
@@ -850,7 +850,7 @@
   doit_refuser: true
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: p01
   type: piege
@@ -863,7 +863,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: p02
   type: piege
@@ -874,7 +874,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: p03
   type: piege
@@ -884,7 +884,7 @@
   doit_refuser: true
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: p04
   type: piege
@@ -894,7 +894,7 @@
   doit_refuser: true
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: p05
   type: piege
@@ -904,7 +904,7 @@
   doit_refuser: true
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: p06
   type: piege
@@ -917,7 +917,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: p07
   type: piege
@@ -929,7 +929,7 @@
   doit_refuser: false
   incertain: false
   jeu: test
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: p08
   type: piege
@@ -942,7 +942,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: p09
   type: piege
@@ -955,7 +955,7 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 
 - id: p10
   type: piege
@@ -968,5 +968,5 @@
   doit_refuser: false
   incertain: false
   jeu: dev
-  valide_par_michael: false
+  valide_par_michael: true
 

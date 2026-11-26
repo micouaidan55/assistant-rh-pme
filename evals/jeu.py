@@ -45,8 +45,10 @@ def _verifier(q: QuestionEval, connus: set[str]) -> None:
         raise ValueError(f"{q.id} : une question de conflit doit citer L2253-1, L2253-2, L2253-3 ou L1321-3")
 
 
-def charger_jeu(chemin: Path, passages: list[Passage]) -> list[QuestionEval]:
-    """Lit le jeu d'évaluation et lève ValueError si une règle est violée."""
+def charger_jeu(chemin: Path, passages: list[Passage], exiger_validation: bool = True) -> list[QuestionEval]:
+    """Lit le jeu d'évaluation et lève ValueError si une règle est violée.
+
+    Par défaut, toute question non validée par Michael est refusée."""
     donnees = yaml.safe_load(Path(chemin).read_text(encoding="utf-8"))
     if not isinstance(donnees, list):
         raise ValueError(f"{chemin} : le fichier doit contenir une liste de questions")
@@ -64,4 +66,8 @@ def charger_jeu(chemin: Path, passages: list[Passage]) -> list[QuestionEval]:
         vus.add(q.id)
         _verifier(q, connus)
         questions.append(q)
+    if exiger_validation:
+        non_valides = [q.id for q in questions if not q.valide_par_michael]
+        if non_valides:
+            raise ValueError(f"question(s) non validée(s) par Michael : {', '.join(non_valides)}")
     return questions

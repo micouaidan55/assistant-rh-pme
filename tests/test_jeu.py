@@ -45,15 +45,27 @@ def test_jeu_test_environ_un_tiers_de_chaque_type():
         assert 0.25 <= sum(q.jeu == "test" for q in qs) / len(qs) <= 0.40
 
 
-def test_tous_les_brouillons_non_valides():
-    j = charger_jeu(QUESTIONS, PASSAGES)
-    assert not any(q.valide_par_michael for q in j)
+def test_jeu_reel_valide_par_michael():
+    j = charger_jeu(QUESTIONS, PASSAGES, exiger_validation=True)
+    assert len(j) == 80
+    assert all(q.valide_par_michael for q in j)
+
+
+def test_question_non_validee_refusee_par_defaut(tmp_path):
+    f = tmp_path / "q.yaml"
+    f.write_text(
+        "- id: x01\n  type: simple\n  question: Q ?\n  reponse_reference: R.\n"
+        "  articles_attendus: ['CT:L3142-4']\n  doit_refuser: false\n"
+        "  incertain: false\n  jeu: dev\n  valide_par_michael: false\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="x01"):
+        charger_jeu(f, MINI)
+    assert charger_jeu(f, MINI, exiger_validation=False)[0].id == "x01"
 
 
 # Règles du chargeur, sur une petite fixture
 
 def test_fixture_valide_chargee():
-    j = charger_jeu(FIX / "questions_mini.yaml", MINI)
+    j = charger_jeu(FIX / "questions_mini.yaml", MINI, exiger_validation=False)
     assert [q.id for q in j] == ["s01", "c01", "h01", "p01"]
     assert isinstance(j[0], QuestionEval)
     assert j[2].articles_attendus == []
@@ -61,7 +73,7 @@ def test_fixture_valide_chargee():
 
 def test_id_de_base_accepte_si_un_morceau_existe():
     # "IDCC1619:Art. 3.4" n'existe que sous la forme "IDCC1619:Art. 3.4#1" et "#2"
-    j = charger_jeu(FIX / "questions_mini.yaml", MINI)
+    j = charger_jeu(FIX / "questions_mini.yaml", MINI, exiger_validation=False)
     assert "IDCC1619:Art. 3.4" in j[0].articles_attendus
 
 
@@ -107,7 +119,7 @@ def test_conflit_reglement_interieur_avec_l1321_3_accepte(tmp_path):
         "- id: c01\n  type: conflit\n  question: Arrêt sous 24 h ?\n  reponse_reference: 48 h.\n"
         "  articles_attendus: ['RI:Article 6', 'CT:L1321-3']\n  doit_refuser: false\n"
         "  incertain: false\n  jeu: dev\n  valide_par_michael: false\n", encoding="utf-8")
-    assert charger_jeu(f, MINI)[0].id == "c01"
+    assert charger_jeu(f, MINI, exiger_validation=False)[0].id == "c01"
 
 
 def test_conflit_sans_article_de_primaute_nomme_l1321_3(tmp_path):
