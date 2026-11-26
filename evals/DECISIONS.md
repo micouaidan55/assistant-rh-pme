@@ -2,7 +2,7 @@
 
 ## 2026-11-26 : Mode de recherche
 
-Mesure : « bon article dans les 8 passages » (tous les articles attendus présents), jeu dev, 41 questions comptées
+Mesure : « bon article dans les 8 passages + socle éventuel » (tous les articles attendus présents ; à cette première passe, le socle de hiérarchie n'existait pas encore : 8 passages exactement), jeu dev, 41 questions comptées
 (simple 26, conflit 10, piège 5 ; hors corpus et pièges sans article attendu exclus). Détail : `evals/resultats/recherche_2026-11-26.json`.
 
 | Mode | simple | conflit | piege | global |
@@ -15,7 +15,7 @@ Mesure : « bon article dans les 8 passages » (tous les articles attendus prés
 **Décision : garder `hybride_reclasse`** (56 % contre 34 % pour `hybride`, +22 points, seuil de 3 points largement dépassé).
 `MODE_RECHERCHE` reste `"hybride_reclasse"`.
 
-**Objectif spec (≥ 90 %) non atteint** : 56 %. Aucun réglage de la recherche fait dans cette tâche.
+**Objectif spec (≥ 90 %) non atteint** : 56 %. Aucun réglage de la recherche fait dans cette tâche : il est fait plus bas, section [« Réglage de la recherche »](#26112026--réglage-de-la-recherche) (80 % sur dev avec la configuration retenue).
 
 Pistes d'après les échecs : `CT:L2253-3` manque dans 9 des 18 échecs (c03, c04, c07, c08, c11, c15, p06, p08, s14) : article de primauté
 dont le texte est abstrait (« matières autres que celles mentionnées aux articles L. 2253-1… ») et sans lien lexical avec la question ;

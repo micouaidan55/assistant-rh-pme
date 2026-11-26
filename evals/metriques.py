@@ -1,4 +1,4 @@
-"""Métriques de recherche : « bon article dans les 8 passages »."""
+"""Métriques de recherche : « bon article dans les 8 passages + socle éventuel » (passages donnés à Claude)."""
 
 TYPES = ("simple", "conflit", "piege")
 

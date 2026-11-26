@@ -1,4 +1,4 @@
-# Recherche : bon article dans les 8 passages (jeu dev, 2026-11-26)
+# Recherche : bon article dans les 8 passages + socle éventuel (jeu dev, 2026-11-26 ; première passe, sans socle)
 
 Questions comptées : 41 (simple 26, conflit 10, piege 5) ; hors corpus et questions sans article attendu exclues.
 
