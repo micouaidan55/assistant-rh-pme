@@ -23,9 +23,11 @@ class ReclasseurVoyage:
             raise RuntimeError("VOYAGE_API_KEY absente : la mettre dans .env ou dans l'environnement.")
         self._client = voyageai.Client(api_key=cle)
         self._modele = modele
+        self.jetons = 0  # jetons facturés depuis la création (suivi du coût)
 
     def reclasser(self, question: str, textes: list[str], top_k: int) -> list[tuple[int, float]]:
         if not textes:
             return []
         r = self._client.rerank(question, textes, model=self._modele, top_k=top_k)
+        self.jetons += getattr(r, "total_tokens", 0) or 0
         return [(x.index, float(x.relevance_score)) for x in r.results]

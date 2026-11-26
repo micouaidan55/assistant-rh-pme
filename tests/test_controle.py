@@ -82,3 +82,19 @@ def test_message_refus_exact():
     assert MESSAGE_REFUS == ("Ce point n'est pas couvert par mes documents (Code du travail, convention des "
                              "cabinets dentaires, documents du cabinet). Je préfère ne pas répondre plutôt "
                              "que risquer une erreur.")
+
+
+def test_passages_socle_ne_bloquent_pas_le_refus():
+    # Un passage « socle » n'a pas de seuil : il ne doit pas empêcher le refus des 8 passages trop faibles.
+    passages = [PN(note=0.1), PN(note=0.0, note_type="socle", id="CT:L2253-3")]
+    assert refus_avant_appel(passages, {"reclasseur": 0.3}) is not None
+    assert "0.100" in refus_avant_appel(passages, {"reclasseur": 0.3})
+
+
+def test_passages_socle_ne_declenchent_pas_le_refus():
+    passages = [PN(note=0.5), PN(note=0.0, note_type="socle", id="CT:L2253-3")]
+    assert refus_avant_appel(passages, {"reclasseur": 0.3, "socle": 1.0}) is None
+
+
+def test_que_des_passages_socle_donne_un_refus():
+    assert refus_avant_appel([PN(note=0.0, note_type="socle")], {}) == "Aucun passage trouvé."

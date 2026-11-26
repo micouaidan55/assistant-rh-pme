@@ -98,3 +98,21 @@ def _gros_corpus(n=100):
     return [Passage(id=f"CT:L{i}", texte=f"mariage congé règle numéro {i} travail", article=f"L{i}",
                     titre_texte="Code du travail", niveau="loi", date_version=date(2026, 11, 20),
                     url=None, invente=False) for i in range(n)]
+
+
+SOCLE_TEST = ["CT:L2253-1", "CT:L2253-3", "CT:L1321-3"]
+
+
+def corpus_niveaux(niveau_mariage="convention"):
+    """Corpus de 30 passages « mariage » (loi et `niveau_mariage`) + 3 articles de hiérarchie sans « mariage »."""
+    passages = []
+    for i in range(30):
+        niveau = "loi" if i % 2 else niveau_mariage
+        passages.append(Passage(id=f"X:{i}", texte=f"mariage congé règle numéro {i}", article=str(i),
+                                titre_texte="Texte", niveau=niveau, date_version=date(2026, 11, 20),
+                                url=None, invente=False))
+    for ident in SOCLE_TEST:
+        passages.append(Passage(id=ident, texte="hiérarchie des normes primauté", article=ident.split(":")[1],
+                                titre_texte="Code du travail", niveau="loi", date_version=date(2026, 11, 20),
+                                url=None, invente=False))
+    return passages

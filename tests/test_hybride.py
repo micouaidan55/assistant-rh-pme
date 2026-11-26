@@ -8,7 +8,7 @@ from assistant_rh.recherche import reclassement as mod
 from assistant_rh.recherche.hybride import Recherche
 from assistant_rh.recherche.motscles import IndexMotsCles
 from assistant_rh.recherche.reclassement import ReclasseurVoyage
-from assistant_rh.recherche.vecteurs import IndexVecteurs
+from assistant_rh.recherche.vecteurs import IndexVecteurs, texte_a_vectoriser
 from tests.faux import FauxReclasseur, FauxVectoriseur, _gros_corpus
 from tests.test_motscles import PASSAGES_TEST
 
@@ -28,9 +28,10 @@ def test_mode_hybride_reclasse_renvoie_8_notes_du_reclasseur():
     assert len(r) == 8 and all(p.note_type == "reclasseur" for p in r)
 
 
-def test_chaque_mode_prend_30_candidats_par_recherche():
+def test_source_hybride_prend_30_candidats_par_recherche():
     faux = FauxReclasseur()
-    _recherche(_gros_corpus(), faux).rechercher("mariage congé règle", "hybride_reclasse")
+    _recherche_reglee(_gros_corpus(), faux, nb_candidats_reclasseur=60,
+                      source_candidats="hybride").rechercher("mariage congé règle", "hybride_reclasse")
     assert 30 <= faux.nb_textes_recus <= 60
     assert faux.top_k_recu == 8
 
@@ -113,3 +114,120 @@ def test_reclasseur_voyage_appelle_rerank_et_convertit(monkeypatch):
     assert appels == [("q", ["a", "b"], "rerank-2.5", 2)]
     assert r[0][0] == 1 and r[0][1] == pytest.approx(0.9) and type(r[0][1]) is float
     assert ReclasseurVoyage().reclasser("q", [], 2) == []
+
+
+# --- Réglage de la tâche 8 : candidats et socle de hiérarchie ---
+
+from tests.faux import SOCLE_TEST, corpus_niveaux  # noqa: E402
+
+
+def _recherche_reglee(passages, reclasseur=None, **reglages):
+    fv = FauxVectoriseur()
+    return Recherche(passages, IndexMotsCles.construire(passages), IndexVecteurs.construire(passages, fv),
+                     fv, reclasseur or FauxReclasseur(), socle_ids=SOCLE_TEST, **reglages)
+
+
+def test_nombre_de_candidats_du_reclasseur_reglable():
+    faux = FauxReclasseur()
+    _recherche_reglee(_gros_corpus(), faux, nb_candidats_reclasseur=50,
+                      source_candidats="hybride").rechercher("mariage congé", "hybride_reclasse")
+    assert 25 <= faux.nb_textes_recus <= 50  # 25 par source, fusion sans doublon
+    faux = FauxReclasseur()
+    _recherche_reglee(_gros_corpus(), faux, nb_candidats_reclasseur=50,
+                      source_candidats="sens").rechercher("mariage congé", "hybride_reclasse")
+    assert faux.nb_textes_recus == 50
+
+
+def test_candidats_venus_du_sens_seul():
+    class Espion(FauxReclasseur):
+        def reclasser(self, question, textes, top_k):
+            self.textes = textes
+            return super().reclasser(question, textes, top_k)
+
+    passages = _gros_corpus(40)
+    fv = FauxVectoriseur()
+    idx_vec = IndexVecteurs.construire(passages, fv)
+    attendus = [i for i, _ in idx_vec.chercher("mariage règle", 12, fv)]
+    e = Espion()
+    r = Recherche(passages, IndexMotsCles.construire(passages), idx_vec, fv, e,
+                  nb_candidats_reclasseur=12, source_candidats="sens", socle="jamais")
+    r.rechercher("mariage règle", "hybride_reclasse")
+    par_texte = {texte_a_vectoriser(p): p.id for p in passages}
+    assert [par_texte[t] for t in e.textes] == attendus
+
+
+def test_socle_ajoute_apres_les_8_si_niveaux_melanges():
+    r = _recherche_reglee(corpus_niveaux("convention"), socle="mixte").rechercher("mariage", "hybride_reclasse")
+    assert len(r) == 8 + len(SOCLE_TEST)
+    assert [p.note_type for p in r[:8]] == ["reclasseur"] * 8
+    assert [p.passage.id for p in r[8:]] == SOCLE_TEST
+    assert all(p.note_type == "socle" and p.note == 0.0 for p in r[8:])
+
+
+def test_pas_de_socle_si_un_seul_niveau():
+    r = _recherche_reglee(corpus_niveaux("loi"), socle="mixte").rechercher("mariage", "hybride_reclasse")
+    assert len(r) == 8 and all(p.note_type == "reclasseur" for p in r)
+
+
+def test_socle_toujours_et_jamais():
+    toujours = _recherche_reglee(corpus_niveaux("loi"), socle="toujours").rechercher("mariage", "hybride_reclasse")
+    assert [p.passage.id for p in toujours[8:]] == SOCLE_TEST
+    jamais = _recherche_reglee(corpus_niveaux("convention"), socle="jamais").rechercher("mariage", "hybride_reclasse")
+    assert len(jamais) == 8
+
+
+def test_socle_sans_doublon_si_deja_retenu():
+    r = _recherche_reglee(corpus_niveaux("convention"), socle="toujours").rechercher(
+        "hiérarchie des normes primauté mariage", "sens")
+    ids = [p.passage.id for p in r]
+    assert len(ids) == len(set(ids))
+    assert set(SOCLE_TEST) <= set(ids)
+    assert all(p.note_type == "cosinus" for p in r if p.passage.id in ids[:8])
+
+
+def test_socle_ignore_les_articles_absents_du_corpus():
+    r = _recherche_reglee(_gros_corpus(), socle="toujours").rechercher("mariage", "hybride_reclasse")
+    assert len(r) == 8
+
+
+def test_reglages_par_defaut_dans_config():
+    from assistant_rh import config
+    assert config.SOCLE_HIERARCHIE == ["CT:L2253-1", "CT:L2253-2", "CT:L2253-3", "CT:L1321-3"]
+    assert config.REGLE_SOCLE in ("jamais", "mixte", "toujours")
+    assert config.SOURCE_CANDIDATS in ("hybride", "sens", "union")
+
+
+def test_reclasseur_voyage_compte_les_jetons(monkeypatch):
+    class FauxClient:
+        def __init__(self, api_key):
+            pass
+
+        def rerank(self, query, documents, model, top_k=None, truncation=True):
+            return type("R", (), {"results": [], "total_tokens": 120})()
+
+    monkeypatch.setenv("VOYAGE_API_KEY", "cle-test")
+    monkeypatch.setattr(mod.voyageai, "Client", FauxClient)
+    r = ReclasseurVoyage()
+    r.reclasser("q", ["a"], 1)
+    r.reclasser("q", ["b"], 1)
+    assert r.jetons == 240
+
+
+def test_candidats_union_sens_puis_motscles_sans_doublon():
+    class Espion(FauxReclasseur):
+        def reclasser(self, question, textes, top_k):
+            self.textes = textes
+            return super().reclasser(question, textes, top_k)
+
+    passages = _gros_corpus(40)
+    fv = FauxVectoriseur()
+    idx_vec, idx_mc = IndexVecteurs.construire(passages, fv), IndexMotsCles.construire(passages)
+    q = "mariage numéro 37"
+    sens = [i for i, _ in idx_vec.chercher(q, 5, fv)]
+    mc = [i for i, _ in idx_mc.chercher(q, 3)]
+    e = Espion()
+    Recherche(passages, idx_mc, idx_vec, fv, e, nb_candidats_reclasseur=5, nb_candidats_motscles=3,
+              source_candidats="union", socle="jamais").rechercher(q, "hybride_reclasse")
+    par_texte = {texte_a_vectoriser(p): p.id for p in passages}
+    assert [par_texte[t] for t in e.textes] == sens + [i for i in mc if i not in sens]
+    assert "CT:L37" in [par_texte[t] for t in e.textes]  # numéro exact retrouvé par BM25

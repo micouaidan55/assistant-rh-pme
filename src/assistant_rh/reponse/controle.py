@@ -12,7 +12,10 @@ def refus_avant_appel(passages: list[PassageNote], seuils: dict[str, float]) -> 
 
     Un `note_type` absent de `seuils` n'a pas de seuil : il ne déclenche pas de refus.
     (Avec un seul type de note, c'est « la meilleure note est sous le seuil ».)
+    Les passages « socle » (hiérarchie des normes, ajoutés sans note de pertinence) sont ignorés :
+    ils n'empêchent ni ne déclenchent un refus.
     """
+    passages = [pn for pn in passages if pn.note_type != "socle"]
     if not passages:
         return "Aucun passage trouvé."
     for pn in passages:

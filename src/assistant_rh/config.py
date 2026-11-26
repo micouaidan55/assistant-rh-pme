@@ -14,8 +14,20 @@ MODELE_RERANK = "rerank-2.5"  # à vérifier sur docs.voyageai.com
 
 # Récupération
 NB_PASSAGES = 8
-NB_CANDIDATS = 30
+NB_CANDIDATS = 30  # par source (BM25, sens) avant la fusion RRF
 RRF_K = 60
+# Candidats donnés au reclasseur, et leur origine : fusion RRF (« hybride »), recherche par le sens seule
+# (« sens » : NB_CANDIDATS_RECLASSEMENT) ou « union » (ces candidats du sens + NB_CANDIDATS_MOTSCLES de BM25).
+# Réglage du 26/11/2026 (evals/DECISIONS.md) : union 100 + 10, socle « mixte » : 80 % sur dev (56 % avant).
+NB_CANDIDATS_RECLASSEMENT = 100
+NB_CANDIDATS_MOTSCLES = 10
+SOURCE_CANDIDATS = "union"
+
+# Socle de hiérarchie des normes (spec : branche/entreprise et règlement intérieur contraire à un texte supérieur).
+# Ajouté après les NB_PASSAGES passages, note_type « socle » (hors seuils de refus), selon REGLE_SOCLE :
+# « jamais », « mixte » (les passages retenus mêlent au moins deux niveaux) ou « toujours ».
+SOCLE_HIERARCHIE = ["CT:L2253-1", "CT:L2253-2", "CT:L2253-3", "CT:L1321-3"]
+REGLE_SOCLE = "mixte"
 
 # Mode de recherche et seuils de refus avant appel (calibrés aux tâches 8 et 11 ; vides = pas de refus avant appel)
 MODE_RECHERCHE = "hybride_reclasse"
