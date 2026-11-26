@@ -1,0 +1,58 @@
+"""Clés des caches de l'évaluation complète : une réponse ou un jugement en cache n'est réutilisé que si ce qui
+a été envoyé au modèle est identique (passages, consigne)."""
+
+from datetime import date
+
+from assistant_rh.modeles import Passage, Reponse
+from assistant_rh.recherche.hybride import PassageNote
+from evals import juge, run_complet
+
+
+def _pn(id="CT:L3142-4", texte="Quatre jours pour un mariage.", note=0.9):
+    return PassageNote(passage=Passage(id=id, texte=texte, article=id.split(":")[1], titre_texte="Code du travail",
+                                       niveau="loi", date_version=date(2026, 11, 20), url=None, invente=False),
+                       note=note, note_type="reclasseur")
+
+
+def _cle(notes):
+    return run_complet.cle_reponse("claude-sonnet-5-5", "low", "hybride_reclasse", "Pacs ?", notes)
+
+
+def test_cle_reponse_stable_pour_les_memes_passages():
+    assert _cle([_pn(), _pn("CT:L2253-3", "Primauté.")]) == _cle([_pn(), _pn("CT:L2253-3", "Primauté.")])
+
+
+def test_cle_reponse_change_si_le_texte_d_un_passage_change():
+    assert _cle([_pn()]) != _cle([_pn(texte="Cinq jours pour un mariage.")])
+
+
+def test_cle_reponse_change_si_les_passages_ou_leur_ordre_changent():
+    a, b = _pn(), _pn("CT:L2253-3", "Primauté.")
+    assert _cle([a]) != _cle([a, b])
+    assert _cle([a, b]) != _cle([b, a])  # l'ordre sert aux numéros de citation
+
+
+def test_cle_reponse_ignore_la_note_du_reclasseur():
+    assert _cle([_pn(note=0.9)]) == _cle([_pn(note=0.7)])  # seuls l'id et le texte sont envoyés à Claude
+
+
+def test_cle_reponse_change_si_la_consigne_change(monkeypatch):
+    avant = _cle([_pn()])
+    monkeypatch.setattr(run_complet, "CONSIGNE", run_complet.CONSIGNE + " Sois bref.")
+    assert _cle([_pn()]) != avant
+
+
+def _reponse():
+    return Reponse(texte="Quatre jours.", citations=[], refus=False, raison_refus=None, phrases_sans_source=[],
+                   passages=[], cout_usd=0.01, duree_s=1.0, modele="claude-sonnet-5-5", appuis=[])
+
+
+class _Q:
+    id, reponse_reference = "s01", "Quatre jours."
+
+
+def test_cle_jugement_change_si_la_consigne_du_juge_change(monkeypatch):
+    avant = run_complet.cle_jugement(_Q(), _reponse())
+    assert run_complet.cle_jugement(_Q(), _reponse()) == avant
+    monkeypatch.setattr(juge, "_CONSIGNE", juge._CONSIGNE + " Sois sévère.")
+    assert run_complet.cle_jugement(_Q(), _reponse()) != avant

@@ -6,8 +6,10 @@ Usage :
   uv run python evals/run_complet.py rapport                         (tableaux des configurations passées)
   uv run python evals/run_complet.py relecture --config opus_low     (10 réponses tirées au hasard pour Michael)
 
-Caches (hors dépôt, `evals/.cache/`) : réponses par (modèle, effort, mode, question), jugements par
-(juge, effort du juge, question, réponse). Relancer ne repaie que ce qui manque.
+Caches (hors dépôt, `evals/.cache/`) : réponses par (modèle, effort, mode, question, empreinte des passages
+envoyés et de la consigne), jugements par (juge, effort du juge, empreinte de sa consigne, question, réponse).
+Relancer ne repaie que ce qui manque ; un passage ou une consigne modifiés sont repayés. Les fichiers de
+`evals/resultats/` ne sont pas des caches : ils gardent les mesures publiées.
 Budget : `evals/resultats/budget.json` cumule tout ce qui est payé à Claude (assistant + juge) ; le passage
 s'arrête proprement si le cumul ou la projection dépasse le budget (20 $ par défaut).
 Le temps mesuré inclut la recherche, mais les appels Voyage sont en cache pour les questions déjà vues.
@@ -37,8 +39,10 @@ from assistant_rh.recherche.hybride import PassageNote, Recherche  # noqa: E402
 from assistant_rh.recherche.motscles import IndexMotsCles  # noqa: E402
 from assistant_rh.recherche.reclassement import ReclasseurVoyage  # noqa: E402
 from assistant_rh.recherche.vecteurs import IndexVecteurs, VectoriseurVoyage  # noqa: E402
-from assistant_rh.reponse.consigne import MESSAGE_REFUS  # noqa: E402
+from assistant_rh.reponse.consigne import CONSIGNE, MESSAGE_REFUS  # noqa: E402
+from assistant_rh.reponse.generation import blocs_search_result  # noqa: E402
 from assistant_rh.reponse.controle import refus_avant_appel  # noqa: E402
+from evals import juge as module_juge  # noqa: E402
 from evals.cache import ReclasseurEnCache, VectoriseurEnCache  # noqa: E402
 from evals.jeu import charger_jeu  # noqa: E402
 from evals.juge import EFFORT_JUGE, Jugement, juger, jugement_de_refus  # noqa: E402
@@ -65,6 +69,27 @@ class BudgetDepasse(Exception):
 
 def _cle(*parties) -> str:
     return hashlib.sha256("\x00".join(map(str, parties)).encode()).hexdigest()
+
+
+def empreinte(texte: str) -> str:
+    """Hash court (12 caractères) d'un texte envoyé au modèle."""
+    return hashlib.sha256(texte.encode()).hexdigest()[:12]
+
+
+def empreinte_passages(notes: list[PassageNote]) -> str:
+    """Empreinte de ce que Claude reçoit pour chaque passage, dans l'ordre : id, titre du bloc et texte."""
+    blocs = blocs_search_result(notes)
+    return empreinte(json.dumps([[pn.passage.id, b["title"], pn.passage.texte] for pn, b in zip(notes, blocs)],
+                                ensure_ascii=False))
+
+
+def cle_reponse(modele: str, effort: str, mode: str, question: str, notes: list[PassageNote]) -> str:
+    return _cle(modele, effort, mode, question, empreinte_passages(notes), empreinte(CONSIGNE))
+
+
+def cle_jugement(q, r: Reponse) -> str:
+    return _cle(MODELE_JUGE, EFFORT_JUGE, empreinte(module_juge._CONSIGNE), q.id, q.reponse_reference, r.texte,
+                json.dumps([c.model_dump() for c in r.citations], ensure_ascii=False), r.appuis)
 
 
 def _lire(chemin: Path, defaut):
@@ -128,10 +153,6 @@ def _meilleures_notes(notes: list[PassageNote]) -> dict[str, float]:
     return sortie
 
 
-def _notes_depuis(cache_ligne) -> list[PassageNote]:
-    return [PassageNote.model_validate(n) for n in cache_ligne["notes"]]
-
-
 def _refus_seuil(r: Reponse, raison: str) -> Reponse:
     return Reponse(texte=MESSAGE_REFUS, citations=[], refus=True, raison_refus=raison, phrases_sans_source=[],
                    passages=r.passages, cout_usd=0.0, duree_s=0.0, modele=r.modele)
@@ -166,11 +187,12 @@ def passer(config: str, jeu: str, limite: int | None, seuil: float, budget_usd: 
     try:
         for n, q in enumerate(questions, start=1):
             budget.verifier()
-            cle_r = _cle(modele, effort, MODE_RECHERCHE, q.question)
+            # Recherche d'abord (Voyage en cache) : la clé dépend des passages qui seraient envoyés à Claude.
+            notes = recherche.rechercher(q.question.strip(), MODE_RECHERCHE)
+            cle_r = cle_reponse(modele, effort, MODE_RECHERCHE, q.question, notes)
             if cle_r in cache_rep:
                 brut = cache_rep[cle_r]
                 r = Reponse.model_validate(brut["reponse"])
-                notes = _notes_depuis(brut)
                 raison = refus_avant_appel(notes, seuils)
                 if raison:
                     r = _refus_seuil(r, raison)
@@ -189,8 +211,7 @@ def passer(config: str, jeu: str, limite: int | None, seuil: float, budget_usd: 
             if r.refus:
                 j = jugement_de_refus()
             else:
-                cle_j = _cle(MODELE_JUGE, EFFORT_JUGE, q.id, q.reponse_reference, r.texte,
-                             json.dumps([c.model_dump() for c in r.citations], ensure_ascii=False), r.appuis)
+                cle_j = cle_jugement(q, r)
                 if cle_j in cache_jug:
                     j = Jugement.model_validate(cache_jug[cle_j])
                 else:
