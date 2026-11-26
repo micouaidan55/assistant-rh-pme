@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE>
+<META>
+<META_COMMUN>
+<ID>KALIARTI000021949171</ID>
+<ANCIEN_ID/>
+<ORIGINE>KALI</ORIGINE>
+<URL>article/KALI/ARTI/00/00/21/94/91/KALIARTI000021949171.xml</URL>
+<NATURE>Article</NATURE>
+</META_COMMUN>
+<META_SPEC>
+<META_ARTICLE>
+
+<NUM>3.4</NUM>
+<TITRE/>
+
+<ETAT>VIGUEUR_ETEN</ETAT>
+
+
+<CALIPSOS/>
+<HISTORIQUE/>
+<DATE_DEBUT>2009-09-26</DATE_DEBUT>
+<DATE_FIN>2999-01-01</DATE_FIN>
+<DATE_DEB_EXT>2999-01-01</DATE_DEB_EXT>
+<DATE_FIN_EXT>2999-01-01</DATE_FIN_EXT>
+<TYPE/>
+
+</META_ARTICLE>
+</META_SPEC>
+</META>
+<CONTEXTE>
+<TEXTE cid="KALITEXT000005649090" date_publi="2999-01-01" date_signature="1992-01-17" nature="Convention collective nationale " nor="" num="" num_parution_jo="">
+<TITRE_TXT c_titre_court="Convention collective nationale du 17 janvier 1992" debut="1992-01-17" fin="2999-01-01" id_txt="KALITEXT000005649090">Convention collective nationale des cabinets dentaires du 17 janvier 1992 - Étendue par arrêté du 2 avril 1992 JORF 9 avril 1992</TITRE_TXT>
+
+
+<TM>
+<TITRE_TM debut="1992-01-17" fin="2999-01-01" id="KALISCTA000005695593">Titre III : Contrat de travail</TITRE_TM>
+<TM>
+<TITRE_TM debut="1992-01-17" fin="2009-09-25" id="KALISCTA000005736106">Période d'essai</TITRE_TM>
+<TITRE_TM debut="2009-09-25" fin="2999-01-01" id="KALISCTA000021949169">Période d'essai</TITRE_TM>
+</TM>
+</TM>
+</TEXTE>
+<CONTENEUR cid="KALICONT000005635655" date_publi="1992-01-17" etat="VIGUEUR_ETEN" nature="IDCC" num="1619" titre="Convention collective nationale des cabinets dentaires du 17 janvier 1992 - Étendue par arrêté du 2 avril 1992 JORF 9 avril 1992" url="conteneur/KALI/CONT/00/00/05/63/56/KALICONT000005635655.xml"/>
+</CONTEXTE>
+<VERSIONS>
+<VERSION etat="REMPLACE">
+<LIEN_ART debut="1992-01-17" etat="REMPLACE" fin="2009-09-25" id="KALIARTI000005779606" num="3-4" origine="KALI"/>
+</VERSION>
+<VERSION etat="VIGUEUR_ETEN">
+<LIEN_ART debut="2009-09-26" etat="VIGUEUR_ETEN" fin="2999-01-01" id="KALIARTI000021949171" num="3.4" origine="KALI"/>
+</VERSION>
+</VERSIONS>
+<BLOC_TEXTUEL>
+<CONTENU>
+<br/>
+<p>La mention d'une période d'essai doit être stipulée par écrit dans le contrat de travail ou la lettre d'engagement ainsi que la possibilité de son renouvellement.</p>
+<p align="center">3.4.1. Contrats à durée indéterminée</p>
+<p>Le contrat de travail débute par une période d'essai de 2 mois. Cette période peut être renouvelée pour la même durée, une fois. Le renouvellement, à la demande de l'employeur, doit être fait par écrit par lettre recommandée avec avis de réception, ou remise en main propre contre décharge, avant la fin du second mois d'essai.</p>
+<p>Toutefois, lorsqu'il est mis fin par l'employeur à la relation de travail en cours de période d'essai, celui-ci devra prévenir le salarié :<br/>
+― 24 heures auparavant si ce dernier est présent depuis moins de 8 jours dans le cabinet ;<br/>
+― 48 heures auparavant si ce dernier est présent entre 8 jours et 1 mois ;<br/>
+― 2 semaines après 1 mois de présence ;<br/>
+― 1 mois après 3 mois de présence.</p>
+<p>La période d'essai, renouvellement inclus, ne peut être prolongée du fait de la durée du délai de prévenance.</p>
+<p>Lorsqu'il est mis fin par le salarié à la relation de travail au cours de la période d'essai, celui-ci devra prévenir l'employeur :<br/>
+― 24 heures auparavant si sa présence dans le cabinet est inférieure à 8 jours ;<br/>
+― 48 heures dans les autres cas.</p>
+<p>Cas particulier des contrats de professionnalisation</p>
+<p>L'entrée en centre de formation se fera à l'issue de la période d'essai, à défaut avant le début du 6<sup>e</sup> mois de présence du salarié dans le cabinet.</p>
+<p align="center">3.4.2. Contrats à durée déterminée</p>
+<p>Pour les contrats à terme précis, la période d'essai est de 1 jour par semaine avec un maximum de 2 semaines pour les contrats dont la durée est au plus égale à 6 mois. Elle est de 1 mois maximum pour les contrats de plus de 6 mois.</p>
+<p>Ces périodes d'essai ne sont pas renouvelables.</p>
+<p>En cas de rupture du contrat de travail pendant la période d'essai, le préavis ne s'applique qu'aux contrats à durée déterminée dont la durée de la période d'essai est supérieure à 1 semaine.</p>
+<p>L'employeur qui rompt un contrat à durée déterminée d'une durée initiale supérieure à 7 semaines pendant la période d'essai doit respecter un délai de prévenance de 24 heures en deçà de 8 jours de présence et de 48 heures au-delà.</p>
+<p>Le salarié qui rompt un contrat à durée déterminée d'une durée initiale supérieure à 7 semaines pendant la période d'essai doit respecter un délai de prévenance de 24 heures.</p>
+<p>Pour les contrats d'une durée inférieure à 7 semaines, aucun préavis n'est requis.</p>
+<p>Pour les contrats à durée déterminée sans terme précis, la période d'essai sera calculée à partir de la durée minimale inscrite au contrat.</p>
+<p align="center">Cas particulier des contrats de professionnalisation</p>
+<p>L'entrée en centre de formation se fera à l'issue de la période d'essai de 1 mois (au maximum), à défaut au plus près de la date d'embauche sans toutefois dépasser 6 mois à partir de cette dernière.</p>
+<br/>
+</CONTENU>
+</BLOC_TEXTUEL>
+<LIENS>
+<LIEN cidtexte="KALITEXT000021944546" datesignatexte="2009-09-25" id="KALIARTI000021944549" naturetexte="Avenant" nortexte="ASET0951197M" num="" numtexte="" sens="cible" typelien="CITATION">Période d'essai - art. (VE)</LIEN>
+<LIEN cidtexte="KALITEXT000021944546" datesignatexte="2009-09-25" id="KALIARTI000021944549" naturetexte="Avenant" nortexte="ASET0951197M" num="" numtexte="" sens="cible" typelien="MODIFIE">Période d'essai - art. (VNE)</LIEN>
+
+</LIENS>
+
+
+
+<INFORMATIONS_COMPLEMENTAIRES>
+<CONTENU/>
+</INFORMATIONS_COMPLEMENTAIRES>
+</ARTICLE>

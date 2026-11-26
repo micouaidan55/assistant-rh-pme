@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE>
+<META>
+<META_COMMUN>
+<ID>KALIARTI000005779606</ID>
+<ANCIEN_ID>KITAAXXXXXX00003XEAXEXXA</ANCIEN_ID>
+<ORIGINE>KALI</ORIGINE>
+<URL>article/KALI/ARTI/00/00/05/77/96/KALIARTI000005779606.xml</URL>
+<NATURE>Article</NATURE>
+</META_COMMUN>
+<META_SPEC>
+<META_ARTICLE>
+
+<NUM>3-4</NUM>
+<TITRE/>
+
+<ETAT>REMPLACE</ETAT>
+
+
+<CALIPSOS/>
+<HISTORIQUE/>
+<DATE_DEBUT>1992-01-17</DATE_DEBUT>
+<DATE_FIN>2009-09-25</DATE_FIN>
+<DATE_DEB_EXT>2999-01-01</DATE_DEB_EXT>
+<DATE_FIN_EXT>2999-01-01</DATE_FIN_EXT>
+<TYPE/>
+
+</META_ARTICLE>
+</META_SPEC>
+</META>
+<CONTEXTE>
+<TEXTE cid="KALITEXT000005649090" date_publi="2999-01-01" date_signature="1992-01-17" nature="Convention collective nationale " nor="" num="" num_parution_jo="">
+<TITRE_TXT c_titre_court="Convention collective nationale du 17 janvier 1992" debut="1992-01-17" fin="2999-01-01" id_txt="KALITEXT000005649090">Convention collective nationale des cabinets dentaires du 17 janvier 1992 - Étendue par arrêté du 2 avril 1992 JORF 9 avril 1992</TITRE_TXT>
+
+
+<TM>
+<TITRE_TM debut="1992-01-17" fin="2999-01-01" id="KALISCTA000005695593">Titre III : Contrat de travail</TITRE_TM>
+<TM>
+<TITRE_TM debut="1992-01-17" fin="2009-09-25" id="KALISCTA000005736106">Période d'essai</TITRE_TM>
+<TITRE_TM debut="2009-09-25" fin="2999-01-01" id="KALISCTA000021949169">Période d'essai</TITRE_TM>
+</TM>
+</TM>
+</TEXTE>
+<CONTENEUR cid="KALICONT000005635655" date_publi="1992-01-17" etat="VIGUEUR_ETEN" nature="IDCC" num="1619" titre="Convention collective nationale des cabinets dentaires du 17 janvier 1992 - Étendue par arrêté du 2 avril 1992 JORF 9 avril 1992" url="conteneur/KALI/CONT/00/00/05/63/56/KALICONT000005635655.xml"/>
+</CONTEXTE>
+<VERSIONS>
+<VERSION etat="REMPLACE">
+<LIEN_ART debut="1992-01-17" etat="REMPLACE" fin="2009-09-25" id="KALIARTI000005779606" num="3-4" origine="KALI"/>
+</VERSION>
+<VERSION etat="VIGUEUR_ETEN">
+<LIEN_ART debut="2009-09-26" etat="VIGUEUR_ETEN" fin="2999-01-01" id="KALIARTI000021949171" num="3.4" origine="KALI"/>
+</VERSION>
+</VERSIONS>
+<BLOC_TEXTUEL>
+<CONTENU>
+<p>3.4.1. Contrats à durée indéterminée.</p>
+<p>Le contrat de travail débute par une période d'essai de 1 mois. Cette période peut être renouvelée pour la même durée, 1 fois. Le renouvellement, à la demande de l'employeur, doit être fait par écrit, à la fin du premier mois.</p>
+<p>Au cours du premier mois d'essai, les parties peuvent se séparer sans délai de préavis, ni indemnité.</p>
+<p>Au cours du second mois d'essai, un délai de préavis de 3 jours doit être respecté par les 2 parties ; aucune indemnité de rupture ne sera due.</p>
+<p>La rémunération minimale de la période d'essai ne peut être inférieure à celle résultant du produit du taux horaire de base de la catégorie pour laquelle l'intéressé a été engagé par le nombre d'heures effectuées, Dès la première semaine de la période d'essai, le salarié doit être déclaré à l'ensemble des organismes sociaux (sécurité sociale, médecine du travail, AGRR).</p>
+<p>Si l'employeur embauche pour la première fois un salarié il doit déclarer sa nouvelle qualité d'employeur à l'inspection du travail dont il dépend.</p>
+<p>Lorsque l'employeur oblige un salarié à se déplacer d'une autre ville, il lui doit le montant des frais de voyage aller (en 2e classe SNCF).</p>
+<p>Si la période d'essai est interrompue du fait du salarié, les frais de voyage retour ne lui sont pas dus.</p>
+<p>En revanche, si la période d'essai est interrompue du fait de l'employeur, celui-ci prend à sa charge les frais du voyage retour.</p>
+<p>3.4.2. Contrats à durée déterminée.</p>
+<p>La période d'essai du contrat à durée déterminée est de 1 jour par semaine, avec un maximum de 2 semaines pour les contrats dont la durée est au plus égale à 6 mois.</p>
+<p>La période d'essai est de 1 mois maximum pour les contrats de plus de 6 mois.</p>
+<p>Ces périodes d'essai ne sont pas renouvelables.</p>
+<p>Lorsque l'employeur oblige un salarié à se déplacer d'une autre ville, il lui doit le montant des frais du voyage aller (en 2e classe SNCF).</p>
+<p>Si la période d'essai est interrompue du fait du salarié, les frais de voyage retour ne lui sont pas dus.</p>
+<p>En revanche, si la période d'essai est interrompue du fait de l'employeur, celui-ci prend à sa charge les frais du voyage retour.</p>
+</CONTENU>
+</BLOC_TEXTUEL>
+<LIENS>
+<LIEN cidtexte="" datesignatexte="" id="" naturetexte="" nortexte="" num="" numtexte="" sens="source" typelien="CREATION">Convention collective nationale 1992-01-17 étendue par arrêté du 2 avril 1992 JORF 9 avril 1992</LIEN>
+<LIEN cidtexte="KALITEXT000021944546" datesignatexte="2009-09-25" id="KALIARTI000021944549" naturetexte="Avenant" nortexte="ASET0951197M" num="" numtexte="" sens="cible" typelien="CITATION">Période d'essai - art. (VE)</LIEN>
+</LIENS>
+
+
+
+<INFORMATIONS_COMPLEMENTAIRES>
+<CONTENU/>
+</INFORMATIONS_COMPLEMENTAIRES>
+</ARTICLE>
