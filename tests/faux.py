@@ -24,3 +24,46 @@ class FauxVectoriseur:
                 sortie[i, h % DIM] += 1
         normes = np.linalg.norm(sortie, axis=1, keepdims=True)
         return sortie / np.where(normes == 0, 1, normes)
+
+
+class _FauxMessages:
+    def __init__(self, client, chemin):
+        self._client = client
+        self._chemin = chemin
+
+    def create(self, **kwargs):
+        self._client.appels.append((self._chemin, kwargs))
+        return self._client.reponse
+
+
+class _FauxBeta:
+    def __init__(self, client):
+        self.messages = _FauxMessages(client, "beta.messages")
+
+
+class FauxClientAnthropic:
+    """Enregistre les appels (`messages.create` et `beta.messages.create`), renvoie une réponse préparée."""
+
+    def __init__(self, reponse):
+        self.reponse = reponse
+        self.appels: list[tuple[str, dict]] = []
+        self.messages = _FauxMessages(self, "messages")
+        self.beta = _FauxBeta(self)
+
+
+def citation_sr(index, texte_cite, source="s", titre="t"):
+    """Citation `search_result_location` construite avec le type du SDK."""
+    from anthropic.types.beta import BetaCitationSearchResultLocation
+    return BetaCitationSearchResultLocation(
+        type="search_result_location", cited_text=texte_cite, search_result_index=index,
+        source=source, title=titre, start_block_index=0, end_block_index=1)
+
+
+def fausse_reponse(blocs, stop_reason="end_turn", input_tokens=1000, output_tokens=100):
+    """`blocs` : liste de (texte, [citations]) ou d'objets bloc déjà construits. Types du SDK (bêta)."""
+    from anthropic.types.beta import BetaMessage, BetaTextBlock, BetaUsage
+    contenu = [BetaTextBlock(type="text", text=b[0], citations=b[1] or None) if isinstance(b, tuple) else b
+               for b in blocs]
+    return BetaMessage(id="msg_faux", type="message", role="assistant", model="claude-opus-5-5",
+                       content=contenu, stop_reason=stop_reason, stop_sequence=None,
+                       usage=BetaUsage(input_tokens=input_tokens, output_tokens=output_tokens))

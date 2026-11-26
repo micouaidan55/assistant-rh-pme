@@ -28,6 +28,22 @@ PRIX = {
     "claude-sonnet-5-5": {"input": 2.0, "output": 10.0, "cache_read": 0.10},
     "claude-haiku-5-5": {"input": 0.10, "output": 0.50, "cache_read": 0.01},
 }
+# Écriture en cache : tarif d'entrée × 1,25 (cache de 5 minutes)
+FACTEUR_ECRITURE_CACHE = 1.25
+
+# Réponse : modèles qui passent par le repli côté serveur (Haiku 5.5 n'en a pas)
+MODELES_AVEC_REPLI = ("claude-opus-5-5", "claude-sonnet-5-5")
+BETA_REPLI = "server-side-fallback-2026-07-01"
+EFFORT_REPONSE = "low"  # point de départ ; la tâche 11 compare low et medium sur Opus
+MAX_TOKENS_REPONSE = 2000
+
+# Une phrase contenant l'un de ces mots (ou un chiffre, ou « article ») est « factuelle » :
+# sans citation, elle est signalée comme phrase sans source.
+MOTS_FACTUELS = (
+    "jour", "jours", "semaine", "semaines", "mois", "an", "ans", "année", "années", "heure", "heures",
+    "euro", "euros", "€", "%", "pour cent", "délai", "délais", "préavis", "durée", "indemnité", "indemnités",
+    "majoration", "majorations", "minimum", "maximum", "ancienneté", "salaire", "smic",
+)
 
 # Chemins des données
 RACINE = Path(__file__).resolve().parents[2]
