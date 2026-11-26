@@ -11,6 +11,7 @@ from typing import Any
 from pydantic import BaseModel
 
 from assistant_rh.config import (BETA_REPLI, EFFORT_REPONSE, MAX_TOKENS_REPONSE, MODELES_AVEC_REPLI)
+from assistant_rh.couts import repli_servi
 from assistant_rh.modeles import Citation
 from assistant_rh.recherche.hybride import PassageNote
 from assistant_rh.reponse.consigne import BALISE_REFUS, CONSIGNE
@@ -24,6 +25,16 @@ class ResultatGeneration(BaseModel):
     appuis: list[str] = []  # pour chaque citation, le texte de la réponse qui s'appuie dessus (même ordre)
     refus: bool = False  # balise [REFUS] ou stop_reason == "refusal"
     raison_refus: str | None = None
+    modele: str | None = None  # modèle qui a réellement répondu (le repli côté serveur peut en changer)
+
+
+def modele_servi(reponse, demande: str) -> str:
+    """Le modèle qui a répondu : celui du repli s'il y en a eu un (`usage.iterations`), sinon `reponse.model`.
+    Un identifiant daté du modèle demandé (« claude-opus-5-5-20261001 ») est ramené au nom demandé."""
+    modele = repli_servi(getattr(reponse, "usage", None)) or getattr(reponse, "model", None)
+    if not isinstance(modele, str) or not modele or modele == demande or modele.startswith(demande + "-"):
+        return demande
+    return modele
 
 
 def _source(pn: PassageNote) -> str:
@@ -121,12 +132,14 @@ def generer(question: str, passages: list[PassageNote], modele: str, client,
     else:
         reponse = client.messages.create(**params)
 
+    servi = modele_servi(reponse, modele)
     if reponse.stop_reason == "refusal":  # vérifié avant de lire le contenu
         return ResultatGeneration(texte="", citations=[], phrases=[], usage=reponse.usage, refus=True,
-                                  raison_refus="Le modèle a refusé de répondre (stop_reason = refusal).")
+                                  raison_refus="Le modèle a refusé de répondre (stop_reason = refusal).",
+                                  modele=servi)
     if reponse.stop_reason == "max_tokens":  # réponse coupée : on ne la montre pas
         return ResultatGeneration(texte="", citations=[], phrases=[], usage=reponse.usage, refus=True,
-                                  raison_refus="réponse incomplète")
+                                  raison_refus="réponse incomplète", modele=servi)
 
     # Avec le repli côté serveur, seul le texte après le dernier bloc `fallback` vient du modèle
     # qui a répondu ; ce qui précède est la sortie abandonnée du modèle qui a décliné.
@@ -171,4 +184,5 @@ def generer(question: str, passages: list[PassageNote], modele: str, client,
         appuis=appuis,
         refus=refus,
         raison_refus="Les passages ne contiennent pas la réponse (balise [REFUS])." if refus else None,
+        modele=servi,
     )

@@ -70,14 +70,27 @@ def citation_sr(index, texte_cite, source="s", titre="t"):
         source=source, title=titre, start_block_index=0, end_block_index=1)
 
 
-def fausse_reponse(blocs, stop_reason="end_turn", input_tokens=1000, output_tokens=100):
-    """`blocs` : liste de (texte, [citations]) ou d'objets bloc déjà construits. Types du SDK (bêta)."""
+def fausse_reponse(blocs, stop_reason="end_turn", input_tokens=1000, output_tokens=100, model="claude-opus-5-5",
+                   iterations=None):
+    """`blocs` : liste de (texte, [citations]) ou d'objets bloc déjà construits. Types du SDK (bêta).
+    `model` : le modèle qui a répondu ; `iterations` : détail `usage.iterations` (repli côté serveur)."""
     from anthropic.types.beta import BetaMessage, BetaTextBlock, BetaUsage
     contenu = [BetaTextBlock(type="text", text=b[0], citations=b[1] or None) if isinstance(b, tuple) else b
                for b in blocs]
-    return BetaMessage(id="msg_faux", type="message", role="assistant", model="claude-opus-5-5",
+    return BetaMessage(id="msg_faux", type="message", role="assistant", model=model,
                        content=contenu, stop_reason=stop_reason, stop_sequence=None,
-                       usage=BetaUsage(input_tokens=input_tokens, output_tokens=output_tokens))
+                       usage=BetaUsage(input_tokens=input_tokens, output_tokens=output_tokens, iterations=iterations))
+
+
+def iterations_repli(modele_decline, modele_servi, decline=(100, 10), servi=(1000, 100)):
+    """`usage.iterations` d'un repli côté serveur : le modèle demandé décline, `modele_servi` répond."""
+    from anthropic.types.beta import BetaFallbackMessageIterationUsage, BetaMessageIterationUsage
+    return [BetaMessageIterationUsage(type="message", model=modele_decline, input_tokens=decline[0],
+                                      output_tokens=decline[1], cache_read_input_tokens=0,
+                                      cache_creation_input_tokens=0),
+            BetaFallbackMessageIterationUsage(type="fallback_message", model=modele_servi, input_tokens=servi[0],
+                                              output_tokens=servi[1], cache_read_input_tokens=0,
+                                              cache_creation_input_tokens=0)]
 
 
 class FauxReclasseur:

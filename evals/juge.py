@@ -9,8 +9,9 @@ import json
 from pydantic import BaseModel
 
 from assistant_rh.config import BETA_REPLI, MODELE_JUGE, MODELES_AVEC_REPLI
-from assistant_rh.couts import cout_usd
+from assistant_rh.couts import cout_reponse
 from assistant_rh.modeles import Reponse
+from assistant_rh.reponse.generation import modele_servi
 from evals.jeu import QuestionEval
 
 EFFORT_JUGE = "low"
@@ -129,7 +130,8 @@ def juger(q: QuestionEval, r: Reponse, client, modele: str = MODELE_JUGE) -> Jug
     conflit = {"oui": True, "non": False}.get(d["conflit_bien_tranche"])
     return Jugement(correcte=d["correcte"], citations_fideles=fideles, conflit_bien_tranche=conflit,
                     commentaire=d["commentaire"], refuse_de_repondre=d["refuse_de_repondre"],
-                    ne_tranche_pas=d["ne_tranche_pas"], cout_usd=cout_usd(reponse.usage, modele))
+                    ne_tranche_pas=d["ne_tranche_pas"],
+                    cout_usd=cout_reponse(reponse.usage, modele_servi(reponse, modele)))
 
 
 def jugement_de_refus() -> Jugement:

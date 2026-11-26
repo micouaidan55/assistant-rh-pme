@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 from assistant_rh.config import (EFFORT_REPONSE, EFFORT_RETENU, INDEX_DIR, MODE_RECHERCHE, MODELE_RETENU,
                                  PASSAGES_JSONL, QUESTION_MAX, SEUILS)
 from assistant_rh.corpus.stockage import lire_passages
-from assistant_rh.couts import cout_usd
+from assistant_rh.couts import cout_reponse
 from assistant_rh.modeles import Reponse
 from assistant_rh.recherche.hybride import Mode, Recherche
 from assistant_rh.recherche.motscles import IndexMotsCles
@@ -64,18 +64,21 @@ class Assistant:
                 raise ServiceIndisponible(str(e)) from e
             raise
 
-        cout = cout_usd(resultat.usage, self._modele)
+        # Coût et modèle d'après le modèle qui a réellement répondu (repli côté serveur possible).
+        modele = resultat.modele or self._modele
+        cout = cout_reponse(resultat.usage, modele)
         refus, sans_source = controle_apres_appel(resultat)
         if refus:
-            return self._refus(resultat.raison_refus or "Aucune citation dans la réponse.", passages, cout, debut)
+            return self._refus(resultat.raison_refus or "Aucune citation dans la réponse.", passages, cout, debut,
+                               modele)
         return Reponse(texte=resultat.texte, citations=resultat.citations, refus=False, raison_refus=None,
                        phrases_sans_source=sans_source, passages=passages, cout_usd=cout,
-                       duree_s=time.perf_counter() - debut, modele=self._modele, appuis=resultat.appuis)
+                       duree_s=time.perf_counter() - debut, modele=modele, appuis=resultat.appuis)
 
-    def _refus(self, raison: str, passages, cout: float, debut: float) -> Reponse:
+    def _refus(self, raison: str, passages, cout: float, debut: float, modele: str | None = None) -> Reponse:
         return Reponse(texte=MESSAGE_REFUS, citations=[], refus=True, raison_refus=raison,
                        phrases_sans_source=[], passages=passages, cout_usd=cout,
-                       duree_s=time.perf_counter() - debut, modele=self._modele)
+                       duree_s=time.perf_counter() - debut, modele=modele or self._modele)
 
 
 def charger_assistant() -> Assistant:

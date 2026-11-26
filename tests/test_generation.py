@@ -231,3 +231,20 @@ def test_meme_citation_dans_deux_blocs_garde_les_deux_appuis():
     r = generer("q", [PN_L3142_4], "claude-opus-5-5", FauxClientAnthropic(rep))
     assert len(r.citations) == 1
     assert r.appuis == ["Quatre jours pour un mariage. Un jour pour le mariage d'un enfant."]
+
+
+def test_generation_rend_le_modele_qui_a_repondu():
+    from tests.faux import iterations_repli
+    client = FauxClientAnthropic(fausse_reponse([("Quatre jours.", [citation_sr(0, PN_L3142_4.passage.texte)])],
+                                                model="claude-sonnet-5-5"))
+    assert generer("q", [PN_L3142_4], "claude-opus-5-5", client).modele == "claude-sonnet-5-5"
+    repli = fausse_reponse([("Quatre jours.", [citation_sr(0, PN_L3142_4.passage.texte)])], model="claude-opus-5-5",
+                           iterations=iterations_repli("claude-opus-5-5", "claude-sonnet-5-5"))
+    # le signal du repli est l'entrée `fallback_message` de usage.iterations, quel que soit `model`
+    assert generer("q", [PN_L3142_4], "claude-opus-5-5", FauxClientAnthropic(repli)).modele == "claude-sonnet-5-5"
+
+
+def test_generation_modele_absent_de_la_reponse_garde_le_modele_demande():
+    rep = fausse_reponse([("Quatre jours.", [])])
+    object.__setattr__(rep, "model", None)
+    assert generer("q", [PN_L3142_4], "claude-haiku-5-5", FauxClientAnthropic(rep)).modele == "claude-haiku-5-5"

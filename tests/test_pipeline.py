@@ -156,3 +156,35 @@ def test_charger_assistant_prend_le_modele_retenu(monkeypatch):
         pytest.skip("index absent")
     a = pipeline.charger_assistant()
     assert a._modele == config.MODELE_RETENU and a._effort == config.EFFORT_RETENU and a._seuils == config.SEUILS
+
+
+def test_repli_cout_et_modele_d_apres_le_modele_qui_a_repondu():
+    from tests.faux import iterations_repli
+    rep = fausse_reponse([("Le congé dure 4 jours.", [citation_sr(0, "mariage")])], model="claude-sonnet-5-5",
+                         input_tokens=1100, output_tokens=110,
+                         iterations=iterations_repli("claude-opus-5-5", "claude-sonnet-5-5"))
+    a, _, _ = _assistant(reponse=rep)  # Opus demandé, Sonnet a répondu par le repli côté serveur
+    r = a.repondre("mariage ?")
+    assert r.modele == "claude-sonnet-5-5"
+    assert r.cout_usd == pytest.approx((100 * 4.0 + 10 * 20.0 + 1000 * 2.0 + 100 * 10.0) / 1e6)
+
+
+def test_sans_repli_le_modele_affiche_est_celui_de_la_reponse_api():
+    rep = fausse_reponse([("Le congé dure 4 jours.", [citation_sr(0, "mariage")])], model="claude-sonnet-5-5",
+                         input_tokens=1_000_000, output_tokens=0)
+    a, _, _ = _assistant(reponse=rep)
+    r = a.repondre("mariage ?")
+    assert r.modele == "claude-sonnet-5-5" and r.cout_usd == pytest.approx(2.0)
+
+
+def test_identifiant_date_renvoye_par_l_api_affiche_sous_le_nom_demande():
+    rep = fausse_reponse([("Le congé dure 4 jours.", [citation_sr(0, "mariage")])], model="claude-opus-5-5-20261001")
+    a, _, _ = _assistant(reponse=rep)
+    assert a.repondre("mariage ?").modele == "claude-opus-5-5"
+
+
+def test_refus_apres_appel_porte_le_modele_qui_a_repondu():
+    rep = fausse_reponse([("[REFUS] Hors sujet.", [])], model="claude-sonnet-5-5")
+    a, _, _ = _assistant(reponse=rep)
+    r = a.repondre("mariage ?")
+    assert r.refus and r.modele == "claude-sonnet-5-5"
