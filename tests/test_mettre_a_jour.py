@@ -13,7 +13,7 @@ def test_a_sec_affiche_les_etapes_sans_rien_lancer(monkeypatch, capsys):
     assert mettre_a_jour.main(["--a-sec"]) == 0
     sortie = capsys.readouterr().out
     for attendu in ("construire_corpus.py", "construire_index.py", "run_recherche.py --jeu dev",
-                    "run_complet.py passer --config sonnet_low --jeu test --seuil 0.5636"):
+                    "run_complet.py passer --config sonnet_low --jeu tous --seuil 0.5636"):
         assert attendu in sortie
     assert sortie.index("construire_corpus") < sortie.index("construire_index") < sortie.index("run_recherche") \
         < sortie.index("run_complet")
@@ -38,7 +38,31 @@ def test_sans_a_sec_lance_chaque_commande_et_s_arrete_a_la_premiere_erreur(monke
 
 def test_config_retenue_existe_dans_run_complet():
     from evals.run_complet import CONFIGS
-    assert mettre_a_jour.CONFIG_RETENUE in CONFIGS
+    assert mettre_a_jour.config_retenue() in CONFIGS
+
+
+def test_config_et_seuil_lus_dans_config_py(monkeypatch):
+    from assistant_rh import config
+    monkeypatch.setattr(mettre_a_jour, "MODELE_RETENU", config.MODELE_BASE)
+    monkeypatch.setattr(mettre_a_jour, "EFFORT_RETENU", "medium")
+    monkeypatch.setattr(mettre_a_jour, "SEUILS", {"reclasseur": 0.42})
+    cmd = mettre_a_jour.commandes()[-1]
+    assert cmd[cmd.index("--config") + 1] == "opus_medium"
+    assert cmd[cmd.index("--seuil") + 1] == "0.42"
+    assert cmd[cmd.index("--jeu") + 1] == "tous"  # l'application lit complet_*_tous_*.json
+
+
+def test_config_retenue_absente_de_run_complet_arrete_avec_un_message_clair(monkeypatch):
+    import pytest
+    monkeypatch.setattr(mettre_a_jour, "EFFORT_RETENU", "max")
+    with pytest.raises(SystemExit, match="aucune configuration"):
+        mettre_a_jour.commandes()
+
+
+def test_sans_seuil_retenu_passe_zero(monkeypatch):
+    monkeypatch.setattr(mettre_a_jour, "SEUILS", {})
+    cmd = mettre_a_jour.commandes()[-1]
+    assert cmd[cmd.index("--seuil") + 1] == "0"
 
 
 def test_render_yaml_declare_les_cles_sans_valeur():

@@ -2,8 +2,9 @@
 
 Usage : uv run python scripts/mettre_a_jour.py [--a-sec]
 Étapes : télécharger les textes (Légifrance, DILA) et refaire data/passages.jsonl ; recalculer l'index (BM25 et
-vecteurs, demande VOYAGE_API_KEY) ; relancer la recherche sur le jeu dev ; relancer la réponse complète sur le jeu
-test avec la configuration retenue (appels Claude payants, plafonnés par le budget d'`evals/run_complet.py`).
+vecteurs, demande VOYAGE_API_KEY) ; relancer la recherche sur le jeu dev ; relancer la réponse complète sur les
+80 questions (`--jeu tous`, le fichier que lit l'application) avec le modèle, l'effort et le seuil retenus dans
+`config.py` (appels Claude payants, plafonnés par le budget d'`evals/run_complet.py`).
 `--a-sec` affiche les commandes dans l'ordre, sans rien télécharger ni appeler.
 """
 
@@ -14,8 +15,24 @@ import sys
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
-CONFIG_RETENUE = "sonnet_low"  # voir evals/RESULTATS.md
-SEUIL_RETENU = "0.5636"  # seuil de refus calibré sur le jeu dev
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))  # pour importer `evals`
+
+from assistant_rh.config import EFFORT_RETENU, MODELE_RETENU, SEUILS  # noqa: E402
+from evals.run_complet import CONFIGS, NOTE_TYPE  # noqa: E402
+
+
+def config_retenue() -> str:
+    """Nom de configuration de `run_complet` qui correspond au modèle et à l'effort retenus dans `config.py`."""
+    for nom, (modele, effort) in CONFIGS.items():
+        if (modele, effort) == (MODELE_RETENU, EFFORT_RETENU):
+            return nom
+    sys.exit(f"Arrêt : aucune configuration de evals/run_complet.py (CONFIGS) ne correspond à "
+             f"{MODELE_RETENU} / effort {EFFORT_RETENU} : l'ajouter avant de relancer.")
+
+
+def seuil_retenu() -> str:
+    return str(SEUILS.get(NOTE_TYPE, 0))  # 0 : pas de refus avant appel
 
 
 def commandes() -> list[list[str]]:
@@ -24,7 +41,8 @@ def commandes() -> list[list[str]]:
         [py, "scripts/construire_corpus.py"],
         [py, "scripts/construire_index.py"],
         [py, "evals/run_recherche.py", "--jeu", "dev"],
-        [py, "evals/run_complet.py", "passer", "--config", CONFIG_RETENUE, "--jeu", "test", "--seuil", SEUIL_RETENU],
+        [py, "evals/run_complet.py", "passer", "--config", config_retenue(), "--jeu", "tous",
+         "--seuil", seuil_retenu()],
     ]
 
 
