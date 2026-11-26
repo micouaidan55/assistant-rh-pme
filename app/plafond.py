@@ -29,8 +29,9 @@ MESSAGE_PLAFOND = ("La limite de {limite} questions par jour est atteinte pour c
 MESSAGE_PANNE = ("Le service ne répond pas pour le moment. Réessayez dans quelques minutes ; les exemples "
                  "ci-dessus restent disponibles. Votre question n'a pas été comptée.")
 
-# Pannes du service : clé absente ou refusée, réseau, quota, erreur de l'API (même une 400) ou de Voyage.
-_PANNES = (ServiceIndisponible, anthropic.APIError, voyageai.error.VoyageError)
+# Pannes du service : clé absente ou refusée, réseau, quota, erreur de l'API (même une 400) ou de Voyage,
+# index ou passages absents au chargement (`charger_assistant` lève alors FileNotFoundError).
+_PANNES = (ServiceIndisponible, anthropic.APIError, voyageai.error.VoyageError, FileNotFoundError)
 
 
 def dossier_compteur() -> Path:
@@ -91,5 +92,8 @@ def poser_question(question: str, obtenir_assistant: Callable, plafond: Plafond)
         reponse = obtenir_assistant().repondre(question)
     except _PANNES:
         return None, MESSAGE_PANNE
-    plafond.compter()
+    try:
+        plafond.compter()
+    except OSError:
+        pass  # la réponse est déjà payée : on la montre même si le compteur ne peut pas être écrit
     return reponse, None

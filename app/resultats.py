@@ -108,18 +108,18 @@ def relecture_en_attente(chemin: Path = RESULTATS_MD) -> bool:
         return True
 
 
-def section(titre_commence_par: str, chemin: Path = RESULTATS_MD) -> str:
-    """Texte d'une section de RESULTATS.md (jusqu'au titre suivant de même niveau ou plus haut)."""
+def section(motif_titre: str, chemin: Path = RESULTATS_MD) -> str:
+    """Texte sous le premier titre de RESULTATS.md qui commence par `motif_titre` (expression régulière),
+    jusqu'au titre suivant, quel que soit son niveau (une sous-section n'est donc pas reprise)."""
     try:
         texte = chemin.read_text(encoding="utf-8")
     except OSError:
         return ""
-    m = re.search(rf"^(#+) {re.escape(titre_commence_par)}.*?$", texte, re.M)
+    m = re.search(rf"^#+ {motif_titre}.*?$", texte, re.M)
     if not m:
         return ""
-    niveau = len(m.group(1))
     suite = texte[m.end():]
-    fin = re.search(rf"^#{{1,{niveau}}} ", suite, re.M)
+    fin = re.search(r"^#+ ", suite, re.M)
     return suite[:fin.start() if fin else None].strip()
 
 

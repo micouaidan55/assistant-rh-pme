@@ -165,14 +165,18 @@ def onglet_evaluation() -> None:
         "à la référence et vérifie chaque citation.")
     st.markdown(pourquoi)
     st.dataframe(tableau, hide_index=True)
-    st.caption("✓ objectif tenu · ✗ objectif manqué. Sur 27 questions de test, une question pèse environ 5 points.")
+    retenue = resultats.config_retenue() or next(iter(m))
+    n_test, n_comptees = m[retenue]["n_questions"], m[retenue]["n_reponse_correcte"]
+    st.caption(f"✓ objectif tenu · ✗ objectif manqué. {n_test} questions de test ; sur les {n_comptees} qui ne "
+               f"doivent pas être refusées, une question pèse {f'{100 / n_comptees:.1f}'.replace('.', ',')} points."
+               if n_comptees else "✓ objectif tenu · ✗ objectif manqué.")
     etat = "**en attente**" if resultats.relecture_en_attente() else "faite (voir `evals/RESULTATS.md`)"
     st.markdown(f"**Relecture humaine** d'un échantillon de 10 réponses par Michael, pour vérifier le juge : {etat}.")
     erreurs = resultats.section("Erreurs commentées : Sonnet")
     if erreurs:
         with st.expander("Les erreurs, une par une (modèle retenu, questions de test)"):
             st.markdown(erreurs)
-    sans_source = resultats.section("Les 27 « affirmations sans source »")
+    sans_source = resultats.section(r"Les \d+ « affirmations sans source »")
     if sans_source:
         with st.expander("Pourquoi des « affirmations sans source » ?"):
             st.markdown(sans_source)

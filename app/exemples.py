@@ -13,16 +13,16 @@ from assistant_rh.modeles import Reponse
 
 # Choisies dans evals/questions.yaml ou tout près, une par type demandé :
 EXEMPLES: list[str] = [
-    # réponse simple (s01)
-    "Combien de jours de congés payés une assistante gagne-t-elle par mois travaillé ?",
+    # réponse simple (s27) : la recherche remonte bien la convention (art. 3.11)
+    "Une assistante présente depuis 3 ans démissionne. Quel préavis doit-elle faire ?",
     # conflit de textes tranché : convention 6 jours, accord du cabinet 4 jours (c06)
     "Une assistante présente depuis 5 ans se pacse. Combien de jours de congé lui accorder ?",
     # hors sujet, doit refuser (h01)
     "Quel taux de TVA s'applique aux prothèses dentaires que facture le cabinet ?",
-    # vocabulaire familier (proche de p01 et p09, sur la démission)
-    "Ma secrétaire veut se barrer, elle doit bosser combien de temps avant de partir ?",
-    # numéro d'article faux (proche de p03 : l'article n'existe pas, le sujet est couvert)
-    "Que dit l'article L3142-99 du Code du travail sur les congés pour un mariage ?",
+    # vocabulaire familier (version familière de s18, sur la pause)
+    "Mon assistante bosse de 8 h 30 à 14 h 30 sans s'arrêter, elle a droit à une pause ou pas ?",
+    # numéro d'article faux (proche de p03 et p06) : l'article existe mais parle des congés payés
+    "L'article L3141-3 du Code du travail fixe bien la durée de la période d'essai, non ?",
 ]
 
 

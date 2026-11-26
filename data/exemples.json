@@ -1,22 +1,18 @@
 {
- "genere_le": "2026-11-26T22:02:13+01:00",
+ "genere_le": "2026-11-26T22:08:48+01:00",
  "exemples": [
   {
-   "question": "Combien de jours de congés payés une assistante gagne-t-elle par mois travaillé ?",
+   "question": "Une assistante présente depuis 3 ans démissionne. Quel préavis doit-elle faire ?",
    "reponse": {
-    "texte": "Une assistante dentaire acquiert deux jours et demi ouvrables de congé par mois de travail effectif chez le même employeur, soit en principe un maximum de trente jours ouvrables au total. Pour le calcul, les périodes équivalentes à quatre semaines ou vingt-quatre jours de travail sont assimilées à un mois de travail effectif. Une exception existe pour certaines périodes visées au 7° de l'article L3141-5 : le congé est alors de deux jours ouvrables par mois, dans la limite de vingt-quatre jours ouvrables par période de référence. Les passages fournis ne contiennent pas la convention collective des cabinets dentaires, donc je ne peux pas vérifier si elle prévoit autre chose.",
+    "texte": "Pour une démission, la convention collective des cabinets dentaires prévoit une durée de préavis de 2 mois après 2 ans de présence. Une assistante présente depuis 3 ans doit donc effectuer un préavis de 2 mois, sauf si elle a le statut de cadre depuis au moins 1 an, auquel cas la durée réciproque est de 3 mois. L'article 8 de l'accord d'entreprise du cabinet ne change rien ici : il ne traite que du licenciement d'un salarié non cadre de moins de 6 mois d'ancienneté, et pour une ancienneté supérieure, la convention collective et la loi s'appliquent. Le préavis court à partir de la date de la première présentation de la lettre recommandée avec avis de réception émanant du salarié. Elle pourra aussi, pendant le préavis, s'absenter 2 heures par jour pour chercher du travail si elle travaille à temps plein, ou à temps partiel égal ou supérieur à 16 heures hebdomadaires.",
     "citations": [
      {
-      "passage_id": "CT:L3141-3",
-      "texte_cite": "Le salarié a droit à un congé de deux jours et demi ouvrables par mois de travail effectif chez le même employeur. La durée totale du congé exigible ne peut excéder trente jours ouvrables."
+      "passage_id": "IDCC1619:Art. 3.11#1",
+      "texte_cite": "3.11.1. Définitions\nPrincipaux modes de rupture du contrat de travail :\n• Si le contrat de travail est à durée indéterminée : – la rupture à l'initiative de l'employeur sera un licenciement ; – la rupture à l'initiative du salarié sera une démission ; – la rupture d'un commun accord entre l'employeur et le salarié sera une rupture conventionnelle.\n• Si le contrat de travail est à durée déterminée : Il peut être rompu avant son terme en cas de : – commun accord entre l'employeur et le salarié ; – inaptitude constatée par le médecin du travail ; – demande du salarié qui justifie d'une embauche en contrat à durée indéterminée ; – faute grave ; – force majeure.\n3.11.2. Durée et conditions d'exercice du préavis\n1. Durée\nLa durée du préavis en cas de licenciement ou de démission du salarié est de : – 15 jours pour la période qui s'étend entre la fin de la période d'essai et avant 6 mois d'ancienneté ; – 1 mois au-delà du 6e mois ; – 2 mois après 2 ans de présence.\nEn ce qui concerne les salariés ayant un statut de cadre depuis au moins 1 an, cette durée de préavis réciproque est de 3 mois.\nSi le salarié a moins de 1 an d'ancienneté dans ce statut, la durée du préavis sera celle prévue aux alinéas précédents.\nLe point de départ du délai de préavis est la date de la première présentation de la lettre recommandée avec avis de réception émanant de l'employeur en cas de licenciement, ou émanant du salarié en cas de démission que le contrat de travail soit à temps plein ou à temps partiel.\n2. Heures pour recherche d'emploi\nEn cas de licenciement ou de démission, pendant la période de préavis, le salarié est autorisé à s'absenter chaque jour pour chercher du travail, que le contrat de travail soit à temps plein ou à temps partiel : – 2 heures par jour, pour les salariés travaillant à temps plein ou à temps partiel égal ou supérieur à 16 heures hebdomadaires ; – 15 minutes par heure quotidienne de travail prévue au contrat, pour les salariés travaillant à temps partiel inférieure à 16 heures hebdomadaires.\nSauf accord différent entre les parties, ces heures sont fixées alternativement, 1 jour au gré de l'employeur, 1 jour au gré du salarié.\nCes heures rémunérées au taux habituel peuvent être bloquées sur plusieurs jours, afin de permettre au salarié des déplacements plus importants, en vue de la recherche d'un travail.\n3.11.3. Dispense de préavis\n1. À l'initiative de l'employeur\nL'employeur peut dispenser le salarié d'effectuer le préavis."
      },
      {
-      "passage_id": "CT:L3141-4",
-      "texte_cite": "Sont assimilées à un mois de travail effectif pour la détermination de la durée du congé les périodes équivalentes à quatre semaines ou vingt-quatre jours de travail."
-     },
-     {
-      "passage_id": "CT:L3141-5-1",
-      "texte_cite": "Par dérogation au premier alinéa de l' article L. 3141-3 , la durée du congé auquel le salarié a droit au titre des périodes mentionnées au 7° de l' article L. 3141-5 est de deux jours ouvrables par mois, dans la limite d'une attribution, à ce titre, de vingt-quatre jours ouvrables par période de référence mentionnée à l' article L. 3141-10 ."
+      "passage_id": "AE:Article 8",
+      "texte_cite": "Préavis de licenciement\nLe salarié non cadre licencié, sauf faute grave ou lourde, alors qu'il a moins de 6 mois d'ancienneté a droit à un préavis d'un mois.\nPour une ancienneté supérieure, la convention collective et la loi s'appliquent."
      }
     ],
     "refus": false,
@@ -24,93 +20,132 @@
     "phrases_sans_source": [],
     "passages": [
      {
-      "id": "CT:L3141-3",
-      "texte": "Le salarié a droit à un congé de deux jours et demi ouvrables par mois de travail effectif chez le même employeur. La durée totale du congé exigible ne peut excéder trente jours ouvrables.",
-      "article": "L3141-3",
-      "titre_texte": "Code du travail",
-      "niveau": "loi",
-      "date_version": "2026-11-20",
-      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033020826",
+      "id": "IDCC1619:Art. 3.11#1",
+      "texte": "3.11.1. Définitions\nPrincipaux modes de rupture du contrat de travail :\n• Si le contrat de travail est à durée indéterminée : – la rupture à l'initiative de l'employeur sera un licenciement ; – la rupture à l'initiative du salarié sera une démission ; – la rupture d'un commun accord entre l'employeur et le salarié sera une rupture conventionnelle.\n• Si le contrat de travail est à durée déterminée : Il peut être rompu avant son terme en cas de : – commun accord entre l'employeur et le salarié ; – inaptitude constatée par le médecin du travail ; – demande du salarié qui justifie d'une embauche en contrat à durée indéterminée ; – faute grave ; – force majeure.\n3.11.2. Durée et conditions d'exercice du préavis\n1. Durée\nLa durée du préavis en cas de licenciement ou de démission du salarié est de : – 15 jours pour la période qui s'étend entre la fin de la période d'essai et avant 6 mois d'ancienneté ; – 1 mois au-delà du 6e mois ; – 2 mois après 2 ans de présence.\nEn ce qui concerne les salariés ayant un statut de cadre depuis au moins 1 an, cette durée de préavis réciproque est de 3 mois.\nSi le salarié a moins de 1 an d'ancienneté dans ce statut, la durée du préavis sera celle prévue aux alinéas précédents.\nLe point de départ du délai de préavis est la date de la première présentation de la lettre recommandée avec avis de réception émanant de l'employeur en cas de licenciement, ou émanant du salarié en cas de démission que le contrat de travail soit à temps plein ou à temps partiel.\n2. Heures pour recherche d'emploi\nEn cas de licenciement ou de démission, pendant la période de préavis, le salarié est autorisé à s'absenter chaque jour pour chercher du travail, que le contrat de travail soit à temps plein ou à temps partiel : – 2 heures par jour, pour les salariés travaillant à temps plein ou à temps partiel égal ou supérieur à 16 heures hebdomadaires ; – 15 minutes par heure quotidienne de travail prévue au contrat, pour les salariés travaillant à temps partiel inférieure à 16 heures hebdomadaires.\nSauf accord différent entre les parties, ces heures sont fixées alternativement, 1 jour au gré de l'employeur, 1 jour au gré du salarié.\nCes heures rémunérées au taux habituel peuvent être bloquées sur plusieurs jours, afin de permettre au salarié des déplacements plus importants, en vue de la recherche d'un travail.\n3.11.3. Dispense de préavis\n1. À l'initiative de l'employeur\nL'employeur peut dispenser le salarié d'effectuer le préavis.",
+      "article": "Art. 3.11",
+      "titre_texte": "Convention collective nationale des cabinets dentaires du 17 janvier 1992 - Étendue par arrêté du 2 avril 1992 JORF 9 avril 1992",
+      "niveau": "convention",
+      "date_version": "2026-11-08",
+      "url": "https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000048979491",
       "invente": false
      },
      {
-      "id": "CT:L3141-5-1",
-      "texte": "Par dérogation au premier alinéa de l' article L. 3141-3 , la durée du congé auquel le salarié a droit au titre des périodes mentionnées au 7° de l' article L. 3141-5 est de deux jours ouvrables par mois, dans la limite d'une attribution, à ce titre, de vingt-quatre jours ouvrables par période de référence mentionnée à l' article L. 3141-10 .",
-      "article": "L3141-5-1",
+      "id": "CT:L1234-1",
+      "texte": "Lorsque le licenciement n'est pas motivé par une faute grave, le salarié a droit : 1° S'il justifie chez le même employeur d'une ancienneté de services continus inférieure à six mois, à un préavis dont la durée est déterminée par la loi, la convention ou l'accord collectif de travail ou, à défaut, par les usages pratiqués dans la localité et la profession ; 2° S'il justifie chez le même employeur d'une ancienneté de services continus comprise entre six mois et moins de deux ans, à un préavis d'un mois ; 3° S'il justifie chez le même employeur d'une ancienneté de services continus d'au moins deux ans, à un préavis de deux mois. Toutefois, les dispositions des 2° et 3° ne sont applicables que si la loi, la convention ou l'accord collectif de travail, le contrat de travail ou les usages ne prévoient pas un préavis ou une condition d'ancienneté de services plus favorable pour le salarié.",
+      "article": "L1234-1",
       "titre_texte": "Code du travail",
       "niveau": "loi",
       "date_version": "2026-11-20",
-      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049459068",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006901112",
       "invente": false
      },
      {
-      "id": "CT:L3141-4",
-      "texte": "Sont assimilées à un mois de travail effectif pour la détermination de la durée du congé les périodes équivalentes à quatre semaines ou vingt-quatre jours de travail.",
-      "article": "L3141-4",
-      "titre_texte": "Code du travail",
-      "niveau": "loi",
-      "date_version": "2026-11-20",
-      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033020822",
+      "id": "IDCC1619:Art. 3.11#2",
+      "texte": "La dispense de préavis doit être mentionnée dans la lettre de licenciement (ou dans un écrit dédié en cas de démission).\nLe salarié percevra une indemnité compensatrice de préavis égale au salaire qu'il aurait perçu s'il avait travaillé.\nLe temps de préavis non travaillé est pris en compte pour le calcul du nombre de jours de congés payés acquis et de l'indemnité compensatrice de congés payés.\n2. À la demande du salarié\nLorsque la dispense de préavis est sollicitée par le salarié et accordée par l'employeur, elle entraîne la rupture immédiate du contrat de travail, avec renonciation réciproque au temps de préavis restant à courir et à l'indemnité compensatrice de préavis. (1)\n3. Interruption du préavis en cours d'exécution\nLe salarié ayant au moins 6 mois de présence dans l'entreprise qui trouve un emploi avant l'expiration du préavis déjà entamé peut, sur présentation de justificatif, réduire son préavis à 30 jours calendaires.\nCe délai court à partir du jour où le salarié informe son employeur, par écrit daté accompagné du justificatif.\nIl pourra être réduit d'un commun accord entre les parties.\nL'employeur n'est pas tenu de payer la période de préavis restant à courir.\n(1) Au paragraphe 2 de l'article 3.11.3, les termes « Lorsque la dispense de préavis est sollicitée par le salarié et accordée par l'employeur, elle entraîne la rupture immédiate du contrat de travail, avec renonciation réciproque au temps de préavis restant à courir et à l'indemnité compensatrice de préavis » sont exclus de l'extension, en ce qu'ils contreviennent à l'article L. 1234-4 du code du travail. (Arrêté du 2 février 2024 - art. 1)",
+      "article": "Art. 3.11",
+      "titre_texte": "Convention collective nationale des cabinets dentaires du 17 janvier 1992 - Étendue par arrêté du 2 avril 1992 JORF 9 avril 1992",
+      "niveau": "convention",
+      "date_version": "2026-11-08",
+      "url": "https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000048979491",
       "invente": false
      },
      {
-      "id": "CT:D3141-33",
-      "texte": "L'indemnité du congé mentionné à l'article L. 3141-3 est le produit du vingt-cinquième du salaire horaire défini à l'article D. 3141-32 par le double du nombre d'heures de travail accomplies au cours de l'année de référence. Pour chaque jour de congé supplémentaire attribué à quelque titre que ce soit, le salarié reçoit le quotient de l'indemnité mentionnée au premier alinéa par le nombre des jours de congé auquel cette indemnité correspond.",
-      "article": "D3141-33",
+      "id": "CT:L1234-2",
+      "texte": "Toute clause d'un contrat de travail fixant un préavis d'une durée inférieure à celui résultant des dispositions de l'article L. 1234-1 ou une condition d'ancienneté de services supérieure à celle énoncée par ces mêmes dispositions est nulle.",
+      "article": "L1234-2",
       "titre_texte": "Code du travail",
       "niveau": "loi",
       "date_version": "2026-11-20",
-      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000018534235",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006901113",
       "invente": false
      },
      {
-      "id": "CT:L3142-4",
-      "texte": "Pour mettre en œuvre le droit à congé du salarié défini à l'article L. 3142-1 , une convention ou un accord collectif d'entreprise ou, à défaut, une convention ou un accord de branche détermine la durée de chacun des congés mentionnés au même article L. 3142-1 qui ne peut être inférieure à : 1° Quatre jours pour son mariage ou pour la conclusion d'un pacte civil de solidarité ; 2° Un jour pour le mariage d'un enfant ; 3° Trois jours, pour chaque naissance. Cette période de congés commence à courir, au choix du salarié, le jour de la naissance de l'enfant ou le premier jour ouvrable qui suit ; 3° bis Trois jours pour l'arrivée d'un enfant placé en vue de son adoption ; 4° Douze jours pour le décès d'un enfant ou quatorze jours lorsque l'enfant est âgé de moins de vingt-cinq ans et quel que soit son âge si l'enfant décédé était lui-même parent ou en cas de décès d'une personne âgée de moins de vingt-cinq ans à sa charge effective et permanente ; 5° Trois jours pour le décès du conjoint, du partenaire lié par un pacte civil de solidarité, du concubin, du père, de la mère, du beau-père, de la belle-mère, d'un frère ou d'une sœur ; 6° Dix jours pour l'annonce de la survenue d'un handicap, d'une pathologie chronique nécessitant un apprentissage thérapeutique ou d'un cancer chez un enfant. Les jours de congés mentionnés au présent article sont des jours ouvrables.",
-      "article": "L3142-4",
+      "id": "AE:Article 8",
+      "texte": "Préavis de licenciement\nLe salarié non cadre licencié, sauf faute grave ou lourde, alors qu'il a moins de 6 mois d'ancienneté a droit à un préavis d'un mois.\nPour une ancienneté supérieure, la convention collective et la loi s'appliquent.",
+      "article": "Article 8",
+      "titre_texte": "Accord d'entreprise — Cabinet dentaire des Tilleuls",
+      "niveau": "accord_entreprise",
+      "date_version": "2026-11-26",
+      "url": null,
+      "invente": true
+     },
+     {
+      "id": "CT:L1221-25",
+      "texte": "Lorsqu'il est mis fin, par l'employeur, au contrat en cours ou au terme de la période d'essai définie aux articles L. 1221-19 à L. 1221-24 ou à l'article L. 1242-10 pour les contrats stipulant une période d'essai d'au moins une semaine, le salarié est prévenu dans un délai qui ne peut être inférieur à : 1° Vingt-quatre heures en deçà de huit jours de présence ; 2° Quarante-huit heures entre huit jours et un mois de présence ; 3° Deux semaines après un mois de présence ; 4° Un mois après trois mois de présence. La période d'essai, renouvellement inclus, ne peut être prolongée du fait de la durée du délai de prévenance. Lorsque le délai de prévenance n'a pas été respecté, son inexécution ouvre droit pour le salarié, sauf s'il a commis une faute grave, à une indemnité compensatrice. Cette indemnité est égale au montant des salaires et avantages que le salarié aurait perçus s'il avait accompli son travail jusqu'à l'expiration du délai de prévenance, indemnité compensatrice de congés payés comprise.",
+      "article": "L1221-25",
       "titre_texte": "Code du travail",
       "niveau": "loi",
       "date_version": "2026-11-20",
-      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054251220",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029144958",
       "invente": false
      },
      {
-      "id": "CT:D3141-30",
-      "texte": "La durée des congés des salariés déclarés à la caisse est déterminée en application des dispositions générales du présent chapitre. Il en est de même pour les salariés déclarés par les entreprises non établies en France mentionnées aux articles L. 1262-1 et L. 1262-2 . Toutefois, cent cinquante heures de travail effectif sont considérées comme équivalentes à un mois pour la détermination de la durée du congé de ces salariés. En outre, il est ajouté à l'ensemble des heures de travail accomplies au cours de l'année de référence, cent soixante heures représentant forfaitairement le congé de l'année précédente, lorsque celui-ci a été payé à l'intéressé par l'intermédiaire d'une caisse agréée.",
-      "article": "D3141-30",
+      "id": "CT:L1234-5",
+      "texte": "Lorsque le salarié n'exécute pas le préavis, il a droit, sauf s'il a commis une faute grave, à une indemnité compensatrice. L'inexécution du préavis, notamment en cas de dispense par l'employeur, n'entraîne aucune diminution des salaires et avantages que le salarié aurait perçus s'il avait accompli son travail jusqu'à l'expiration du préavis, indemnité de congés payés comprise. L'indemnité compensatrice de préavis se cumule avec l'indemnité de licenciement et avec l'indemnité prévue à l'article L. 1235-2 .",
+      "article": "L1234-5",
       "titre_texte": "Code du travail",
       "niveau": "loi",
       "date_version": "2026-11-20",
-      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000018534241",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006901118",
       "invente": false
      },
      {
-      "id": "CT:L3141-24",
-      "texte": "I.-Le congé annuel prévu à l'article L. 3141-3 ouvre droit à une indemnité égale au dixième de la rémunération brute totale perçue par le salarié au cours de la période de référence. Pour la détermination de la rémunération brute totale, il est tenu compte : 1° De l'indemnité de congé de l'année précédente ; 2° Des indemnités afférentes à la contrepartie obligatoire sous forme de repos prévues aux articles L. 3121-30 , L. 3121-33 et L. 3121-38 ; 3° Des périodes assimilées à un temps de travail par l'article L. 3141-4 et par les 1° à 6° de l'article L. 3141-5 qui sont considérées comme ayant donné lieu à rémunération en fonction de l'horaire de travail de l'établissement ; 4° Des périodes assimilées à un temps de travail par le 7° du même article L. 3141-5 qui sont considérées comme ayant donné lieu à rémunération en fonction de l'horaire de travail de l'établissement, dans la limite d'une prise en compte à 80 % de la rémunération associée à ces périodes. Lorsque la durée du congé est différente de celle prévue à l'article L. 3141-3, l'indemnité est calculée selon les règles fixées au présent I et proportionnellement à la durée du congé effectivement dû. II.-Toutefois, l'indemnité prévue au I du présent article ne peut être inférieure au montant de la rémunération qui aurait été perçue pendant la période de congé si le salarié avait continué à travailler. Cette rémunération, sous réserve du respect des dispositions légales, est calculée en fonction : 1° Du salaire gagné dû pour la période précédant le congé ; 2° De la durée du travail effectif de l'établissement. III.-Un arrêté du ministre chargé du travail détermine les modalités d'application du présent article dans les professions mentionnées à l'article L. 3141-32 .",
-      "article": "L3141-24",
-      "titre_texte": "Code du travail",
-      "niveau": "loi",
-      "date_version": "2026-11-20",
-      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049461568",
+      "id": "IDCC1619:Art. 6.14",
+      "texte": "À la fin du congé de maternité ou d'adoption ou dans les deux mois suivant la naissance de l'enfant ou de son arrivée au foyer, tout salarié peut démissionner pour élever son enfant sans respecter le préavis prévu par la convention collective.\nIl doit en informer l'employeur, par lettre recommandée avec accusé de réception, au moins 15 jours à l'avance.\nAprès cette démission, le salarié bénéficie d'une priorité de réembauche pendant un an sur les emplois correspondant à ses qualifications.",
+      "article": "Art. 6.14",
+      "titre_texte": "Convention collective nationale des cabinets dentaires du 17 janvier 1992 - Étendue par arrêté du 2 avril 1992 JORF 9 avril 1992",
+      "niveau": "convention",
+      "date_version": "2026-11-08",
+      "url": "https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000047049627",
       "invente": false
      },
      {
-      "id": "CT:L3141-1",
-      "texte": "Tout salarié a droit chaque année à un congé payé à la charge de l'employeur.",
-      "article": "L3141-1",
+      "id": "CT:L2253-1",
+      "texte": "La convention de branche définit les conditions d'emploi et de travail des salariés. Elle peut en particulier définir les garanties qui leur sont applicables dans les matières suivantes : 1° Les salaires minima hiérarchiques ; 2° Les classifications ; 3° La mutualisation des fonds de financement du paritarisme ; 4° La mutualisation des fonds de la formation professionnelle ; 5° Les garanties collectives complémentaires mentionnées à l'article L. 912-1 du code de la sécurité sociale ; 6° Les mesures énoncées à l'article L. 3121-14 , au 1° de l'article L. 3121-44 , à l'article L. 3122-16 , au premier alinéa de l'article L. 3123-19 et aux articles L. 3123-21 et L. 3123-22 du présent code et relatives à la durée du travail, à la répartition et à l'aménagement des horaires ; 7° Les mesures relatives aux contrats de travail à durée déterminée et aux contrats de travail temporaire énoncées aux articles L. 1242-8 , L. 1243-13 , L. 1244-3 , L. 1244-4 , L. 1251-12 , L. 1251-35 , L. 1251-36 et L. 1251-37 du présent code ; 8° Les mesures relatives au contrat à durée indéterminée de chantier ou d'opération énoncées aux articles L. 1223-8 et L. 1223-9 du présent code ; 9° L'égalité professionnelle entre les femmes et les hommes ; 10° Les conditions et les durées de renouvellement de la période d'essai mentionnées à l'article L. 1221-21 du code du travail ; 11° Les modalités selon lesquelles la poursuite des contrats de travail est organisée entre deux entreprises lorsque les conditions d'application de l'article L. 1224-1 ne sont pas réunies ; 12° Les cas de mise à disposition d'un salarié temporaire auprès d'une entreprise utilisatrice mentionnés aux 1° et 2° de l'article L. 1251-7 du présent code ; 13° La rémunération minimale du salarié porté, ainsi que le montant de l'indemnité d'apport d'affaire, mentionnée aux articles L. 1254-2 et L. 1254-9 du présent code ; Dans les matières énumérées au 1° à 13°, les stipulations de la convention de branche ou de l'accord couvrant un champ territorial ou professionnel plus large prévalent sur la convention d'entreprise conclue antérieurement ou postérieurement à la date de leur entrée en vigueur, sauf lorsque la convention d'entreprise assure des garanties au moins équivalentes. Cette équivalence des garanties s'apprécie par ensemble de garanties se rapportant à la même matière.",
+      "article": "L2253-1",
       "titre_texte": "Code du travail",
       "niveau": "loi",
       "date_version": "2026-11-20",
-      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033020838",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036761771",
+      "invente": false
+     },
+     {
+      "id": "CT:L2253-2",
+      "texte": "Dans les matières suivantes, lorsque la convention de branche ou l'accord couvrant un champ territorial ou professionnel plus large le stipule expressément, la convention d'entreprise conclue postérieurement à cette convention ou à cet accord ne peut comporter des stipulations différentes de celles qui lui sont applicables en vertu de cette convention ou de cet accord sauf lorsque la convention d'entreprise assure des garanties au moins équivalentes : 1° La prévention des effets de l'exposition aux facteurs de risques professionnels énumérés à l'article L. 4161-1 ; 2° L'insertion professionnelle et le maintien dans l'emploi des travailleurs handicapés ; 3° L'effectif à partir duquel les délégués syndicaux peuvent être désignés, leur nombre et la valorisation de leurs parcours syndical ; 4° Les primes pour travaux dangereux ou insalubres. L'équivalence des garanties mentionnée au premier alinéa du présent article s'apprécie par ensemble de garanties se rapportant à la même matière.",
+      "article": "L2253-2",
+      "titre_texte": "Code du travail",
+      "niveau": "loi",
+      "date_version": "2026-11-20",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036761762",
+      "invente": false
+     },
+     {
+      "id": "CT:L2253-3",
+      "texte": "Dans les matières autres que celles mentionnées aux articles L. 2253-1 et L. 2253-2 , les stipulations de la convention d'entreprise conclue antérieurement ou postérieurement à la date d'entrée en vigueur de la convention de branche ou de l'accord couvrant un champ territorial ou professionnel plus large prévalent sur celles ayant le même objet prévues par la convention de branche ou l'accord couvrant un champ territorial ou professionnel plus large. En l'absence d'accord d'entreprise, la convention de branche ou l'accord couvrant un champ territorial ou professionnel plus large s'applique.",
+      "article": "L2253-3",
+      "titre_texte": "Code du travail",
+      "niveau": "loi",
+      "date_version": "2026-11-20",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036262236",
+      "invente": false
+     },
+     {
+      "id": "CT:L1321-3",
+      "texte": "Le règlement intérieur ne peut contenir : 1° Des dispositions contraires aux lois et règlements ainsi qu'aux stipulations des conventions et accords collectifs de travail applicables dans l'entreprise ou l'établissement ; 2° Des dispositions apportant aux droits des personnes et aux libertés individuelles et collectives des restrictions qui ne seraient pas justifiées par la nature de la tâche à accomplir ni proportionnées au but recherché ; 3° Des dispositions discriminant les salariés dans leur emploi ou leur travail, à capacité professionnelle égale, en raison de leur origine, de leur sexe, de leurs mœurs, de leur orientation  sexuelle ou identité de genre, de leur âge, de leur situation de famille ou de leur grossesse, de leurs caractéristiques génétiques, de leur appartenance ou de leur non-appartenance, vraie ou supposée, à une ethnie, une nation ou une race, de leurs opinions politiques, de leurs activités syndicales ou mutualistes, de leurs convictions religieuses, de leur apparence physique, de leur nom de famille ou en raison de leur état de santé ou de leur handicap.",
+      "article": "L1321-3",
+      "titre_texte": "Code du travail",
+      "niveau": "loi",
+      "date_version": "2026-11-20",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033975667",
       "invente": false
      }
     ],
-    "cout_usd": 0.0097785,
-    "duree_s": 3.3055815840198193,
+    "cout_usd": 0.0182905,
+    "duree_s": 4.766403707995778,
     "modele": "claude-sonnet-5-5",
     "appuis": [
-     "Une assistante dentaire acquiert deux jours et demi ouvrables de congé par mois de travail effectif chez le même employeur, soit en principe un maximum de trente jours ouvrables au total.",
-     "Pour le calcul, les périodes équivalentes à quatre semaines ou vingt-quatre jours de travail sont assimilées à un mois de travail effectif.",
-     "Une exception existe pour certaines périodes visées au 7° de l'article L3141-5 : le congé est alors de deux jours ouvrables par mois, dans la limite de vingt-quatre jours ouvrables par période de référence."
+     "Pour une démission, la convention collective des cabinets dentaires prévoit une durée de préavis de 2 mois après 2 ans de présence. Une assistante présente depuis 3 ans doit donc effectuer un préavis de 2 mois, sauf si elle a le statut de cadre depuis au moins 1 an, auquel cas la durée réciproque est de 3 mois. Le préavis court à partir de la date de la première présentation de la lettre recommandée avec avis de réception émanant du salarié. Elle pourra aussi, pendant le préavis, s'absenter 2 heures par jour pour chercher du travail si elle travaille à temps plein, ou à temps partiel égal ou supérieur à 16 heures hebdomadaires.",
+     "L'article 8 de l'accord d'entreprise du cabinet ne change rien ici : il ne traite que du licenciement d'un salarié non cadre de moins de 6 mois d'ancienneté, et pour une ancienneté supérieure, la convention collective et la loi s'appliquent."
     ]
    }
   },
@@ -372,80 +407,41 @@
    }
   },
   {
-   "question": "Ma secrétaire veut se barrer, elle doit bosser combien de temps avant de partir ?",
+   "question": "Mon assistante bosse de 8 h 30 à 14 h 30 sans s'arrêter, elle a droit à une pause ou pas ?",
    "reponse": {
-    "texte": "Si votre secrétaire démissionne, elle doit effectuer un préavis dont la durée dépend de son ancienneté. La convention collective prévoit 15 jours entre la fin de la période d'essai et 6 mois d'ancienneté, 1 mois au-delà du 6e mois, et 2 mois après 2 ans de présence. Pour un salarié ayant un statut de cadre depuis au moins 1 an, ce préavis est de 3 mois. Le préavis court à partir de la date de première présentation de la lettre recommandée avec avis de réception envoyée par le salarié. Pendant ce préavis, elle peut s'absenter pour chercher du travail, à raison de 2 heures par jour pour un temps plein ou un temps partiel d'au moins 16 heures hebdomadaires. Les passages fournis ne précisent pas son ancienneté ni son statut (cadre ou non) : je ne peux donc pas vous donner la durée exacte pour son cas.",
+    "texte": "Oui, elle a droit à une pause. Dès que le temps de travail quotidien atteint six heures, le salarié bénéficie d'une pause d'au moins vingt minutes consécutives (article L3121-16 du Code du travail). La convention collective prévoit la même règle : lorsque le temps de travail effectif atteint 6 heures consécutives, tout salarié bénéficie d'une pause d'au moins 20 minutes. Le règlement intérieur du cabinet l'indique aussi : dès que le travail effectif atteint 6 heures consécutives, le salarié prend une pause d'au moins 20 minutes. Entre 8 h 30 et 14 h 30, elle travaille 6 heures d'affilée, donc la pause de 20 minutes minimum s'applique. Si elle n'est pas à votre disposition pendant ce temps, la pause n'est ni rémunérée, ni comptée dans le temps de travail effectif.",
     "citations": [
      {
-      "passage_id": "IDCC1619:Art. 3.11#1",
-      "texte_cite": "3.11.1. Définitions\nPrincipaux modes de rupture du contrat de travail :\n• Si le contrat de travail est à durée indéterminée : – la rupture à l'initiative de l'employeur sera un licenciement ; – la rupture à l'initiative du salarié sera une démission ; – la rupture d'un commun accord entre l'employeur et le salarié sera une rupture conventionnelle.\n• Si le contrat de travail est à durée déterminée : Il peut être rompu avant son terme en cas de : – commun accord entre l'employeur et le salarié ; – inaptitude constatée par le médecin du travail ; – demande du salarié qui justifie d'une embauche en contrat à durée indéterminée ; – faute grave ; – force majeure.\n3.11.2. Durée et conditions d'exercice du préavis\n1. Durée\nLa durée du préavis en cas de licenciement ou de démission du salarié est de : – 15 jours pour la période qui s'étend entre la fin de la période d'essai et avant 6 mois d'ancienneté ; – 1 mois au-delà du 6e mois ; – 2 mois après 2 ans de présence.\nEn ce qui concerne les salariés ayant un statut de cadre depuis au moins 1 an, cette durée de préavis réciproque est de 3 mois.\nSi le salarié a moins de 1 an d'ancienneté dans ce statut, la durée du préavis sera celle prévue aux alinéas précédents.\nLe point de départ du délai de préavis est la date de la première présentation de la lettre recommandée avec avis de réception émanant de l'employeur en cas de licenciement, ou émanant du salarié en cas de démission que le contrat de travail soit à temps plein ou à temps partiel.\n2. Heures pour recherche d'emploi\nEn cas de licenciement ou de démission, pendant la période de préavis, le salarié est autorisé à s'absenter chaque jour pour chercher du travail, que le contrat de travail soit à temps plein ou à temps partiel : – 2 heures par jour, pour les salariés travaillant à temps plein ou à temps partiel égal ou supérieur à 16 heures hebdomadaires ; – 15 minutes par heure quotidienne de travail prévue au contrat, pour les salariés travaillant à temps partiel inférieure à 16 heures hebdomadaires.\nSauf accord différent entre les parties, ces heures sont fixées alternativement, 1 jour au gré de l'employeur, 1 jour au gré du salarié.\nCes heures rémunérées au taux habituel peuvent être bloquées sur plusieurs jours, afin de permettre au salarié des déplacements plus importants, en vue de la recherche d'un travail.\n3.11.3. Dispense de préavis\n1. À l'initiative de l'employeur\nL'employeur peut dispenser le salarié d'effectuer le préavis."
+      "passage_id": "CT:L3121-16",
+      "texte_cite": "Dès que le temps de travail quotidien atteint six heures, le salarié bénéficie d'un temps de pause d'une durée minimale de vingt minutes consécutives."
+     },
+     {
+      "passage_id": "IDCC1619:Art. 6.1#1",
+      "texte_cite": "6.1.1. Temps de travail effectif\nOn appelle heures effectives de travail les heures pendant lesquelles le salarié est à la disposition de l'employeur et doit se conformer à ses directives sans pouvoir vaquer librement à ses occupations personnelles. Cette définition exclut les heures de repas, de repos et les pauses.\nLa définition d'heures effectives de travail, voire leurs variations, entraîne la nécessité de les matérialiser par tout moyen infalsifiable susceptible de faire foi, notamment par l'utilisation de registres numérotés contresignés par le salarié et l'employeur.\n6.1.2. Durée du travail (1)\nLa durée du travail est régie par les dispositions légales et réglementaires en vigueur ainsi que par l'accord du 18 mai 2001 relatif à l'aménagement et à la réduction du temps de travail, étendu le 26 novembre 2001, et l'accord du 28 février 2014 relatif à l'organisation du temps partiel, étendu le 20 juin 2014.\nIl est ainsi rappelé que la durée conventionnelle de travail dans la branche est de :\n- 35 heures effectives par semaine pour un salarié travaillant à temps plein, soit une référence mensuelle de travail effectif de 151,67 heures, soit une durée annuelle de travail de 1 594 heures (1 587 heures auxquelles sont ajoutées les 7 heures correspondant à la journée de solidarité). L'employeur peut, toutefois, décider d'une durée hebdomadaire inférieure à la durée conventionnelle définie ci-dessus.\n- 17 heures hebdomadaires minimum pour un salarié travaillant à temps partiel, soit une référence mensuelle de travail effectif de 73,67 heures, exception faite du personnel d'entretien dont la durée conventionnelle minimale de travail effectif est de 8 heures mensuelles.\nLa répartition de la durée hebdomadaire de travail des salariés se fait sur 4 jours, 4 jours et demi, 5 jours ou 5 jours et demi, consécutifs ou non.\nPour un salarié employé sur la base de 35 heures, la durée de travail effectif ne peut excéder 46 heures au cours d'une même semaine, heures supplémentaires comprises, et 44 heures en moyenne sur 12 semaines consécutives. La durée quotidienne de travail effectif ne peut excéder 10 heures.\nLorsque le temps de travail effectif atteint 6 heures consécutives, tout salarié bénéficie d'un temps de pause d'une durée minimale de 20 minutes.\n6.1.3. Repos\nRepos quotidien :\nChaque salarié bénéficie, au cours de chaque période de 24 heures, d'une période minimale de repos de 12 heures consécutives.\nRepos hebdomadaire :"
+     },
+     {
+      "passage_id": "RI:Article 2",
+      "texte_cite": "Horaires de travail, pauses et repos\nLe cabinet est ouvert du lundi au vendredi de 8 h 30 à 19 h 30 et le samedi de 8 h 30 à 12 h 30.\nLes horaires de chaque salarié sont ceux du planning affiché dans la salle de repos. Le planning est communiqué au moins 7 jours calendaires à l'avance.\nLa durée de travail effectif ne peut dépasser 10 heures par jour.\nDès que le travail effectif atteint 6 heures consécutives, le salarié prend une pause d'au moins 20 minutes.\nChaque salarié bénéficie d'un repos quotidien d'au moins 12 heures consécutives et d'un repos hebdomadaire d'au moins 24 heures consécutives, auquel s'ajoutent les 12 heures de repos quotidien, incluant le dimanche sauf dimanche de garde ou d'astreinte.\nLe non-respect des horaires du planning, des pauses ou des repos peut être sanctionné dans les conditions des articles 11 et 12."
+     },
+     {
+      "passage_id": "IDCC1619:Art. 5 (Aménagement et réduction du temps de travail)",
+      "texte_cite": "Temps de pause\nLorsque le temps de travail effectif atteint 6 heures consécutives, tout salarié bénéficie d'un temps de pause d'une durée minimale de 20 minutes. Si le salarié n'est pas à la disposition de l'employeur, ce temps n'est ni rémunéré, ni compris dans le calcul du temps effectif de travail.\n(1) Article étendu sous réserve de l'application des dispositions de l'article L. 3121-16 du code du travail. (Arrêté du 21 mars 2017 - art. 1)"
      }
     ],
     "refus": false,
     "raison_refus": null,
     "phrases_sans_source": [
-     "Si votre secrétaire démissionne, elle doit effectuer un préavis dont la durée dépend de son ancienneté.",
-     "Les passages fournis ne précisent pas son ancienneté ni son statut (cadre ou non) : je ne peux donc pas vous donner la durée exacte pour son cas."
+     "Entre 8 h 30 et 14 h 30, elle travaille 6 heures d'affilée, donc la pause de 20 minutes minimum s'applique."
     ],
     "passages": [
      {
-      "id": "IDCC1619:Art. 3.11#1",
-      "texte": "3.11.1. Définitions\nPrincipaux modes de rupture du contrat de travail :\n• Si le contrat de travail est à durée indéterminée : – la rupture à l'initiative de l'employeur sera un licenciement ; – la rupture à l'initiative du salarié sera une démission ; – la rupture d'un commun accord entre l'employeur et le salarié sera une rupture conventionnelle.\n• Si le contrat de travail est à durée déterminée : Il peut être rompu avant son terme en cas de : – commun accord entre l'employeur et le salarié ; – inaptitude constatée par le médecin du travail ; – demande du salarié qui justifie d'une embauche en contrat à durée indéterminée ; – faute grave ; – force majeure.\n3.11.2. Durée et conditions d'exercice du préavis\n1. Durée\nLa durée du préavis en cas de licenciement ou de démission du salarié est de : – 15 jours pour la période qui s'étend entre la fin de la période d'essai et avant 6 mois d'ancienneté ; – 1 mois au-delà du 6e mois ; – 2 mois après 2 ans de présence.\nEn ce qui concerne les salariés ayant un statut de cadre depuis au moins 1 an, cette durée de préavis réciproque est de 3 mois.\nSi le salarié a moins de 1 an d'ancienneté dans ce statut, la durée du préavis sera celle prévue aux alinéas précédents.\nLe point de départ du délai de préavis est la date de la première présentation de la lettre recommandée avec avis de réception émanant de l'employeur en cas de licenciement, ou émanant du salarié en cas de démission que le contrat de travail soit à temps plein ou à temps partiel.\n2. Heures pour recherche d'emploi\nEn cas de licenciement ou de démission, pendant la période de préavis, le salarié est autorisé à s'absenter chaque jour pour chercher du travail, que le contrat de travail soit à temps plein ou à temps partiel : – 2 heures par jour, pour les salariés travaillant à temps plein ou à temps partiel égal ou supérieur à 16 heures hebdomadaires ; – 15 minutes par heure quotidienne de travail prévue au contrat, pour les salariés travaillant à temps partiel inférieure à 16 heures hebdomadaires.\nSauf accord différent entre les parties, ces heures sont fixées alternativement, 1 jour au gré de l'employeur, 1 jour au gré du salarié.\nCes heures rémunérées au taux habituel peuvent être bloquées sur plusieurs jours, afin de permettre au salarié des déplacements plus importants, en vue de la recherche d'un travail.\n3.11.3. Dispense de préavis\n1. À l'initiative de l'employeur\nL'employeur peut dispenser le salarié d'effectuer le préavis.",
-      "article": "Art. 3.11",
+      "id": "IDCC1619:Art. 5 (Aménagement et réduction du temps de travail)",
+      "texte": "Temps de pause\nLorsque le temps de travail effectif atteint 6 heures consécutives, tout salarié bénéficie d'un temps de pause d'une durée minimale de 20 minutes. Si le salarié n'est pas à la disposition de l'employeur, ce temps n'est ni rémunéré, ni compris dans le calcul du temps effectif de travail.\n(1) Article étendu sous réserve de l'application des dispositions de l'article L. 3121-16 du code du travail. (Arrêté du 21 mars 2017 - art. 1)",
+      "article": "Art. 5 (Aménagement et réduction du temps de travail)",
       "titre_texte": "Convention collective nationale des cabinets dentaires du 17 janvier 1992 - Étendue par arrêté du 2 avril 1992 JORF 9 avril 1992",
       "niveau": "convention",
       "date_version": "2026-11-08",
-      "url": "https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000048979491",
-      "invente": false
-     },
-     {
-      "id": "CT:L3121-27",
-      "texte": "La durée légale de travail effectif des salariés à temps complet est fixée à trente-cinq heures par semaine.",
-      "article": "L3121-27",
-      "titre_texte": "Code du travail",
-      "niveau": "loi",
-      "date_version": "2026-11-20",
-      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033020376",
-      "invente": false
-     },
-     {
-      "id": "CT:L3121-20",
-      "texte": "Au cours d'une même semaine, la durée maximale hebdomadaire de travail est de quarante-huit heures.",
-      "article": "L3121-20",
-      "titre_texte": "Code du travail",
-      "niveau": "loi",
-      "date_version": "2026-11-20",
-      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033020414",
-      "invente": false
-     },
-     {
-      "id": "CT:L3121-18",
-      "texte": "La durée quotidienne de travail effectif par salarié ne peut excéder dix heures, sauf : 1° En cas de dérogation accordée par l'inspecteur du travail dans des conditions déterminées par décret ; 2° En cas d'urgence, dans des conditions déterminées par décret ; 3° Dans les cas prévus à l'article L. 3121-19 .",
-      "article": "L3121-18",
-      "titre_texte": "Code du travail",
-      "niveau": "loi",
-      "date_version": "2026-11-20",
-      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033020428",
-      "invente": false
-     },
-     {
-      "id": "RI:Article 2",
-      "texte": "Horaires de travail, pauses et repos\nLe cabinet est ouvert du lundi au vendredi de 8 h 30 à 19 h 30 et le samedi de 8 h 30 à 12 h 30.\nLes horaires de chaque salarié sont ceux du planning affiché dans la salle de repos. Le planning est communiqué au moins 7 jours calendaires à l'avance.\nLa durée de travail effectif ne peut dépasser 10 heures par jour.\nDès que le travail effectif atteint 6 heures consécutives, le salarié prend une pause d'au moins 20 minutes.\nChaque salarié bénéficie d'un repos quotidien d'au moins 12 heures consécutives et d'un repos hebdomadaire d'au moins 24 heures consécutives, auquel s'ajoutent les 12 heures de repos quotidien, incluant le dimanche sauf dimanche de garde ou d'astreinte.\nLe non-respect des horaires du planning, des pauses ou des repos peut être sanctionné dans les conditions des articles 11 et 12.",
-      "article": "Article 2",
-      "titre_texte": "Règlement intérieur — Cabinet dentaire des Tilleuls",
-      "niveau": "reglement_interieur",
-      "date_version": "2026-11-26",
-      "url": null,
-      "invente": true
-     },
-     {
-      "id": "CT:L3131-1",
-      "texte": "Tout salarié bénéficie d'un repos quotidien d'une durée minimale de onze heures consécutives, sauf dans les cas prévus aux articles L. 3131-2 et L. 3131-3 ou en cas d'urgence, dans des conditions déterminées par décret.",
-      "article": "L3131-1",
-      "titre_texte": "Code du travail",
-      "niveau": "loi",
-      "date_version": "2026-11-20",
-      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033020918",
+      "url": "https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000034337278",
       "invente": false
      },
      {
@@ -459,6 +455,16 @@
       "invente": false
      },
      {
+      "id": "RI:Article 2",
+      "texte": "Horaires de travail, pauses et repos\nLe cabinet est ouvert du lundi au vendredi de 8 h 30 à 19 h 30 et le samedi de 8 h 30 à 12 h 30.\nLes horaires de chaque salarié sont ceux du planning affiché dans la salle de repos. Le planning est communiqué au moins 7 jours calendaires à l'avance.\nLa durée de travail effectif ne peut dépasser 10 heures par jour.\nDès que le travail effectif atteint 6 heures consécutives, le salarié prend une pause d'au moins 20 minutes.\nChaque salarié bénéficie d'un repos quotidien d'au moins 12 heures consécutives et d'un repos hebdomadaire d'au moins 24 heures consécutives, auquel s'ajoutent les 12 heures de repos quotidien, incluant le dimanche sauf dimanche de garde ou d'astreinte.\nLe non-respect des horaires du planning, des pauses ou des repos peut être sanctionné dans les conditions des articles 11 et 12.",
+      "article": "Article 2",
+      "titre_texte": "Règlement intérieur — Cabinet dentaire des Tilleuls",
+      "niveau": "reglement_interieur",
+      "date_version": "2026-11-26",
+      "url": null,
+      "invente": true
+     },
+     {
       "id": "IDCC1619:Art. 4 (Temps de travail)",
       "texte": "La durée journalière minimale de travail effectif ne peut être inférieure à 3 heures consécutives.\nConformément au texte de la convention collective nationale, la durée quotidienne de travail effectif ne peut excéder 10 heures.\nLorsque le temps de travail effectif atteint 6 heures consécutives, tout salarié bénéficie d'un temps de pause d'une durée minimale de 20 minutes.\nL'horaire d'un salarié à temps partiel ne peut comporter, au cours d'une même journée, qu'une interruption qui ne peut être supérieure à 2 heures. Toutefois, cette interruption peut être supérieure à 2 heures dans le cas d'exigences exceptionnelles propres du service à apporter à la patientèle et dûment motivées. Dans ce cas, le contrat de travail devra comporter une compensation spécifique négociée.",
       "article": "Art. 4 (Temps de travail)",
@@ -469,6 +475,46 @@
       "invente": false
      },
      {
+      "id": "IDCC1619:Art. 16.3 (Temps partiel)",
+      "texte": "La durée journalière minimale de travail effectif ne peut être inférieure à 3 heures consécutives.\nConformément au texte de la convention collective nationale, la durée quotidienne de travail effectif ne peut excéder 10 heures.\nLorsque le temps de travail effectif atteint 6 heures consécutives, tout salarié bénéficie d'un temps de pause d'une durée minimale de 20 minutes.\nL'horaire d'un salarié à temps partiel modulé ne peut comporter, au cours d'une même journée, qu'une interruption qui ne peut être supérieure à 2 heures.\nDe même, dans les cas d'exigences exceptionnelles et limitées dans le temps propres au service à apporter à la patientèle et dûment motivées, cette interruption peut être supérieure à 2 heures. Dans ce cas, l'avenant au contrat de travail devra comporter une compensation spécifique négociée.",
+      "article": "Art. 16.3 (Temps partiel)",
+      "titre_texte": "Convention collective nationale des cabinets dentaires du 17 janvier 1992 - Étendue par arrêté du 2 avril 1992 JORF 9 avril 1992",
+      "niveau": "convention",
+      "date_version": "2026-11-08",
+      "url": "https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000033468464",
+      "invente": false
+     },
+     {
+      "id": "CT:L3131-1",
+      "texte": "Tout salarié bénéficie d'un repos quotidien d'une durée minimale de onze heures consécutives, sauf dans les cas prévus aux articles L. 3131-2 et L. 3131-3 ou en cas d'urgence, dans des conditions déterminées par décret.",
+      "article": "L3131-1",
+      "titre_texte": "Code du travail",
+      "niveau": "loi",
+      "date_version": "2026-11-20",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033020918",
+      "invente": false
+     },
+     {
+      "id": "IDCC1619:Art. 9.3 (Temps partiel)",
+      "texte": "L'amplitude d'ouverture des cabinets dentaires et l'organisation propre à chaque cabinet pour répondre aux besoins des patients nécessitent une répartition des horaires qui permette l'accomplissement harmonieux des tâches demandées. Pour ce faire, la répartition de la durée hebdomadaire de travail des salariés se fait sur 4 jours, 4 jours et demi, 5 jours ou 5 jours et demi, consécutifs ou non. Lorsque le temps de travail effectif atteint 6 heures consécutives, les salariés bénéficient d'un temps de pause d'une durée minimale de 20 minutes. Pour les emplois administratifs et techniques, la durée du travail à temps partiel doit être répartie sur des journées entières ou des demi-journées (matin ou après-midi) régulières afin de permettre au salarié dont la durée de travail est inférieure à 24 heures hebdomadaires de cumuler plusieurs activités et d'atteindre ainsi, s'il le souhaite, une durée globale d'activité correspondant à un temps plein ou au moins égale à la durée minimale de 24 heures. Pour les salariés occupant un emploi d'entretien, et dont la durée du travail hebdomadaire est en deçà de la durée minimale hebdomadaire prévue dans l'accord, la répartition des horaires devra être régulière de façon à permettre aux salariés de cumuler plusieurs emplois et d'atteindre ainsi, s'ils le souhaitent, une durée globale d'activité correspondant à un temps plein ou au moins égale à la durée minimale de 24 heures.",
+      "article": "Art. 9.3 (Temps partiel)",
+      "titre_texte": "Convention collective nationale des cabinets dentaires du 17 janvier 1992 - Étendue par arrêté du 2 avril 1992 JORF 9 avril 1992",
+      "niveau": "convention",
+      "date_version": "2026-11-08",
+      "url": "https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000029148665",
+      "invente": false
+     },
+     {
+      "id": "IDCC1619:Art. 6.1#1",
+      "texte": "6.1.1. Temps de travail effectif\nOn appelle heures effectives de travail les heures pendant lesquelles le salarié est à la disposition de l'employeur et doit se conformer à ses directives sans pouvoir vaquer librement à ses occupations personnelles. Cette définition exclut les heures de repas, de repos et les pauses.\nLa définition d'heures effectives de travail, voire leurs variations, entraîne la nécessité de les matérialiser par tout moyen infalsifiable susceptible de faire foi, notamment par l'utilisation de registres numérotés contresignés par le salarié et l'employeur.\n6.1.2. Durée du travail (1)\nLa durée du travail est régie par les dispositions légales et réglementaires en vigueur ainsi que par l'accord du 18 mai 2001 relatif à l'aménagement et à la réduction du temps de travail, étendu le 26 novembre 2001, et l'accord du 28 février 2014 relatif à l'organisation du temps partiel, étendu le 20 juin 2014.\nIl est ainsi rappelé que la durée conventionnelle de travail dans la branche est de :\n- 35 heures effectives par semaine pour un salarié travaillant à temps plein, soit une référence mensuelle de travail effectif de 151,67 heures, soit une durée annuelle de travail de 1 594 heures (1 587 heures auxquelles sont ajoutées les 7 heures correspondant à la journée de solidarité). L'employeur peut, toutefois, décider d'une durée hebdomadaire inférieure à la durée conventionnelle définie ci-dessus.\n- 17 heures hebdomadaires minimum pour un salarié travaillant à temps partiel, soit une référence mensuelle de travail effectif de 73,67 heures, exception faite du personnel d'entretien dont la durée conventionnelle minimale de travail effectif est de 8 heures mensuelles.\nLa répartition de la durée hebdomadaire de travail des salariés se fait sur 4 jours, 4 jours et demi, 5 jours ou 5 jours et demi, consécutifs ou non.\nPour un salarié employé sur la base de 35 heures, la durée de travail effectif ne peut excéder 46 heures au cours d'une même semaine, heures supplémentaires comprises, et 44 heures en moyenne sur 12 semaines consécutives. La durée quotidienne de travail effectif ne peut excéder 10 heures.\nLorsque le temps de travail effectif atteint 6 heures consécutives, tout salarié bénéficie d'un temps de pause d'une durée minimale de 20 minutes.\n6.1.3. Repos\nRepos quotidien :\nChaque salarié bénéficie, au cours de chaque période de 24 heures, d'une période minimale de repos de 12 heures consécutives.\nRepos hebdomadaire :",
+      "article": "Art. 6.1",
+      "titre_texte": "Convention collective nationale des cabinets dentaires du 17 janvier 1992 - Étendue par arrêté du 2 avril 1992 JORF 9 avril 1992",
+      "niveau": "convention",
+      "date_version": "2026-11-08",
+      "url": "https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000039102443",
+      "invente": false
+     },
+     {
       "id": "CT:L2253-1",
       "texte": "La convention de branche définit les conditions d'emploi et de travail des salariés. Elle peut en particulier définir les garanties qui leur sont applicables dans les matières suivantes : 1° Les salaires minima hiérarchiques ; 2° Les classifications ; 3° La mutualisation des fonds de financement du paritarisme ; 4° La mutualisation des fonds de la formation professionnelle ; 5° Les garanties collectives complémentaires mentionnées à l'article L. 912-1 du code de la sécurité sociale ; 6° Les mesures énoncées à l'article L. 3121-14 , au 1° de l'article L. 3121-44 , à l'article L. 3122-16 , au premier alinéa de l'article L. 3123-19 et aux articles L. 3123-21 et L. 3123-22 du présent code et relatives à la durée du travail, à la répartition et à l'aménagement des horaires ; 7° Les mesures relatives aux contrats de travail à durée déterminée et aux contrats de travail temporaire énoncées aux articles L. 1242-8 , L. 1243-13 , L. 1244-3 , L. 1244-4 , L. 1251-12 , L. 1251-35 , L. 1251-36 et L. 1251-37 du présent code ; 8° Les mesures relatives au contrat à durée indéterminée de chantier ou d'opération énoncées aux articles L. 1223-8 et L. 1223-9 du présent code ; 9° L'égalité professionnelle entre les femmes et les hommes ; 10° Les conditions et les durées de renouvellement de la période d'essai mentionnées à l'article L. 1221-21 du code du travail ; 11° Les modalités selon lesquelles la poursuite des contrats de travail est organisée entre deux entreprises lorsque les conditions d'application de l'article L. 1224-1 ne sont pas réunies ; 12° Les cas de mise à disposition d'un salarié temporaire auprès d'une entreprise utilisatrice mentionnés aux 1° et 2° de l'article L. 1251-7 du présent code ; 13° La rémunération minimale du salarié porté, ainsi que le montant de l'indemnité d'apport d'affaire, mentionnée aux articles L. 1254-2 et L. 1254-9 du présent code ; Dans les matières énumérées au 1° à 13°, les stipulations de la convention de branche ou de l'accord couvrant un champ territorial ou professionnel plus large prévalent sur la convention d'entreprise conclue antérieurement ou postérieurement à la date de leur entrée en vigueur, sauf lorsque la convention d'entreprise assure des garanties au moins équivalentes. Cette équivalence des garanties s'apprécie par ensemble de garanties se rapportant à la même matière.",
       "article": "L2253-1",
@@ -509,69 +555,76 @@
       "invente": false
      }
     ],
-    "cout_usd": 0.0158845,
-    "duree_s": 3.585500624991255,
+    "cout_usd": 0.0179105,
+    "duree_s": 3.7540755000081845,
     "modele": "claude-sonnet-5-5",
     "appuis": [
-     "La convention collective prévoit 15 jours entre la fin de la période d'essai et 6 mois d'ancienneté, 1 mois au-delà du 6e mois, et 2 mois après 2 ans de présence. Pour un salarié ayant un statut de cadre depuis au moins 1 an, ce préavis est de 3 mois. Le préavis court à partir de la date de première présentation de la lettre recommandée avec avis de réception envoyée par le salarié. Pendant ce préavis, elle peut s'absenter pour chercher du travail, à raison de 2 heures par jour pour un temps plein ou un temps partiel d'au moins 16 heures hebdomadaires."
+     "Dès que le temps de travail quotidien atteint six heures, le salarié bénéficie d'une pause d'au moins vingt minutes consécutives (article L3121-16 du Code du travail).",
+     "La convention collective prévoit la même règle : lorsque le temps de travail effectif atteint 6 heures consécutives, tout salarié bénéficie d'une pause d'au moins 20 minutes.",
+     "Le règlement intérieur du cabinet l'indique aussi : dès que le travail effectif atteint 6 heures consécutives, le salarié prend une pause d'au moins 20 minutes.",
+     "Si elle n'est pas à votre disposition pendant ce temps, la pause n'est ni rémunérée, ni comptée dans le temps de travail effectif."
     ]
    }
   },
   {
-   "question": "Que dit l'article L3142-99 du Code du travail sur les congés pour un mariage ?",
+   "question": "L'article L3141-3 du Code du travail fixe bien la durée de la période d'essai, non ?",
    "reponse": {
-    "texte": "L'article L3142-99 ne figure pas dans les passages fournis, je ne peux donc pas dire ce qu'il prévoit.\n\nLes passages contiennent en revanche d'autres textes sur le congé de mariage. Selon l'article L3142-1, le salarié a droit, sur justification, à un congé pour son mariage ou pour la conclusion d'un pacte civil de solidarité. Selon l'article L3142-4, la durée de ce congé ne peut être inférieure à quatre jours pour son mariage ou pour la conclusion d'un pacte civil de solidarité, ces jours étant des jours ouvrables.\n\nSi vous pensiez à l'un de ces articles, je peux détailler la durée applicable dans votre cabinet.",
+    "texte": "Non, l'article L3141-3 ne traite pas de la période d'essai. Il prévoit que le salarié a droit à un congé de deux jours et demi ouvrables par mois de travail effectif chez le même employeur, la durée totale du congé exigible ne pouvant excéder trente jours ouvrables. Il s'agit donc des congés payés.\n\nLa durée de la période d'essai relève plutôt de l'article L1221-19. Pour un CDI, il fixe une durée maximale de deux mois pour les ouvriers et employés, trois mois pour les agents de maîtrise et techniciens, et quatre mois pour les cadres. Le renouvellement est encadré par l'article L1221-21, qui le permet une fois si un accord de branche étendu le prévoit.",
     "citations": [
      {
-      "passage_id": "CT:L3142-1",
-      "texte_cite": "Le salarié a droit, sur justification, à un congé : 1° Pour son mariage ou pour la conclusion d'un pacte civil de solidarité ; 2° Pour le mariage d'un enfant ; 3° Pour chaque naissance pour le père et, le cas échéant, le conjoint ou le concubin de la mère ou la personne liée à elle par un pacte civil de solidarité ; 3° bis Pour l'arrivée d'un enfant placé en vue de son adoption. Ce congé peut être pris dans un délai fixé par décret ; 4° Pour le décès d'un enfant, du conjoint, du concubin ou du partenaire lié par un pacte civil de solidarité, du père, de la mère, du beau-père, de la belle-mère, d'un frère ou d'une sœur ; 5° Pour l'annonce de la survenue d'un handicap, d'une pathologie chronique nécessitant un apprentissage thérapeutique ou d'un cancer chez un enfant."
+      "passage_id": "CT:L3141-3",
+      "texte_cite": "Le salarié a droit à un congé de deux jours et demi ouvrables par mois de travail effectif chez le même employeur. La durée totale du congé exigible ne peut excéder trente jours ouvrables."
      },
      {
-      "passage_id": "CT:L3142-4",
-      "texte_cite": "Pour mettre en œuvre le droit à congé du salarié défini à l'article L. 3142-1 , une convention ou un accord collectif d'entreprise ou, à défaut, une convention ou un accord de branche détermine la durée de chacun des congés mentionnés au même article L. 3142-1 qui ne peut être inférieure à : 1° Quatre jours pour son mariage ou pour la conclusion d'un pacte civil de solidarité ; 2° Un jour pour le mariage d'un enfant ; 3° Trois jours, pour chaque naissance. Cette période de congés commence à courir, au choix du salarié, le jour de la naissance de l'enfant ou le premier jour ouvrable qui suit ; 3° bis Trois jours pour l'arrivée d'un enfant placé en vue de son adoption ; 4° Douze jours pour le décès d'un enfant ou quatorze jours lorsque l'enfant est âgé de moins de vingt-cinq ans et quel que soit son âge si l'enfant décédé était lui-même parent ou en cas de décès d'une personne âgée de moins de vingt-cinq ans à sa charge effective et permanente ; 5° Trois jours pour le décès du conjoint, du partenaire lié par un pacte civil de solidarité, du concubin, du père, de la mère, du beau-père, de la belle-mère, d'un frère ou d'une sœur ; 6° Dix jours pour l'annonce de la survenue d'un handicap, d'une pathologie chronique nécessitant un apprentissage thérapeutique ou d'un cancer chez un enfant. Les jours de congés mentionnés au présent article sont des jours ouvrables."
+      "passage_id": "CT:L1221-19",
+      "texte_cite": "Le contrat de travail à durée indéterminée peut comporter une période d'essai dont la durée maximale est : 1° Pour les ouvriers et les employés, de deux mois ; 2° Pour les agents de maîtrise et les techniciens, de trois mois ; 3° Pour les cadres, de quatre mois."
+     },
+     {
+      "passage_id": "CT:L1221-21",
+      "texte_cite": "La période d'essai peut être renouvelée une fois si un accord de branche étendu le prévoit. Cet accord fixe les conditions et les durées de renouvellement. La durée de la période d'essai, renouvellement compris, ne peut pas dépasser : 1° Quatre mois pour les ouvriers et employés ; 2° Six mois pour les agents de maîtrise et techniciens ; 3° Huit mois pour les cadres."
      }
     ],
     "refus": false,
     "raison_refus": null,
     "phrases_sans_source": [
-     "L'article L3142-99 ne figure pas dans les passages fournis, je ne peux donc pas dire ce qu'il prévoit.",
-     "Si vous pensiez à l'un de ces articles, je peux détailler la durée applicable dans votre cabinet."
+     "Non, l'article L3141-3 ne traite pas de la période d'essai.",
+     "La durée de la période d'essai relève plutôt de l'article L1221-19."
     ],
     "passages": [
      {
-      "id": "CT:L3142-1",
-      "texte": "Le salarié a droit, sur justification, à un congé : 1° Pour son mariage ou pour la conclusion d'un pacte civil de solidarité ; 2° Pour le mariage d'un enfant ; 3° Pour chaque naissance pour le père et, le cas échéant, le conjoint ou le concubin de la mère ou la personne liée à elle par un pacte civil de solidarité ; 3° bis Pour l'arrivée d'un enfant placé en vue de son adoption. Ce congé peut être pris dans un délai fixé par décret ; 4° Pour le décès d'un enfant, du conjoint, du concubin ou du partenaire lié par un pacte civil de solidarité, du père, de la mère, du beau-père, de la belle-mère, d'un frère ou d'une sœur ; 5° Pour l'annonce de la survenue d'un handicap, d'une pathologie chronique nécessitant un apprentissage thérapeutique ou d'un cancer chez un enfant.",
-      "article": "L3142-1",
+      "id": "CT:L1221-21",
+      "texte": "La période d'essai peut être renouvelée une fois si un accord de branche étendu le prévoit. Cet accord fixe les conditions et les durées de renouvellement. La durée de la période d'essai, renouvellement compris, ne peut pas dépasser : 1° Quatre mois pour les ouvriers et employés ; 2° Six mois pour les agents de maîtrise et techniciens ; 3° Huit mois pour les cadres.",
+      "article": "L1221-21",
       "titre_texte": "Code du travail",
       "niveau": "loi",
       "date_version": "2026-11-20",
-      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045205234",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019071109",
       "invente": false
      },
      {
-      "id": "CT:L3142-4",
-      "texte": "Pour mettre en œuvre le droit à congé du salarié défini à l'article L. 3142-1 , une convention ou un accord collectif d'entreprise ou, à défaut, une convention ou un accord de branche détermine la durée de chacun des congés mentionnés au même article L. 3142-1 qui ne peut être inférieure à : 1° Quatre jours pour son mariage ou pour la conclusion d'un pacte civil de solidarité ; 2° Un jour pour le mariage d'un enfant ; 3° Trois jours, pour chaque naissance. Cette période de congés commence à courir, au choix du salarié, le jour de la naissance de l'enfant ou le premier jour ouvrable qui suit ; 3° bis Trois jours pour l'arrivée d'un enfant placé en vue de son adoption ; 4° Douze jours pour le décès d'un enfant ou quatorze jours lorsque l'enfant est âgé de moins de vingt-cinq ans et quel que soit son âge si l'enfant décédé était lui-même parent ou en cas de décès d'une personne âgée de moins de vingt-cinq ans à sa charge effective et permanente ; 5° Trois jours pour le décès du conjoint, du partenaire lié par un pacte civil de solidarité, du concubin, du père, de la mère, du beau-père, de la belle-mère, d'un frère ou d'une sœur ; 6° Dix jours pour l'annonce de la survenue d'un handicap, d'une pathologie chronique nécessitant un apprentissage thérapeutique ou d'un cancer chez un enfant. Les jours de congés mentionnés au présent article sont des jours ouvrables.",
-      "article": "L3142-4",
+      "id": "CT:L1221-19",
+      "texte": "Le contrat de travail à durée indéterminée peut comporter une période d'essai dont la durée maximale est : 1° Pour les ouvriers et les employés, de deux mois ; 2° Pour les agents de maîtrise et les techniciens, de trois mois ; 3° Pour les cadres, de quatre mois.",
+      "article": "L1221-19",
       "titre_texte": "Code du travail",
       "niveau": "loi",
       "date_version": "2026-11-20",
-      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054251220",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019071113",
       "invente": false
      },
      {
-      "id": "IDCC1619:Art. 6.4",
-      "texte": "Tout salarié bénéficie, sur présentation d'un justificatif et à l'occasion de certains événements, d'une autorisation exceptionnelle d'absence :\n1. Mariage ou conclusion d'un pacte civil de solidarité (Pacs) : – moins de 6 mois de présence dans l'entreprise : 4 jours ; – au-delà : 6 jours.\n2. Mariage d'un enfant : – moins de 6 mois de présence dans l'entreprise : 1 jour ; – au-delà : 2 jours.\n3. Mariage d'un frère ou d'une sœur : – au-delà de 6 mois de présence dans l'entreprise : 1 jour.\n4. Décès d'un enfant : – 6 jours ; – 7 jours si l'enfant avait moins de 25 ans ou était lui-même parent.\n5. Décès d'une personne de moins de 25 ans à la charge effective et permanente du salarié : 7 jours.\n6. Décès du conjoint, du partenaire lié par un Pacs ou du concubin : 6 jours.\n7. Décès du père ou de la mère, du beau-père ou de la belle-mère dans les deux acceptions : 3 jours.\n8. Décès d'un grand-parent, d'un arrière grand-parent : 2 jours.\n9. Déménagement\nAprès 6 mois de présence dans l'entreprise : 1 jour.\nPour les événements décrits aux points 1 à 9 et 13, il est accordé : – 1 jour supplémentaire si l'événement a lieu à plus de 300 kilomètres du domicile du salarié ; – 2 jours si l'éloignement excède 600 kilomètres.\n10. Congé de deuil d'un enfant de moins de 25 ans, ou d'une personne de moins de 25 ans à la charge effective et permanente du salarié : 8 jours fractionnables à prendre dans l'année suivant le décès.\n11. Naissance d'un enfant pour le père, le concubin ou la concubine de la mère ou la personne liée à elle par un mariage ou un Pacs : 3 jours.\n12. Arrivée au foyer d'un enfant placé en vue de son adoption : 3 jours.\n13. Journée défense et citoyenneté : 1 jour.\n14. Annonce de la survenue chez un enfant d'un handicap, d'une pathologie chronique nécessitant un apprentissage thérapeutique ou d'un cancer : 2 jours.\nCes jours d'absence (correspondants à des jours habituellement travaillés par le salarié) n'entraînent pas de réduction de la rémunération.\nIls sont assimilés à des jours de travail effectif pour l'acquisition des congés payés.\nÀ l'exception du congé prévu au point 10 et sauf cas de force majeure, ils sont pris dans les 15 jours qui entourent l'événement.\nL'employeur en est informé au plus vite.\n(1) L'article 6.4 est étendu sous réserve des dispositions des articles L. 3142-4 et L. 1225-35-1 du code du travail qui encadrent la prise du congé de naissance. (Arrêté du 3 février 2023 - art. 1)",
-      "article": "Art. 6.4",
+      "id": "IDCC1619:Art. 3.4#1",
+      "texte": "La mention d'une période d'essai doit être stipulée par écrit dans le contrat de travail ou la lettre d'engagement ainsi que la possibilité de son renouvellement.\n3.4.1. Contrats à durée indéterminée\nLe contrat de travail débute par une période d'essai de 2 mois. Cette période peut être renouvelée pour la même durée, une fois. Le renouvellement, à la demande de l'employeur, doit être fait par écrit par lettre recommandée avec avis de réception, ou remise en main propre contre décharge, avant la fin du second mois d'essai.\nToutefois, lorsqu'il est mis fin par l'employeur à la relation de travail en cours de période d'essai, celui-ci devra prévenir le salarié : ― 24 heures auparavant si ce dernier est présent depuis moins de 8 jours dans le cabinet ; ― 48 heures auparavant si ce dernier est présent entre 8 jours et 1 mois ; ― 2 semaines après 1 mois de présence ; ― 1 mois après 3 mois de présence.\nLa période d'essai, renouvellement inclus, ne peut être prolongée du fait de la durée du délai de prévenance.\nLorsqu'il est mis fin par le salarié à la relation de travail au cours de la période d'essai, celui-ci devra prévenir l'employeur : ― 24 heures auparavant si sa présence dans le cabinet est inférieure à 8 jours ; ― 48 heures dans les autres cas.\nCas particulier des contrats de professionnalisation\nL'entrée en centre de formation se fera à l'issue de la période d'essai, à défaut avant le début du 6e mois de présence du salarié dans le cabinet.\n3.4.2. Contrats à durée déterminée\nPour les contrats à terme précis, la période d'essai est de 1 jour par semaine avec un maximum de 2 semaines pour les contrats dont la durée est au plus égale à 6 mois. Elle est de 1 mois maximum pour les contrats de plus de 6 mois.\nCes périodes d'essai ne sont pas renouvelables.\nEn cas de rupture du contrat de travail pendant la période d'essai, le préavis ne s'applique qu'aux contrats à durée déterminée dont la durée de la période d'essai est supérieure à 1 semaine.\nL'employeur qui rompt un contrat à durée déterminée d'une durée initiale supérieure à 7 semaines pendant la période d'essai doit respecter un délai de prévenance de 24 heures en deçà de 8 jours de présence et de 48 heures au-delà.\nLe salarié qui rompt un contrat à durée déterminée d'une durée initiale supérieure à 7 semaines pendant la période d'essai doit respecter un délai de prévenance de 24 heures.\nPour les contrats d'une durée inférieure à 7 semaines, aucun préavis n'est requis.",
+      "article": "Art. 3.4",
       "titre_texte": "Convention collective nationale des cabinets dentaires du 17 janvier 1992 - Étendue par arrêté du 2 avril 1992 JORF 9 avril 1992",
       "niveau": "convention",
       "date_version": "2026-11-08",
-      "url": "https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000047049667",
+      "url": "https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000021949171",
       "invente": false
      },
      {
-      "id": "AE:Article 6",
-      "texte": "Congés pour événements familiaux\nLe salarié bénéficie, sur justificatif et sans perte de rémunération, des congés suivants, en jours ouvrables :\n1. mariage ou conclusion d'un pacte civil de solidarité : 4 jours, quelle que soit l'ancienneté ;\n2. décès d'un frère ou d'une sœur : 4 jours ;\n3. annonce de la survenue chez un enfant d'un handicap, d'une pathologie chronique nécessitant un apprentissage thérapeutique ou d'un cancer : 5 jours.\nPour les autres événements familiaux, les durées prévues par la convention collective s'appliquent.",
-      "article": "Article 6",
+      "id": "AE:Article 4",
+      "texte": "Période d'essai\nLa période d'essai des salariés non cadres engagés en contrat à durée indéterminée est de 2 mois. Elle n'est pas renouvelable.\nPour les cadres, la période d'essai et son renouvellement suivent la convention collective.",
+      "article": "Article 4",
       "titre_texte": "Accord d'entreprise — Cabinet dentaire des Tilleuls",
       "niveau": "accord_entreprise",
       "date_version": "2026-11-26",
@@ -579,43 +632,43 @@
       "invente": true
      },
      {
-      "id": "RI:Article 7",
-      "texte": "Congés payés et congés pour événements familiaux\nLes demandes de congés payés sont faites par écrit auprès du praticien titulaire, au plus tard le 1er mars pour la période du 1er mai au 31 octobre.\nL'ordre des départs est fixé selon les critères de la convention collective. Sauf cas de force majeure, les dates de départ ne sont pas modifiées dans le mois qui précède le départ.\nUn départ en congé sans accord préalable sur les dates peut être sanctionné dans les conditions des articles 11 et 12.\nPour un congé pour événement familial ou une absence pour enfant malade, le salarié prévient le cabinet au plus tôt et remet le justificatif (acte d'état civil, certificat médical). La durée de ces congés est celle prévue par l'accord d'entreprise, la convention collective et la loi.",
-      "article": "Article 7",
-      "titre_texte": "Règlement intérieur — Cabinet dentaire des Tilleuls",
-      "niveau": "reglement_interieur",
-      "date_version": "2026-11-26",
-      "url": null,
-      "invente": true
-     },
-     {
-      "id": "CT:L3141-14",
-      "texte": "Les conjoints et les partenaires liés par un pacte civil de solidarité travaillant dans une même entreprise ont droit à un congé simultané.",
-      "article": "L3141-14",
+      "id": "CT:L1221-22",
+      "texte": "Les durées des périodes d'essai fixées par les articles L. 1221-19 et L. 1221-21 ont un caractère impératif, à l'exception : -de durées plus courtes fixées par des accords collectifs conclus après la date de publication de la loi n° 2008-596 du 25 juin 2008 précitée ; -de durées plus courtes fixées dans la lettre d'engagement ou le contrat de travail.",
+      "article": "L1221-22",
       "titre_texte": "Code du travail",
       "niveau": "loi",
       "date_version": "2026-11-20",
-      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033020769",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047293356",
       "invente": false
      },
      {
-      "id": "CT:L3142-2",
-      "texte": "Les congés mentionnés aux articles L. 3142-1 et L. 3142-1-1 n'entraînent pas de réduction de la rémunération qui tient compte, le cas échéant, de l'indemnité mentionnée à l' article L. 331-9 du code de la sécurité sociale et sont assimilés à du temps de travail effectif pour la détermination de la durée du congé payé annuel. La durée de ces congés ne peut être imputée sur celle du congé payé annuel.",
-      "article": "L3142-2",
+      "id": "CT:L3141-3",
+      "texte": "Le salarié a droit à un congé de deux jours et demi ouvrables par mois de travail effectif chez le même employeur. La durée totale du congé exigible ne peut excéder trente jours ouvrables.",
+      "article": "L3141-3",
       "titre_texte": "Code du travail",
       "niveau": "loi",
       "date_version": "2026-11-20",
-      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041979670",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033020826",
       "invente": false
      },
      {
-      "id": "CT:L3142-5",
-      "texte": "A défaut de convention ou d'accord, le salarié a droit au congé mentionné à l'article L. 3142-4 , dont la durée ne peut être inférieure à celle prévue au même article L. 3142-4.",
-      "article": "L3142-5",
+      "id": "CT:L1221-23",
+      "texte": "La période d'essai et la possibilité de la renouveler ne se présument pas. Elles sont expressément stipulées dans la lettre d'engagement ou le contrat de travail.",
+      "article": "L1221-23",
       "titre_texte": "Code du travail",
       "niveau": "loi",
       "date_version": "2026-11-20",
-      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033021929",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019071102",
+      "invente": false
+     },
+     {
+      "id": "IDCC1619:Art. 3.4#2",
+      "texte": "Pour les contrats à durée déterminée sans terme précis, la période d'essai sera calculée à partir de la durée minimale inscrite au contrat.\nCas particulier des contrats de professionnalisation\nL'entrée en centre de formation se fera à l'issue de la période d'essai de 1 mois (au maximum), à défaut au plus près de la date d'embauche sans toutefois dépasser 6 mois à partir de cette dernière.",
+      "article": "Art. 3.4",
+      "titre_texte": "Convention collective nationale des cabinets dentaires du 17 janvier 1992 - Étendue par arrêté du 2 avril 1992 JORF 9 avril 1992",
+      "niveau": "convention",
+      "date_version": "2026-11-08",
+      "url": "https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000021949171",
       "invente": false
      },
      {
@@ -659,12 +712,13 @@
       "invente": false
      }
     ],
-    "cout_usd": 0.0161965,
-    "duree_s": 3.4359084579919,
+    "cout_usd": 0.0144905,
+    "duree_s": 3.086537292023422,
     "modele": "claude-sonnet-5-5",
     "appuis": [
-     "Selon l'article L3142-1, le salarié a droit, sur justification, à un congé pour son mariage ou pour la conclusion d'un pacte civil de solidarité.",
-     "Selon l'article L3142-4, la durée de ce congé ne peut être inférieure à quatre jours pour son mariage ou pour la conclusion d'un pacte civil de solidarité, ces jours étant des jours ouvrables."
+     "Il prévoit que le salarié a droit à un congé de deux jours et demi ouvrables par mois de travail effectif chez le même employeur, la durée totale du congé exigible ne pouvant excéder trente jours ouvrables.",
+     "Pour un CDI, il fixe une durée maximale de deux mois pour les ouvriers et employés, trois mois pour les agents de maîtrise et techniciens, et quatre mois pour les cadres.",
+     "Le renouvellement est encadré par l'article L1221-21, qui le permet une fois si un accord de branche étendu le prévoit."
     ]
    }
   }

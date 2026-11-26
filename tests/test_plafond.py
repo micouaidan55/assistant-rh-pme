@@ -126,3 +126,25 @@ def test_plafond_atteint_pas_d_appel(tmp_path):
     reponse, message = poser_question("Combien de jours ?", lambda: a, p)
     assert reponse is None and "limite" in message.lower() and "exemples" in message
     assert a.questions == []
+
+
+def test_index_absent_au_chargement_traite_comme_une_panne(tmp_path):
+    p = Plafond(tmp_path / "c.json", 1, _a_10h)
+
+    def charger():
+        raise FileNotFoundError("Index absent : data/index/vecteurs.npy")
+
+    reponse, message = poser_question("Combien de jours ?", charger, p)
+    assert reponse is None and "ne répond pas" in message
+    assert p.peut_poser() is True
+
+
+def test_reponse_payee_gardee_meme_si_le_compteur_ne_s_ecrit_pas(tmp_path, monkeypatch):
+    p = Plafond(tmp_path / "c.json", 1, _a_10h)
+
+    def compter_en_panne():
+        raise OSError("disque plein")
+
+    monkeypatch.setattr(p, "compter", compter_en_panne)
+    reponse, message = poser_question("Combien de jours ?", lambda: FauxAssistant(), p)
+    assert reponse == "réponse" and message is None
