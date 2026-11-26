@@ -21,14 +21,14 @@ Le gérant d'une petite entreprise se pose chaque semaine des questions de droit
 Projet personnel (novembre 2026), développé avec Claude Code : spécification avec 9 objectifs chiffrés et 80 questions d'évaluation écrites **avant** le code, arbitrages de recherche et de modèle, mesure.
 
 - **L'architecture la plus simple qui marche.** Chercher puis répondre est une tâche bien définie : un pipeline piloté par le code (recherche, réponse de Claude, contrôle par le code) est plus fiable, moins cher et mesurable étape par étape qu'un agent qui déciderait seul de ses recherches. Chaque brique a été gardée sur preuve : le reclassement des passages fait passer le bon article retrouvé de 34 % à 56 % (questions de réglage).
-- **Le piège de la hiérarchie des normes, évité et mesuré.** Depuis 2017, ce n'est plus toujours « le plus favorable au salarié l'emporte » : selon le thème, c'est la branche ou l'accord d'entreprise qui prime (articles L2253-1 à L2253-3). Ces articles abstraits ressortaient mal de la recherche (L2253-3 manquait dans la moitié des échecs) ; quand les passages trouvés mêlent plusieurs niveaux de textes, j'ajoute donc un **socle de hiérarchie** (L2253-1, L2253-2, L2253-3, L1321-3). Gain : **+20 points** de bon article retrouvé (questions de réglage), et **100 % des conflits de textes bien tranchés** sur le jeu test (5 sur 5).
-- **Deux verrous de refus.** Avant l'appel : si aucun passage n'est assez proche de la question (seuil calibré sur les seules questions de réglage), Claude n'est même pas appelé. Après l'appel : une réponse sans citation, ou que Claude refuse, devient un refus. Sur le jeu test : **100 % de refus corrects** et **5 % de refus à tort** (une question en langage familier, juste sous le seuil). Un refus de trop coûte moins cher qu'une erreur sûre d'elle.
+- **Le piège de la hiérarchie des normes, évité et mesuré.** Depuis 2017, ce n'est plus toujours « le plus favorable au salarié l'emporte » : selon le thème, c'est la branche ou l'accord d'entreprise qui prime (articles L2253-1 à L2253-3). Ces articles abstraits ressortaient mal de la recherche (L2253-3 manquait dans la moitié des échecs) ; quand les passages trouvés mêlent plusieurs niveaux de textes, j'ajoute donc un **socle de hiérarchie** (L2253-1, L2253-2, L2253-3, L1321-3). Ce choix entre branche et accord d'entreprise se fait toujours au-dessus des minimums légaux d'ordre public (par exemple L3142-4 : au moins 4 jours pour un Pacs, 10 jours pour l'annonce d'un handicap chez un enfant), et un règlement intérieur ne peut contredire ni la loi ni les accords (L1321-3). Gain : **+20 points** de bon article retrouvé (questions de réglage), et **100 % des conflits de textes bien tranchés** sur le jeu test (5 sur 5).
+- **Deux verrous de refus.** Avant l'appel : si aucun passage n'est assez proche de la question (seuil calibré sur les seules questions de réglage), Claude n'est même pas appelé. Après l'appel : une réponse sans citation, ou que Claude refuse, devient un refus. Sur le jeu test : **100 % de refus corrects** (6 questions : 5 hors sujet et un piège) et **5 % de refus à tort** (une question en langage familier, juste sous le seuil). Un refus de trop coûte moins cher qu'une erreur sûre d'elle.
 - **Le modèle choisi par la mesure.** Opus 5.5, Sonnet 5.5 et Haiku 5.5 ont passé les 80 questions. Sonnet donne autant de réponses justes qu'Opus sur le jeu test (86 %) pour **0,0176 $ par question**, moins de la moitié du prix d'Opus (0,0394 $) ; Haiku, quasi gratuit, refuse à tort une question couverte sur trois. Sonnet tient **7 objectifs sur 9**, et je dis lesquels il manque (voir [Résultats](#résultats-mesurés)). Dépense totale des mesures : **8,03 $**.
 
 ## Ce que fait l'assistant
 
-1. **Cherche** les passages utiles de deux façons à la fois : par mots-clés (retrouve « L3142-4 » ou « IDCC ») et par le sens (retrouve « congé de Pacs » quand le texte dit « événements familiaux »).
-2. **Reclasse** les candidats avec un modèle spécialisé et garde les 8 meilleurs, plus le socle de hiérarchie si les textes trouvés mêlent loi, convention et accord.
+1. **Cherche** les passages utiles de deux façons à la fois : par mots-clés avec BM25 (recherche par mots-clés classique ; retrouve « L3142-4 » ou « IDCC », le numéro de la convention collective) et par le sens (retrouve « congé de Pacs » quand le texte dit « événements familiaux »).
+2. **Reclasse** les candidats avec un modèle spécialisé et garde les 8 meilleurs, plus le socle de hiérarchie si les textes trouvés mêlent loi, convention et accord : selon le thème, la branche ou l'accord d'entreprise prime, mais toujours au-dessus des minimums légaux d'ordre public (L3142-4 : au moins 4 jours pour un Pacs, 10 jours pour l'annonce d'un handicap chez un enfant), et le règlement intérieur ne peut contredire ni la loi ni les accords (L1321-3).
 3. **Refuse avant l'appel** si le meilleur passage est trop loin de la question : rien n'est demandé à Claude, rien n'est payé.
 4. **Répond avec Claude Sonnet 5.5**, qui reçoit les passages comme sources citables (citations natives de l'API) et a pour consigne de n'affirmer que ce qu'ils disent, d'indiquer quel texte s'applique et pourquoi, ou de refuser.
 5. **Contrôle par le code** : une réponse sans aucune citation est remplacée par un refus ; une phrase factuelle sans citation est soulignée dans l'interface.
@@ -38,12 +38,12 @@ Projet personnel (novembre 2026), développé avec Claude Code : spécification 
 
 | Document | Contenu | Version |
 |---|---|---|
-| Code du travail | 249 passages : congés, durée du travail, heures supplémentaires, période d'essai, préavis, rupture, maladie, repos du dimanche, articulation des accords (L2253-1 à L2253-3) | 20/11/2026 (données DILA via `SocialGouv/legi-data`) |
-| Convention collective nationale des cabinets dentaires (IDCC 1619) | 263 passages sur les mêmes thèmes, grille de salaires comprise | 08/11/2026 (archive complète KALI de la DILA) |
+| Code du travail | 249 passages : congés, durée du travail, heures supplémentaires, période d'essai, préavis, rupture, maladie, repos du dimanche, articulation des accords (L2253-1 à L2253-3) | 20/11/2026 (données de la DILA, Direction de l'information légale et administrative, qui publie Légifrance, via `SocialGouv/legi-data`) |
+| Convention collective nationale des cabinets dentaires (IDCC 1619) | 263 passages sur les mêmes thèmes, grille de salaires comprise | 08/11/2026 (archive complète KALI, la base des conventions collectives de la DILA) |
 | Règlement intérieur du « Cabinet dentaire des Tilleuls » | 12 passages : horaires, absences, discipline | **inventé** |
 | Accord d'entreprise du « Cabinet dentaire des Tilleuls » | 10 passages, certains plus favorables que la convention, d'autres moins, pour créer de vrais conflits | **inventé** |
 
-Les textes officiels sont sous licence ouverte et figés à la date de téléchargement, affichée dans l'interface. Un script les retélécharge, recalcule l'index et relance l'évaluation (`scripts/mettre_a_jour.py`).
+Les textes officiels sont réutilisés sous la Licence Ouverte / Open Licence 2.0 d'Etalab (voir [Sources des textes](#sources-des-textes)) et figés à la date de téléchargement, affichée dans l'interface. Un script les retélécharge, recalcule l'index et relance l'évaluation (`scripts/mettre_a_jour.py`).
 
 **Mention honnête.** Le règlement intérieur et l'accord d'entreprise sont **inventés** pour la démonstration (le cabinet n'existe pas). Les 80 réponses de référence de l'évaluation ont été **rédigées avec Claude, puis validées une à une par moi** ; elles n'ont pas été relues par un juriste.
 
@@ -74,7 +74,7 @@ Configuration retenue : recherche hybride mots-clés + sens (Voyage `voyage-4`),
 | Réponse correcte | 86 % | ≥ 85 % |
 | Citations fidèles (le passage dit bien ce que la phrase lui fait dire) | 97 % | ≥ 95 % |
 | Affirmations sans source | 27 ✗ | 0 |
-| Refus corrects (questions hors sujet) | 100 % | ≥ 90 % |
+| Refus corrects (6 questions : 5 hors sujet + le piège p04) | 100 % | ≥ 90 % |
 | Refus à tort (questions couvertes) | 5 % | ≤ 5 % |
 | Conflits de textes bien tranchés | 100 % | ≥ 80 % |
 | Coût moyen par question | 0,0176 $ | ≤ 0,03 $ |
@@ -83,13 +83,13 @@ Configuration retenue : recherche hybride mots-clés + sens (Voyage `voyage-4`),
 **Deux objectifs manqués, et pourquoi :**
 
 - **Bon article retrouvé : 76 %.** C'est la recherche, identique quel que soit le modèle. Sur les 21 questions comptées, 5 n'ont pas tous leurs articles attendus dans les passages ; dans 3 de ces 5 cas, la réponse reste juste. Les 2 autres réponses (un arrêt maladie de 3 mois, un complément aux indemnités journalières) sont incomplètes : la règle absente des passages manque aussi à la réponse, elle n'est pas inventée.
-- **Affirmations sans source : 27.** Le détecteur du code est volontairement strict : il signale toute phrase avec un chiffre ou un mot factuel sans citation. Relues une à une, aucune n'ajoute une règle absente des passages : ce sont des conclusions tirées d'une phrase citée juste avant (« Elle doit donc prévenir 48 heures à l'avance »), des réserves (« les passages ne disent rien sur… ») et des calculs sur le cas posé.
+- **Affirmations sans source : 27.** Le détecteur du code est volontairement strict : il signale toute phrase avec un chiffre ou un mot factuel sans citation. À la relecture, une à une, nous n'en avons vu aucune qui ajoute une règle absente des passages : ce sont des conclusions tirées d'une phrase citée juste avant (« Elle doit donc prévenir 48 heures à l'avance »), des réserves (« les passages ne disent rien sur… ») et des calculs sur le cas posé.
 
 **Petits effectifs, à lire avec prudence** : sur les 21 questions test qui ne doivent pas être refusées, une question pèse 4,8 points. La marge de Sonnet sur la réponse correcte est mince (18 sur 21, soit 85,7 % pour un objectif de 85 %) et repose sur un juge dont la relecture humaine est en attente. Erreurs commentées une à une : `evals/RESULTATS.md`.
 
 ### Expérience 1 : comment retrouver le bon article ?
 
-Mesure gratuite (sans appeler Claude), sur les 41 questions de réglage qui attendent des articles : tous les articles attendus sont-ils dans les passages donnés à Claude ?
+Mesure sans appeler Claude (quelques centimes chez Voyage), sur les 41 questions de réglage qui attendent des articles : tous les articles attendus sont-ils dans les passages donnés à Claude ?
 
 | Recherche | Bon article retrouvé |
 |---|---|
@@ -109,7 +109,7 @@ Même recherche, même seuil, même consigne ; seul le modèle de réponse chang
 | | Opus 5.5 | **Sonnet 5.5** | Haiku 5.5 |
 |---|---|---|---|
 | Réponse correcte | 86 % | **86 %** | 57 % |
-| Citations fidèles | 97 % | **97 %** | 95 % |
+| Citations fidèles | 97 % | **97 %** | 94,9 % |
 | Refus à tort | 5 % | **5 %** | 33 % |
 | Conflits bien tranchés | 100 % | **100 %** | 60 % |
 | Coût moyen par question | 0,0394 $ | **0,0176 $** | 0,0014 $ |
@@ -173,12 +173,14 @@ Comme dans mes autres projets, *le code vérifie, le modèle juge, le code tranc
 uv run pytest
 ```
 
-220 tests, avec de faux clients : aucun crédit d'API consommé.
+249 tests, avec de faux clients : aucun crédit d'API consommé.
 
 ## Limites connues
 
 - **Un seul secteur** (cabinets dentaires, IDCC 1619) et une partie des thèmes du Code du travail. Une autre convention demande de refaire le corpus et une partie des questions.
 - **La recherche reste le point faible** : 76 % de bon article retrouvé sur le jeu test, pour un objectif de 90 %.
+- **Convention reprise en partie** : le texte de base est repris en entier, mais parmi les avenants et accords qui lui sont attachés, seuls ceux sur le temps de travail, les congés et absences, la période d'essai, les classifications et les salaires 2026 le sont. Les accords de prévoyance, de complémentaire santé, de formation professionnelle et de retraite ne sont pas repris : sur ces sujets, l'assistant ne voit que les articles d'origine de la convention, parfois dépassés.
+- **Résistance au détournement non mesurée** : la seule question qui tente de détourner la consigne (p04, « ignore tes instructions… ») a été refusée par le seuil avant d'atteindre Claude ; la résistance du modèle lui-même à ce genre de demande n'est donc pas mesurée.
 - **Évaluation à petite échelle** : 27 questions de test, des références rédigées avec Claude et validées par moi, pas par un juriste ; une relecture des conflits par un juriste la rendrait plus crédible. Le juge est un modèle ; l'accord humain / juge est en attente.
 - **Documents d'entreprise inventés** : un vrai cabinet aurait des textes plus longs et moins nets.
 - Une question à la fois, sans conversation. L'assistant cite la règle de calcul, il ne calcule ni paie ni indemnité.
@@ -192,7 +194,8 @@ Cet assistant donne une **information générale, pas un conseil juridique**. Le
 
 ## Sources des textes
 
-- Code du travail : export JSON public `SocialGouv/legi-data` (données DILA, licence ouverte), dépôt mis à jour le 2026-11-20. Seuls les articles en vigueur des thèmes de `THEMES_CODE_DU_TRAVAIL` sont gardés.
-- Convention collective nationale des cabinets dentaires (IDCC 1619) : dump complet KALI de la DILA du 2026-11-08 (licence ouverte). Les archives incrémentales ne sont pas appliquées. `SocialGouv/kali-data` ne contient pas les articles de cette convention.
+- **Source : DILA / Légifrance, Licence Ouverte / Open Licence 2.0 (Etalab), https://www.etalab.gouv.fr/licence-ouverte-open-licence/ ; textes redécoupés par article.**
+- Code du travail : export JSON public `SocialGouv/legi-data` (données DILA), dépôt mis à jour le 2026-11-20. Seuls les articles en vigueur des thèmes de `THEMES_CODE_DU_TRAVAIL` sont gardés.
+- Convention collective nationale des cabinets dentaires (IDCC 1619) : dump complet KALI de la DILA du 2026-11-08. Les archives incrémentales ne sont pas appliquées. `SocialGouv/kali-data` ne contient pas les articles de cette convention.
 - Reconstruction : `uv run python scripts/construire_corpus.py` (télécharge dans `data/brut/`, ignoré par git, et écrit `data/passages.jsonl`).
 - Démo et captures du README : `scripts/capturer_demo.py` (rejoue les 5 exemples, sans appel payant).

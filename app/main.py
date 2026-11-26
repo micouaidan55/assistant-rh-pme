@@ -219,3 +219,8 @@ with onglet2:
     onglet_evaluation()
 with onglet3:
     onglet_couts()
+
+st.divider()
+st.caption("Source : DILA / Légifrance, Licence Ouverte / Open Licence 2.0 (Etalab), "
+           "https://www.etalab.gouv.fr/licence-ouverte-open-licence/ ; textes redécoupés par article. "
+           "Le règlement intérieur et l'accord d'entreprise du cabinet sont inventés.")

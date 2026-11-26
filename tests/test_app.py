@@ -153,3 +153,16 @@ def test_onglets_evaluation_et_couts_lus_depuis_les_resultats(env):
     tableaux = " ".join(df.value.to_csv() for df in _lancer().dataframe)
     assert "Bon article retrouvé" in tableaux and "76 %" in tableaux
     assert "0,0176 $" in tableaux
+
+
+def test_pied_de_page_source_et_licence(env):
+    textes = _textes(_lancer())
+    assert "Source : DILA / Légifrance, Licence Ouverte / Open Licence 2.0 (Etalab)" in textes
+    assert "https://www.etalab.gouv.fr/licence-ouverte-open-licence/" in textes
+    assert "textes redécoupés par article" in textes
+
+
+def test_onglet_couts_ne_promet_pas_un_cout_borne(env):
+    textes = _textes(_lancer())
+    assert "au plus environ" not in textes
+    assert "tant que le service ne redémarre pas" in textes
