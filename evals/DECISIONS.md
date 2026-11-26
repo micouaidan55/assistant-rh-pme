@@ -129,3 +129,14 @@ Détail et erreurs commentées : `evals/RESULTATS.md`.
   mêmes réponses justes sur test mais 0,039 $ par question. Haiku `low` : trop de refus et de « je ne peux pas
   trancher » (33 % de refus à tort).
 - Accord Michael / juge : en attente de relecture (`evals/relecture_michael.md`).
+
+## 26/11/2026 : Texte du règlement intérieur corrigé après les mesures
+
+Une phrase de `RI:Article 11` (document inventé) disait que « la mutation et la rétrogradation modifient le
+contrat », ce qui est faux en général : une mutation dans le même secteur géographique et sans changement de
+qualification n'est qu'un changement des conditions de travail. Nouvelle phrase : « La rétrogradation, et la
+mutation lorsqu'elle modifie le contrat de travail, ne peuvent être imposées qu'avec l'accord du salarié… » (sens
+disciplinaire inchangé). `data/passages.jsonl` (ce seul passage) et les index ont été reconstruits. **Les mesures
+n'ont pas été refaites** : les résultats de `evals/resultats/` ont été obtenus avec l'ancienne phrase. Deux
+questions attendent `RI:Article 11` : s36 (dev, durée de la mise à pied) et p01 (test, amendes interdites) ;
+aucune ne porte sur la mutation ou la rétrogradation, la correction ne change pas leur référence.

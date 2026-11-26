@@ -110,7 +110,7 @@ Tout manquement à la discipline ou au présent règlement peut entraîner, selo
 4. la rétrogradation ;
 5. le licenciement pour faute, avec ou sans préavis selon la gravité de la faute.
 
-La mutation et la rétrogradation modifient le contrat de travail : elles ne peuvent être imposées qu'avec l'accord du salarié, qui peut les refuser. En cas de refus, le cabinet peut prononcer une autre sanction à la place, après un nouvel entretien.
+La rétrogradation, et la mutation lorsqu'elle modifie le contrat de travail, ne peuvent être imposées qu'avec l'accord du salarié, qui peut les refuser. En cas de refus, le cabinet peut prononcer une autre sanction à la place, après un nouvel entretien.
 
 Aucune amende ni autre sanction pécuniaire ne peut être infligée.
 
