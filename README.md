@@ -199,3 +199,7 @@ Cet assistant donne une **information générale, pas un conseil juridique**. Le
 - Convention collective nationale des cabinets dentaires (IDCC 1619) : dump complet KALI de la DILA du 2026-11-08. Les archives incrémentales ne sont pas appliquées. `SocialGouv/kali-data` ne contient pas les articles de cette convention.
 - Reconstruction : `uv run python scripts/construire_corpus.py` (télécharge dans `data/brut/`, ignoré par git, et écrit `data/passages.jsonl`).
 - Démo et captures du README : `scripts/capturer_demo.py` (rejoue les 5 exemples, sans appel payant).
+
+## Licence
+
+Le code est sous licence MIT (voir [LICENSE](LICENSE)). Les textes officiels restent sous la Licence Ouverte / Open Licence 2.0 d'Etalab (voir [Sources des textes](#sources-des-textes)).
