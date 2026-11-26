@@ -1,7 +1,9 @@
 """Recherche par mots-clés (BM25) sur les passages.
 
 On indexe le texte du passage avec son libellé d'article et le titre du texte,
-pour qu'une question citant « L3142-4 » ou « Art. 6.4 » retrouve le passage.
+pour qu'une question citant « L3142-4 » ou « Art. 6.4 » retrouve le passage. Dans la question seulement
+(pas dans l'index), un numéro écrit « L. 3142-4 », « L.3142-4 » ou « article L 3142-4 » est recollé en
+« L3142-4 » (idem R. et D.), la forme sous laquelle les articles sont indexés.
 
 Sécurité : l'index est sauvegardé avec pickle. On ne charge que des fichiers
 produits par ce projet (script de construction de l'index), jamais un fichier
@@ -28,6 +30,15 @@ _ELISION = re.compile(r"\b(?:qu|jusqu|lorsqu|puisqu|[ldjmnstc])'(?=[a-z0-9])")
 _JETON = re.compile(r"[a-z]\d+(?:-\d+)*|\d+(?:[.\-]\d+)+|[a-z0-9]+")
 
 
+# « L. 3142-4 », « L.3142-4 », « L 3142-4 » (R. et D. aussi) : lettre seule, point et/ou espaces, numéro à tiret.
+_ARTICLE_ESPACE = re.compile(r"\b([LRDlrd])(?:\s*\.\s*|\s+)(\d{3,4}(?:-\d+)+)\b")
+
+
+def normaliser_question(question: str) -> str:
+    """Recolle les numéros d'article écrits avec un point ou une espace (« L. 3142-4 » → « L3142-4 »)."""
+    return _ARTICLE_ESPACE.sub(r"\1\2", question)
+
+
 def tokeniser(texte: str) -> list[str]:
     t = unicodedata.normalize("NFKD", texte.lower().replace("’", "'"))
     t = "".join(c for c in t if not unicodedata.combining(c))
@@ -47,7 +58,7 @@ class IndexMotsCles:
         return cls([p.id for p in passages], corpus)
 
     def chercher(self, question: str, k: int) -> list[tuple[str, float]]:
-        mots = tokeniser(question)
+        mots = tokeniser(normaliser_question(question))
         if not mots or self._bm25 is None:
             return []
         notes = self._bm25.get_scores(mots)

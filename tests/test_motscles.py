@@ -52,3 +52,31 @@ def test_sauver_charger_memes_resultats(tmp_path):
     idx = IndexMotsCles.construire(PASSAGES_TEST)
     idx.sauver(tmp_path / "b.pkl")
     assert IndexMotsCles.charger(tmp_path / "b.pkl").chercher("mariage", 3) == idx.chercher("mariage", 3)
+
+
+def test_normaliser_question_recolle_les_numeros_d_article():
+    from assistant_rh.recherche.motscles import normaliser_question
+    for ecrit in ("L. 3142-4", "L.3142-4", "article L 3142-4", "l. 3142-4", "L3142-4"):
+        assert "l3142-4" in tokeniser(normaliser_question(f"Que dit {ecrit} ?")), ecrit
+    assert "r3121-1" in tokeniser(normaliser_question("l'article R. 3121-1"))
+    assert "d1226-2" in tokeniser(normaliser_question("art. D 1226-2"))
+    assert "l3132-25-4" in tokeniser(normaliser_question("L. 3132-25-4"))
+
+
+def test_normaliser_question_ne_touche_pas_au_reste():
+    from assistant_rh.recherche.motscles import normaliser_question
+    for q in ("Art. 6.4 de la convention", "35 heures par semaine", "le D 2 de la grille", "l'employeur paie 1000 euros",
+              "Pacs : 4 jours"):
+        assert normaliser_question(q) == q
+
+
+def test_question_avec_article_espace_trouve_le_passage():
+    idx = IndexMotsCles.construire(PASSAGES_TEST)
+    for q in ("que dit l'article L. 3142-4 ?", "que dit L.3142-4 ?", "article L 3142-4"):
+        assert idx.chercher(q, k=5)[0][0] == "CT:L3142-4", q
+
+
+def test_l_index_n_est_pas_normalise():
+    # seul le texte de la question est recollé : le texte des passages est indexé tel quel
+    p = _p("CT:X", "voir L. 3142-4", "X")
+    assert "l3142-4" not in IndexMotsCles.construire([p]).corpus[0]
