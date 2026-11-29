@@ -1,5 +1,6 @@
 """Construit `secteurs/<nom>/passages.jsonl` d'après la clé `sources` de `secteur.yaml` : Code du travail
-(legi-data), convention collective (dump KALI de la DILA) et documents du secteur (`documents/`).
+(legi-data), un code de l'archive LEGI de la DILA (Code de la consommation), convention collective (dump KALI de
+la DILA) et documents du secteur (`documents/`).
 
 Usage : uv run python scripts/construire_corpus.py [--secteur cabinet_dentaire]
 
@@ -17,6 +18,7 @@ from pathlib import Path
 from assistant_rh.config import DATA_DIR, SECTEUR_DEFAUT
 from assistant_rh.corpus.dila import extraire_convention
 from assistant_rh.corpus.entreprise import importer_document_entreprise
+from assistant_rh.corpus.legi import extraire_code, importer_code
 from assistant_rh.corpus.legifrance import importer_code_du_travail, importer_convention
 from assistant_rh.corpus.stockage import ecrire_passages
 from assistant_rh.modeles import Passage
@@ -52,6 +54,15 @@ def construire(secteur: Secteur, brut: Path = BRUT) -> list[Passage]:
             code_json = brut / "legi" / url.rsplit("/", 1)[-1]
             telecharger(url, code_json)
             passages += importer_code_du_travail(code_json, jour)
+        elif type_ == "legi_dila":
+            url, legitext, code, titre, themes, jour = _champs(
+                source, "legi_dila", "url", "legitext", "code", "titre", "themes", "date")
+            extrait = brut / "dila_legi" / f"extrait_{legitext}"
+            if not extrait.exists():
+                archive = brut / "dila_legi" / "legi_global.tar.gz"
+                telecharger(url, archive)
+                print(f"{extraire_code(archive, legitext, extrait)} fichiers extraits pour {legitext}")
+            passages += importer_code(extrait, code, titre, themes, jour)
         elif type_ == "kali":
             url, idcc, jour = _champs(source, "kali", "url", "idcc", "date")
             archive = brut / "dila" / "kali_global.tar.gz"
@@ -64,7 +75,8 @@ def construire(secteur: Secteur, brut: Path = BRUT) -> list[Passage]:
             fichier, niveau, titre, jour = _champs(source, "document", "fichier", "niveau", "titre", "date")
             passages += importer_document_entreprise(secteur.documents_dir / fichier, niveau, titre, jour)
         else:
-            raise ValueError(f"Secteur {secteur.nom} : type de source inconnu : {type_!r} (legi, kali ou document)")
+            raise ValueError(f"Secteur {secteur.nom} : type de source inconnu : {type_!r} "
+                             "(legi, legi_dila, kali ou document)")
     return passages
 
 

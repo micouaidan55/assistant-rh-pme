@@ -1,5 +1,6 @@
 """Jeu d'évaluation : modèle d'une question et chargement validé du fichier YAML."""
 
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Literal
 
@@ -21,11 +22,6 @@ class QuestionEval(BaseModel):
     valide_par_michael: bool
 
 
-# Articles qui tranchent un conflit : blocs de primauté accord/branche, ou règlement intérieur
-# contraire à la loi ou à une convention (L1321-3 1°).
-ARTICLES_PRIMAUTE = ("CT:L2253-1", "CT:L2253-2", "CT:L2253-3", "CT:L1321-3")
-
-
 def _ids_connus(passages: list[Passage]) -> set[str]:
     """Ids exacts des passages, plus l'id de base (sans « #n ») des articles découpés."""
     ids = {p.id for p in passages}
@@ -33,7 +29,7 @@ def _ids_connus(passages: list[Passage]) -> set[str]:
     return ids
 
 
-def _verifier(q: QuestionEval, connus: set[str]) -> None:
+def _verifier(q: QuestionEval, connus: set[str], socle: Sequence[str]) -> None:
     inconnus = [a for a in q.articles_attendus if a not in connus]
     if inconnus:
         raise ValueError(f"{q.id} : article(s) absent(s) du corpus : {', '.join(inconnus)}")
@@ -41,12 +37,16 @@ def _verifier(q: QuestionEval, connus: set[str]) -> None:
         raise ValueError(f"{q.id} : une question hors corpus doit être refusée et ne citer aucun article")
     if q.type in ("simple", "conflit") and not q.articles_attendus:
         raise ValueError(f"{q.id} : une question {q.type} doit citer au moins un article")
-    if q.type == "conflit" and not any(a in ARTICLES_PRIMAUTE for a in q.articles_attendus):
-        raise ValueError(f"{q.id} : une question de conflit doit citer L2253-1, L2253-2, L2253-3 ou L1321-3")
+    # Un conflit se tranche par un article du socle de hiérarchie du secteur (dentaire : L2253-1 à 3, L1321-3).
+    if q.type == "conflit" and not any(a in socle for a in q.articles_attendus):
+        raise ValueError(f"{q.id} : une question de conflit doit citer un article du socle du secteur "
+                         f"({', '.join(socle) or 'socle vide'})")
 
 
-def charger_jeu(chemin: Path, passages: list[Passage], exiger_validation: bool = True) -> list[QuestionEval]:
-    """Lit le jeu d'évaluation et lève ValueError si une règle est violée.
+def charger_jeu(chemin: Path, passages: list[Passage], exiger_validation: bool = True, *,
+                socle: Sequence[str]) -> list[QuestionEval]:
+    """Lit le jeu d'évaluation et lève ValueError si une règle est violée. `socle` : `Secteur.socle`, les articles
+    dont une question de conflit doit citer au moins un.
 
     Par défaut, toute question non validée par Michael est refusée."""
     donnees = yaml.safe_load(Path(chemin).read_text(encoding="utf-8"))
@@ -64,7 +64,7 @@ def charger_jeu(chemin: Path, passages: list[Passage], exiger_validation: bool =
         if q.id in vus:
             raise ValueError(f"{q.id} : identifiant en double")
         vus.add(q.id)
-        _verifier(q, connus)
+        _verifier(q, connus, socle)
         questions.append(q)
     if exiger_validation:
         non_valides = [q.id for q in questions if not q.valide_par_michael]

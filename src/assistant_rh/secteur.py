@@ -16,6 +16,10 @@ from assistant_rh.reponse.consigne import BALISE_REFUS
 FICHE = "secteur.yaml"
 CONSIGNE_MD = "consigne.md"
 JUGE_MD = "juge.md"
+# Dans juge.md, une ligne « --- » sépare le rôle du juge (début de sa consigne) des règles de priorité.
+SEPARATEUR_JUGE = "---"
+PRESENTATION_JUGE_DEFAUT = ("Tu es juriste et tu évalues les réponses d'un assistant qui répond d'après les "
+                            "documents de son secteur.")
 
 
 class Secteur(BaseModel):
@@ -29,10 +33,11 @@ class Secteur(BaseModel):
     seuils: dict[str, float]  # seuils de refus avant appel, par type de note ({"reclasseur": 0.5636})
     exemples: list[str]  # les questions d'exemple de la démo
     dossier: Path
-    sources: list[dict[str, Any]] = []  # d'où viennent les passages : {type: legi|kali|document, ...}
+    sources: list[dict[str, Any]] = []  # d'où viennent les passages : {type: legi|legi_dila|kali|document, ...}
     consigne: str  # consigne.md, {BALISE_REFUS} remplacé
     message_refus: str
-    consigne_juge: str  # juge.md : règles de priorité du secteur pour le juge
+    consigne_juge: str  # juge.md, après « --- » : règles de priorité du secteur pour le juge
+    presentation_juge: str = PRESENTATION_JUGE_DEFAUT  # juge.md, avant « --- » : rôle du juge et textes du secteur
 
     @property
     def passages_jsonl(self) -> Path:
@@ -83,7 +88,18 @@ def charger_secteur(nom: str, racine: Path = SECTEURS_DIR) -> Secteur:
         raise ValueError(f"{dossier / FICHE} : {', '.join(interdits)} ne se met pas dans la fiche "
                          "(le nom est celui du dossier)")
     consigne = _lire(dossier / CONSIGNE_MD).replace("{BALISE_REFUS}", BALISE_REFUS)
-    return Secteur(nom=nom, dossier=dossier, consigne=consigne, consigne_juge=_lire(dossier / JUGE_MD), **fiche)
+    return Secteur(nom=nom, dossier=dossier, consigne=consigne, **_lire_juge(dossier / JUGE_MD), **fiche)
+
+
+def _lire_juge(chemin: Path) -> dict[str, str]:
+    """juge.md : « rôle du juge », une ligne « --- », puis les règles de priorité. Sans ligne « --- », tout le
+    fichier est fait des règles et le rôle est PRESENTATION_JUGE_DEFAUT."""
+    lignes = _lire(chemin).split("\n")
+    if SEPARATEUR_JUGE not in lignes:
+        return {"consigne_juge": "\n".join(lignes)}
+    i = lignes.index(SEPARATEUR_JUGE)
+    return {"presentation_juge": "\n".join(lignes[:i]).strip(),
+            "consigne_juge": "\n".join(lignes[i + 1:]).strip("\n")}
 
 
 def secteurs_disponibles(racine: Path = SECTEURS_DIR) -> list[str]:

@@ -107,3 +107,19 @@ def test_consigne_juge_contient_les_regles_du_secteur():
     autre = DENTAIRE.model_copy(update={"consigne_juge": "Règle d'essai du secteur."})
     c = consigne_juge(autre)
     assert "Règle d'essai du secteur." in c and "L2253-1" not in c
+
+
+def test_partie_commune_du_juge_sans_rien_du_dentaire():
+    # Le rôle du juge (« juriste en droit du travail… cabinet dentaire… IDCC 1619 ») vient du secteur.
+    autre = DENTAIRE.model_copy(update={"presentation_juge": "Tu es juriste d'essai.",
+                                        "consigne_juge": "Règle d'essai du secteur."})
+    c = consigne_juge(autre)
+    assert c.startswith("Tu es juriste d'essai. Pour chaque question tu reçois")
+    for mot in ("dentaire", "IDCC", "droit du travail", "cabinet"):
+        assert mot not in c
+
+
+def test_consigne_juge_de_la_boutique():
+    from assistant_rh.secteur import charger_secteur
+    c = consigne_juge(charger_secteur("boutique_en_ligne"))
+    assert "Code de la consommation" in c and "dentaire" not in c and "L241-1" in c

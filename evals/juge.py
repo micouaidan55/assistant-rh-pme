@@ -52,11 +52,10 @@ SCHEMA_JUGEMENT = {
     "additionalProperties": False,
 }
 
-_CONSIGNE_DEBUT = """Tu es juriste en droit du travail français et tu évalues les réponses d'un assistant RH \
-destiné à un cabinet dentaire (convention collective des cabinets dentaires, IDCC 1619 ; accord d'entreprise \
-et règlement intérieur du cabinet, inventés pour le projet). Pour chaque question tu reçois : la question, la \
-réponse de référence validée par un humain, les articles attendus, la réponse de l'assistant et ses citations \
-(texte cité et passage de la réponse qui s'appuie dessus).
+# Précédée du rôle du juge, propre au secteur (`Secteur.presentation_juge`, début de `secteurs/<nom>/juge.md`).
+_CONSIGNE_DEBUT = """ Pour chaque question tu reçois : la question, la réponse de référence validée par un \
+humain, les articles attendus, la réponse de l'assistant et ses citations (texte cité et passage de la réponse \
+qui s'appuie dessus).
 
 Ce que tu rends :
 - correcte : vrai si la réponse de l'assistant donne la même conclusion que la référence sur l'essentiel \
@@ -84,8 +83,9 @@ ne_tranche_pas = faux.
 
 
 def consigne_juge(secteur: Secteur) -> str:
-    """Consigne du juge : partie commune, puis les règles de priorité du secteur (`Secteur.consigne_juge`)."""
-    return _CONSIGNE_DEBUT + secteur.consigne_juge + _CONSIGNE_FIN
+    """Consigne du juge : rôle du juge (propre au secteur), partie commune, règles de priorité du secteur, fin
+    commune. Le rôle et les règles viennent de `secteurs/<nom>/juge.md`."""
+    return secteur.presentation_juge + _CONSIGNE_DEBUT + secteur.consigne_juge + _CONSIGNE_FIN
 
 
 def message_juge(q: QuestionEval, r: Reponse) -> str:

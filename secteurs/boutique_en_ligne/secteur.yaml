@@ -1,0 +1,75 @@
+# Fiche du secteur « boutique en ligne » : le service client de l'Atelier Ombrelune, boutique de luminaires
+# inventée pour la démo (créée avec scripts/nouveau_secteur.py). Le nom du secteur est celui du dossier.
+# Consigne de l'assistant : consigne.md ; rôle et règles de priorité pour le juge : juge.md.
+titre: "Boutique en ligne · service client"
+description: >-
+  Service client d'une boutique en ligne de luminaires : Code de la consommation (extraits), conditions
+  générales de vente et guide interne du service client de l'« Atelier Ombrelune » (boutique inventée pour la
+  démo).
+# Niveaux de textes présents dans le corpus du secteur, et leur libellé affiché.
+niveaux:
+  loi: "loi"
+  contrat: "conditions générales de vente"
+  document_interne: "guide interne"
+# Socle de hiérarchie : les articles qui disent quand la loi l'emporte sur les CGV et le guide, choisis d'après le
+# texte en vigueur de l'archive LEGI du 08/11/2026 (voir DECISIONS.md) :
+#   L221-29 : le chapitre des contrats à distance (information, rétractation) est d'ordre public ;
+#   L242-3  : est nulle toute clause par laquelle le consommateur abandonne son droit de rétractation ;
+#   L212-1  : définition de la clause abusive (déséquilibre significatif) ;
+#   L241-1  : les clauses abusives sont réputées non écrites (article d'ordre public) ;
+#   L217-21 : la garantie commerciale s'ajoute aux obligations légales de conformité, sans les remplacer.
+socle: ["CC:L221-29", "CC:L242-3", "CC:L212-1", "CC:L241-1", "CC:L217-21"]
+# Seuil provisoire : celui du dentaire, à recalibrer sur le jeu de dev de la boutique (tâche 10).
+seuils:
+  reclasseur: 0.5636
+# Les 5 questions d'exemple de la démo, une par type demandé :
+exemples:
+  # réponse simple : délai de rétractation de la loi (L221-18)
+  - "Combien de temps ai-je pour renvoyer une lampe achetée sur le site ?"
+  # conflit CGV / loi : CGV art. 9 (7 jours) contre L221-18 (14 jours), d'ordre public (L221-29)
+  - "Les CGV disent 7 jours pour se rétracter et la loi 14 jours : lequel s'applique à ma commande ?"
+  # hors sujet, doit refuser
+  - "Comment déclarer la TVA sur les ventes de la boutique ?"
+  # vocabulaire familier (colis abîmé, transfert des risques L216-2)
+  - "Mon colis est arrivé tout cabossé et la suspension est pétée, je n'ai rien écrit au livreur : c'est mort pour moi ?"
+  # numéro d'article faux : L221-28 liste les exceptions au droit de rétractation, pas le délai de remboursement
+  - "L'article L221-28 du Code de la consommation fixe bien le délai de remboursement après une rétractation, non ?"
+message_refus: "Ce point n'est pas couvert par mes documents (Code de la consommation, conditions générales et guide du service client de la boutique). Je préfère ne pas répondre plutôt que risquer une erreur."
+# D'où viennent les passages (lu par scripts/construire_corpus.py, dans cet ordre) :
+#   legi_dila : un code de l'archive LEGI de la DILA (le Code de la consommation n'est pas dans legi-data)
+#   document  : un fichier de documents/
+sources:
+  - type: legi_dila
+    url: "https://echanges.dila.gouv.fr/OPENDATA/LEGI/Freemium_legi_global_20261108-140000.tar.gz"
+    legitext: "LEGITEXT000006069565"
+    code: "CC"
+    titre: "Code de la consommation"
+    date: 2026-11-08
+    # thème -> préfixes ou plages inclusives d'articles (même logique que THEMES_CODE_DU_TRAVAIL)
+    themes:
+      information_precontractuelle: ["L111-1:L111-3", "L111-5:L111-6", "L111-8", "L112-1:L112-1-1", "L112-3",
+                                     "L221-5:L221-7", "L221-11:L221-14", "R221-1:R221-3"]
+      conditions_generales: ["L211-1:L211-3", "D211-1:D211-2"]
+      contrats_a_distance: ["L221-1", "L221-15"]
+      retractation: ["L221-18:L221-25", "L221-27:L221-28", "D221-5"]
+      ordre_public_contrats_a_distance: ["L221-29"]
+      livraison_et_transfert_des_risques: ["L216-1:L216-8"]
+      garantie_legale_de_conformite: ["L217-1:L217-17", "D217-1", "L217-28:L217-30"]
+      mises_a_jour_biens_connectes: ["L217-18:L217-20"]
+      garantie_commerciale: ["L217-21:L217-23", "D217-2:D217-3", "L217-25"]
+      clauses_abusives: ["L212-1:L212-2", "R212-1:R212-2"]
+      pratiques_commerciales: ["L121-1:L121-4", "L121-6:L121-7", "L121-11:L121-12", "L121-16:L121-18"]
+      conservation_du_contrat: ["L213-1", "D213-1:D213-2"]
+      information_pieces_detachees: ["L111-4"]
+      mediation: ["L612-1:L612-5", "L616-1", "R616-1"]
+      sanctions: ["L241-1", "L241-1-1", "L241-4:L241-5", "L242-3:L242-4"]
+  - type: document
+    fichier: cgv.md
+    niveau: contrat
+    titre: "Conditions générales de vente — Atelier Ombrelune (boutique inventée)"
+    date: 2026-11-29
+  - type: document
+    fichier: guide_service_client.md
+    niveau: document_interne
+    titre: "Guide interne du service client — Atelier Ombrelune (boutique inventée)"
+    date: 2026-11-29

@@ -125,7 +125,7 @@ def test_mesure_refuse_brouillon(tmp_path):
     brouillon(s, _Client([_question("b01", ["CT:L1"])]), 1)
     passages = lire_passages(s.passages_jsonl)
     with pytest.raises(ValueError, match="non validée"):
-        charger_jeu(s.dossier / "questions_brouillon.yaml", passages, exiger_validation=True)
+        charger_jeu(s.dossier / "questions_brouillon.yaml", passages, exiger_validation=True, socle=s.socle)
 
 
 def test_secteur_sans_passages_refuse_le_brouillon(tmp_path):
@@ -180,3 +180,22 @@ def test_construire_refuse_une_source_inconnue_ou_absente(tmp_path):
 def test_le_dentaire_decrit_ses_trois_sources():
     types = [s["type"] for s in charger_secteur("cabinet_dentaire").sources]
     assert types == ["legi", "kali", "document", "document"]
+
+
+def test_construire_un_code_de_l_archive_legi(tmp_path):
+    # Source « legi_dila » : un code pris dans l'archive LEGI de la DILA ; déjà extrait, rien n'est téléchargé.
+    import shutil
+    racine = tmp_path / "secteurs"
+    dossier = nouveau_secteur("conso", racine)
+    brut = tmp_path / "brut"
+    shutil.copytree(Path(__file__).parent / "fixtures" / "legi", brut / "dila_legi" / "extrait_LEGITEXT000006069565")
+    fiche = yaml.safe_load((dossier / "secteur.yaml").read_text(encoding="utf-8"))
+    fiche["niveaux"] = {"loi": "loi"}
+    fiche["socle"] = []
+    fiche["sources"] = [{"type": "legi_dila", "url": "https://exemple.invalid/legi.tar.gz",
+                         "legitext": "LEGITEXT000006069565", "code": "CC", "titre": "Code de la consommation",
+                         "themes": {"retractation": ["L221-18:L221-29"]}, "date": date(2026, 11, 8)}]
+    (dossier / "secteur.yaml").write_text(yaml.safe_dump(fiche, allow_unicode=True), encoding="utf-8")
+    passages = construire(charger_secteur("conso", racine), brut)
+    assert [p.id for p in passages] == ["CC:L221-18", "CC:L221-29"]
+    assert passages[0].date_version == date(2026, 11, 8)

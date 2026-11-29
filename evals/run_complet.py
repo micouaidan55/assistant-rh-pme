@@ -163,7 +163,7 @@ def _refus_seuil(r: Reponse, raison: str, message_refus: str) -> Reponse:
 
 def _questions(secteur: Secteur, jeu: str):
     passages = lire_passages(secteur.passages_jsonl)
-    qs = charger_jeu(secteur.questions_yaml, passages)
+    qs = charger_jeu(secteur.questions_yaml, passages, socle=secteur.socle)
     return passages, [q for q in qs if jeu == "tous" or q.jeu == jeu]
 
 

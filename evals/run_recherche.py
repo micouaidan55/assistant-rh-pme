@@ -69,7 +69,8 @@ def main() -> None:
     secteur = charger_secteur(args.secteur)
     passages = lire_passages(secteur.passages_jsonl)
     verifier_secteur(secteur, passages)
-    questions = [q for q in charger_jeu(secteur.questions_yaml, passages) if args.jeu in ("tous", q.jeu)]
+    questions = [q for q in charger_jeu(secteur.questions_yaml, passages, socle=secteur.socle)
+                 if args.jeu in ("tous", q.jeu)]
     reclasseur_voyage = ReclasseurVoyage()
     reclasseur = ReclasseurEnCache(reclasseur_voyage, CACHE / "reclasseur.json")
     vectoriseur = VectoriseurEnCache(VectoriseurVoyage(), CACHE / "questions.json")

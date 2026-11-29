@@ -84,7 +84,26 @@ def test_secteur_absent(tmp_path):
 
 
 def test_secteurs_disponibles():
-    assert secteurs_disponibles() == ["cabinet_dentaire"]
+    assert secteurs_disponibles() == ["boutique_en_ligne", "cabinet_dentaire"]
+
+
+def test_boutique_coherente_avec_ses_passages():
+    s = charger_secteur("boutique_en_ligne")
+    passages = lire_passages(s.passages_jsonl)
+    verifier_secteur(s, passages)  # ne lève rien
+    assert 150 <= len(passages) <= 300
+    assert {p.niveau for p in passages} == {"loi", "contrat", "document_interne"}
+    assert all(p.id.split(":")[0] in ("CC", "CGV", "GUIDE") for p in passages)
+    lois = [p for p in passages if p.niveau == "loi"]
+    assert all(p.url and p.url.startswith("https://www.legifrance.gouv.fr/") for p in lois)
+    assert all(p.invente for p in passages if p.niveau != "loi")
+    assert "consommation" in s.presentation_juge and "boutique inventée" in s.consigne
+
+
+def test_la_boutique_interdit_les_raccourcis_de_priorite():
+    s = charger_secteur("boutique_en_ligne")
+    for texte in (s.consigne, s.consigne_juge):
+        assert "le plus favorable l'emporte toujours" in texte and "les CGV s'appliquent toujours" in texte
 
 
 def test_secteurs_disponibles_ignore_les_dossiers_sans_fiche(tmp_path):

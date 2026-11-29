@@ -84,7 +84,7 @@ def exporter(secteur: Secteur, chemin_questions: Path | None = None, sortie: Pat
     sortie = sortie or secteur.dossier / SORTIE
     passages = lire_passages(secteur.passages_jsonl)
     par_id = {p.id: p for p in passages}
-    jeu = charger_jeu(chemin_questions, passages)
+    jeu = charger_jeu(chemin_questions, passages, socle=secteur.socle)
     parties = [
         "# Jeu d'évaluation à valider",
         "",
