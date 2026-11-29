@@ -10,7 +10,7 @@ from pydantic import BaseModel
 
 from assistant_rh.config import (NB_CANDIDATS, NB_CANDIDATS_MOTSCLES, NB_CANDIDATS_RECLASSEMENT, NB_PASSAGES, REGLE_SOCLE, RRF_K,
                                  SOURCE_CANDIDATS)
-from assistant_rh.modeles import Passage
+from assistant_rh.modeles import DetailRecherche, EtapeNotee, Passage, titre_etape
 from assistant_rh.recherche.fusion import fusion_rrf
 from assistant_rh.recherche.motscles import IndexMotsCles
 from assistant_rh.recherche.reclassement import Reclasseur
@@ -47,16 +47,41 @@ class Recherche:
 
     def rechercher(self, question: str, mode: Mode, k: int = NB_PASSAGES) -> list[PassageNote]:
         """Les `k` meilleurs passages, puis le socle de hiérarchie éventuel."""
-        return self._ajouter_socle(self._retenus(question, mode, k))
+        return self.rechercher_detaille(question, mode, k)[0]
 
-    def _ajouter_socle(self, retenus: list[PassageNote]) -> list[PassageNote]:
+    def rechercher_detaille(self, question: str, mode: Mode,
+                            k: int = NB_PASSAGES) -> tuple[list[PassageNote], DetailRecherche]:
+        """Comme `rechercher`, plus le détail des étapes (pour la trace « Sous le capot »)."""
+        etapes: dict = {}
+        retenus = self._retenus(question, mode, k, etapes)
+        avec_socle, socle_ajoute, raison = self._ajouter_socle(retenus)
+        detail = DetailRecherche(
+            motscles=etapes.get("motscles", []), sens=etapes.get("sens", []),
+            nb_candidats_reclassement=etapes.get("nb_candidats", 0),
+            reclasses=[self._etape(pn.passage.id, pn.note) for pn in retenus],
+            socle_ajoute=socle_ajoute, raison_socle=raison)
+        return avec_socle, detail
+
+    def _etape(self, ident: str, note: float) -> EtapeNotee:
+        return EtapeNotee(passage_id=ident, titre=titre_etape(self._passages[ident]), note=float(note))
+
+    def _etapes(self, resultats: list[tuple[str, float]], n: int) -> list[EtapeNotee]:
+        return [self._etape(i, s) for i, s in resultats if i in self._passages][:n]
+
+    def _ajouter_socle(self, retenus: list[PassageNote]) -> tuple[list[PassageNote], list[str], str | None]:
         if self._socle == "jamais" or not retenus:
-            return retenus
-        if self._socle == "mixte" and len({pn.passage.niveau for pn in retenus}) < 2:
-            return retenus
+            return retenus, [], None
+        niveaux = list(dict.fromkeys(pn.passage.niveau for pn in retenus))
+        if self._socle == "mixte" and len(niveaux) < 2:
+            return retenus, [], None
         deja = {pn.passage.id for pn in retenus}
-        return retenus + [PassageNote(passage=self._passages[i], note=0.0, note_type="socle")
-                          for i in self._socle_ids if i not in deja]
+        ajoutes = [PassageNote(passage=self._passages[i], note=0.0, note_type="socle")
+                   for i in self._socle_ids if i not in deja]
+        if not ajoutes:
+            return retenus, [], None
+        raison = (f"passages de {len(niveaux)} niveaux : {', '.join(niveaux)}" if self._socle == "mixte"
+                  else "socle toujours ajouté")
+        return retenus + ajoutes, [pn.passage.id for pn in ajoutes], raison
 
     def _noter(self, resultats: list[tuple[str, float]], note_type: Literal["bm25", "cosinus"],
                k: int) -> list[PassageNote]:
@@ -64,13 +89,17 @@ class Recherche:
                   for i, n in resultats if i in self._passages]
         return sortie[:k]
 
-    def _retenus(self, question: str, mode: Mode, k: int) -> list[PassageNote]:
+    def _retenus(self, question: str, mode: Mode, k: int, etapes: dict) -> list[PassageNote]:
         if mode == "hybride_reclasse" and self._reclasseur is None:
             raise ValueError("Le mode hybride_reclasse demande un reclasseur : aucun n'a été fourni.")
         if mode == "motscles":
-            return self._noter(self._index_mc.chercher(question, k), "bm25", k)
+            resultat = self._index_mc.chercher(question, k)
+            etapes["motscles"] = self._etapes(resultat, self._nb_candidats_motscles)
+            return self._noter(resultat, "bm25", k)
         if mode == "sens":
-            return self._noter(self._index_vec.chercher(question, k, self._vectoriseur), "cosinus", k)
+            resultat = self._index_vec.chercher(question, k, self._vectoriseur)
+            etapes["sens"] = self._etapes(resultat, 10)
+            return self._noter(resultat, "cosinus", k)
         if mode not in ("hybride", "hybride_reclasse"):
             raise ValueError(f"Mode de recherche inconnu : {mode!r}")
 
@@ -78,6 +107,9 @@ class Recherche:
         # pour donner une note cosinus même aux passages venus seulement de BM25.
         cosinus = dict(self._index_vec.chercher(question, len(self._index_vec.ids), self._vectoriseur))
         par_sens = [i for i, _ in sorted(cosinus.items(), key=lambda x: -x[1]) if i in self._passages]
+        etapes["sens"] = self._etapes([(i, cosinus[i]) for i in par_sens], 10)
+        etapes["motscles"] = self._etapes(self._index_mc.chercher(question, self._nb_candidats_motscles),
+                                          self._nb_candidats_motscles)
 
         if mode == "hybride_reclasse" and self._source_candidats in ("sens", "union"):
             ids = par_sens[: self._nb_candidats_reclasseur]
@@ -98,6 +130,7 @@ class Recherche:
                         for i, _ in fusion[:k]]
             ids = [i for i, _ in fusion][: self._nb_candidats_reclasseur]  # déjà sans doublon
 
+        etapes["nb_candidats"] = len(ids)
         textes = [texte_a_vectoriser(self._passages[i]) for i in ids]
         classes = self._reclasseur.reclasser(question, textes, k)
         return [PassageNote(passage=self._passages[ids[j]], note=n, note_type="reclasseur")

@@ -24,6 +24,42 @@ class Citation(BaseModel):
     texte_cite: str
 
 
+def titre_etape(p: Passage) -> str:
+    """Titre court d'un passage dans la trace : « Code du travail L3142-4 »."""
+    return f"{p.titre_texte} {p.article}"
+
+
+class EtapeNotee(BaseModel):
+    passage_id: str
+    titre: str  # titre court affichable (« Code du travail L3142-4 »)
+    note: float
+
+
+class DetailRecherche(BaseModel):
+    """Ce que la recherche a vu, étape par étape (la partie « recherche » de la trace)."""
+    motscles: list[EtapeNotee] = []  # les meilleurs par mots-clés (BM25)
+    sens: list[EtapeNotee] = []  # les 10 meilleurs par cosinus
+    nb_candidats_reclassement: int = 0
+    reclasses: list[EtapeNotee] = []  # les passages retenus
+    socle_ajoute: list[str] = []  # ids ajoutés, vide si aucun
+    raison_socle: str | None = None
+
+
+class Trace(DetailRecherche):
+    """Tout le calcul d'une réponse (« Sous le capot »). Ne contient jamais de variable d'environnement."""
+    seuil: float | None = None
+    note_max: float | None = None
+    refus_avant_appel: bool = False
+    appel_modele: bool = False
+    consigne: str | None = None  # texte exact envoyé (None si pas d'appel)
+    passages_envoyes: list[str] = []  # titres des blocs search_result, dans l'ordre
+    nb_citations: int = 0
+    phrases_sans_source: int = 0
+    cout_claude_usd: float = 0.0
+    duree_recherche_s: float = 0.0
+    duree_modele_s: float = 0.0
+
+
 class Reponse(BaseModel):
     texte: str
     citations: list[Citation]
@@ -35,3 +71,4 @@ class Reponse(BaseModel):
     duree_s: float
     modele: str
     appuis: list[str] = []  # pour chaque citation, le texte de la réponse qui s'appuie dessus (même ordre)
+    trace: Trace | None = None  # None pour les anciens exemples (v1)
