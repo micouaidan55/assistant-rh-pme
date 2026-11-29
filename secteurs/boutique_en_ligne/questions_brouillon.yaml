@@ -1,0 +1,875 @@
+- id: b01
+  type: simple
+  question: Combien de jours a un client pour se rétracter d'une commande passée sur notre site ?
+  reponse_reference: Le consommateur dispose de 14 jours pour se rétracter d'un contrat conclu à distance,
+    sans motiver sa décision (L221-18). Pour un bien, le délai court à compter de la réception du bien.
+  articles_attendus:
+  - CC:L221-18
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b02
+  type: conflit
+  question: Nos CGV prévoient 7 jours à compter de la commande pour se rétracter. Est-ce valable ?
+  reponse_reference: 'Non. L''article L221-18 fixe un délai de 14 jours courant, pour les biens, à compter
+    de la réception. Le chapitre est d''ordre public (L221-29) : l''article 9 des CGV ne peut pas réduire
+    ce délai.'
+  articles_attendus:
+  - CC:L221-18
+  - CC:L221-29
+  - CGV:Article 9
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b03
+  type: conflit
+  question: Un client m'annonce par courriel qu'il renonce à sa commande. Je dois exiger une lettre recommandée
+    ?
+  reponse_reference: Non. Le consommateur peut se rétracter par le formulaire ou par toute autre déclaration
+    dénuée d'ambiguïté (L221-21). L'exigence d'un recommandé (CGV art. 10, guide art. 13) est contraire
+    à ces dispositions d'ordre public (L221-29).
+  articles_attendus:
+  - CC:L221-21
+  - CC:L221-29
+  - CGV:Article 10
+  - GUIDE:Article 13
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b04
+  type: simple
+  question: En cas de rétractation, dans quel délai doit-on rembourser le client ?
+  reponse_reference: Au plus tard dans les 14 jours à compter du jour où le professionnel est informé
+    de la rétractation, frais de livraison compris ; pour les biens, il peut différer jusqu'à récupération
+    des biens ou preuve de leur expédition (L221-24).
+  articles_attendus:
+  - CC:L221-24
+  doit_refuser: false
+  incertain: false
+  jeu: test
+  valide_par_michael: false
+- id: b05
+  type: conflit
+  question: Le guide dit de rembourser sous 30 jours après réception de l'article retourné. C'est correct
+    ?
+  reponse_reference: Non. L221-24 impose un remboursement sous 14 jours après l'information de la rétractation
+    (différable jusqu'à récupération ou preuve d'envoi). Le chapitre est d'ordre public (L221-29), ce
+    qui écarte les 30 jours du guide (art. 5) et des CGV (art. 11). Des majorations s'appliquent en cas
+    de retard (L242-4).
+  articles_attendus:
+  - CC:L221-24
+  - CC:L221-29
+  - CC:L242-4
+  - GUIDE:Article 5
+  - CGV:Article 11
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b06
+  type: conflit
+  question: Peut-on refuser de rembourser les frais de livraison initiaux quand un client se rétracte
+    ?
+  reponse_reference: Non. L221-24 prévoit le remboursement de la totalité des sommes, y compris les frais
+    de livraison. L'article 11 des CGV est contraire à ce texte d'ordre public (L221-29).
+  articles_attendus:
+  - CC:L221-24
+  - CC:L221-29
+  - CGV:Article 11
+  doit_refuser: false
+  incertain: false
+  jeu: test
+  valide_par_michael: false
+- id: b07
+  type: simple
+  question: Qui paie les frais de retour quand un client se rétracte ?
+  reponse_reference: Le consommateur supporte les coûts directs de renvoi, sauf si le professionnel accepte
+    de les prendre en charge ou n'a pas informé le consommateur qu'ils étaient à sa charge (L221-23).
+  articles_attendus:
+  - CC:L221-23
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b08
+  type: conflit
+  question: Le guide demande de retenir 9,90 euros sur chaque remboursement de retour sans motif, même
+    si le client a payé son propre transporteur. Est-ce permis ?
+  reponse_reference: Non. Le consommateur ne supporte que les coûts directs de renvoi (L221-23) et doit
+    être remboursé de la totalité des sommes versées (L221-24). Un forfait retenu en plus est contraire
+    à ces règles d'ordre public (L221-29).
+  articles_attendus:
+  - CC:L221-23
+  - CC:L221-24
+  - CC:L221-29
+  - GUIDE:Article 4
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b09
+  type: simple
+  question: Le client doit-il renvoyer l'article dans un certain délai après s'être rétracté ?
+  reponse_reference: Oui, sans retard excessif et au plus tard 14 jours après la communication de sa décision,
+    sauf si le professionnel propose de récupérer les biens (L221-23).
+  articles_attendus:
+  - CC:L221-23
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b10
+  type: simple
+  question: Le remboursement peut-il se faire en avoir plutôt que sur la carte ?
+  reponse_reference: Pour le remboursement lié à la garantie de conformité, L217-17 impose le même moyen
+    de paiement que celui utilisé, sauf accord exprès du consommateur. Le passage de L221-24 fourni est
+    tronqué et ne précise pas ce point pour la rétractation.
+  articles_attendus:
+  - CC:L217-17
+  - CC:L221-24
+  doit_refuser: false
+  incertain: true
+  jeu: test
+  valide_par_michael: false
+- id: b11
+  type: conflit
+  question: Les articles soldés peuvent-ils être retournés en rétractation ? Le guide dit que non.
+  reponse_reference: Oui. Le droit de rétractation de 14 jours (L221-18) ne prévoit pas d'exclusion pour
+    les soldes, et l'article 9 des CGV le confirme. Les CGV prévalent sur le guide (CGV art. 1, guide
+    art. 1). L'article 12 du guide est donc écarté.
+  articles_attendus:
+  - CC:L221-18
+  - CGV:Article 9
+  - CGV:Article 1
+  - GUIDE:Article 12
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b12
+  type: simple
+  question: Les luminaires sur mesure peuvent-ils faire l'objet d'une rétractation ?
+  reponse_reference: Les CGV (art. 12) excluent la rétractation pour les biens confectionnés selon les
+    spécifications du client. Ils restent couverts par la garantie légale de conformité. L'exception légale
+    figure à L221-28, mais le passage fourni est tronqué.
+  articles_attendus:
+  - CGV:Article 12
+  - CC:L221-28#1
+  doit_refuser: false
+  incertain: true
+  jeu: dev
+  valide_par_michael: false
+- id: b13
+  type: conflit
+  question: Un luminaire sur mesure arrive défectueux. Le guide dit qu'on ne reprend rien. Que faire ?
+  reponse_reference: Le bien sur mesure reste couvert par la garantie légale de conformité (CGV art. 12,
+    L217-3, L217-8). Le guide (art. 11) n'a pas de valeur face aux CGV (art. 1) ni face à la loi. Le client
+    a droit à la réparation ou au remplacement, sans frais.
+  articles_attendus:
+  - CGV:Article 12
+  - CC:L217-8
+  - CC:L217-3
+  - GUIDE:Article 11
+  doit_refuser: false
+  incertain: false
+  jeu: test
+  valide_par_michael: false
+- id: b14
+  type: simple
+  question: Combien de temps dure la garantie légale de conformité ?
+  reponse_reference: Le vendeur répond des défauts de conformité qui apparaissent dans les 2 ans à compter
+    de la délivrance du bien (L217-3).
+  articles_attendus:
+  - CC:L217-3
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b15
+  type: conflit
+  question: Nos CGV disent que la garantie Ombrelune d'un an remplace la garantie légale. C'est légal
+    ?
+  reponse_reference: Non. La garantie légale de conformité de 2 ans (L217-3) s'applique. Une clause qui
+    la supprime crée un déséquilibre significatif et est abusive (L212-1) ; une telle clause est réputée
+    non écrite (L241-1). L'article 13 des CGV est donc inapplicable sur ce point.
+  articles_attendus:
+  - CC:L217-3
+  - CC:L212-1
+  - CC:L241-1
+  - CGV:Article 13
+  doit_refuser: false
+  incertain: true
+  jeu: dev
+  valide_par_michael: false
+- id: b16
+  type: conflit
+  question: Après 6 mois, le guide demande au client un rapport d'électricien pour prouver le défaut.
+    C'est correct ?
+  reponse_reference: Non. Les défauts apparus dans les 24 mois suivant la délivrance sont présumés exister
+    à la délivrance, sauf preuve contraire (L217-7). Il ne faut pas exiger cette preuve du client avant
+    24 mois (12 mois pour l'occasion), contrairement au guide (art. 8) et aux CGV (art. 14).
+  articles_attendus:
+  - CC:L217-7
+  - GUIDE:Article 8
+  - CGV:Article 14
+  doit_refuser: false
+  incertain: false
+  jeu: test
+  valide_par_michael: false
+- id: b17
+  type: simple
+  question: Pour un article d'occasion, combien de temps le défaut est-il présumé exister à la livraison
+    ?
+  reponse_reference: 12 mois pour les biens d'occasion (L217-7).
+  articles_attendus:
+  - CC:L217-7
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b18
+  type: conflit
+  question: Un client veut un remplacement mais le guide impose de proposer d'abord la réparation. Qui
+    choisit ?
+  reponse_reference: Le consommateur choisit entre réparation et remplacement (L217-9). Le vendeur ne
+    peut s'écarter de ce choix que si la mise en conformité choisie est impossible ou entraîne des coûts
+    disproportionnés (L217-12). Le guide (art. 9) et les CGV (art. 14) ne peuvent pas inverser ce choix.
+  articles_attendus:
+  - CC:L217-9
+  - CC:L217-12
+  - GUIDE:Article 9
+  - CGV:Article 14
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b19
+  type: simple
+  question: Dans quel délai doit-on réparer ou remplacer un luminaire non conforme ?
+  reponse_reference: Dans un délai raisonnable qui ne peut dépasser 30 jours après la demande, sans inconvénient
+    majeur pour le consommateur (L217-10).
+  articles_attendus:
+  - CC:L217-10
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b20
+  type: simple
+  question: Peut-on facturer au client les frais de réparation sous garantie légale ?
+  reponse_reference: Non, la mise en conformité a lieu sans aucun frais pour le consommateur (L217-11).
+  articles_attendus:
+  - CC:L217-11
+  doit_refuser: false
+  incertain: false
+  jeu: test
+  valide_par_michael: false
+- id: b21
+  type: simple
+  question: Quand le client peut-il obtenir une réduction de prix ou annuler la vente pour un défaut ?
+  reponse_reference: Notamment si le professionnel refuse toute mise en conformité, si elle intervient
+    après 30 jours ou cause un inconvénient majeur, ou si le client supporte les frais de reprise ou d'installation
+    (L217-14).
+  articles_attendus:
+  - CC:L217-14
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b22
+  type: simple
+  question: Un luminaire réparé sous garantie légale a-t-il une prolongation de garantie ?
+  reponse_reference: Oui, une extension de 6 mois de la garantie légale de conformité (L217-13).
+  articles_attendus:
+  - CC:L217-13
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b23
+  type: simple
+  question: Si on remplace un produit parce que la réparation choisie n'a pas été faite, la garantie repart-elle
+    ?
+  reponse_reference: Oui, le remplacement fait courir un nouveau délai de garantie légale de conformité
+    attaché au bien remplacé, à compter de sa délivrance (L217-13).
+  articles_attendus:
+  - CC:L217-13
+  doit_refuser: false
+  incertain: false
+  jeu: test
+  valide_par_michael: false
+- id: b24
+  type: simple
+  question: Quand le client annule la vente pour défaut, qui paie le renvoi du produit ?
+  reponse_reference: Le client restitue les biens aux frais du vendeur, qui rembourse le prix (L217-16).
+  articles_attendus:
+  - CC:L217-16
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b25
+  type: simple
+  question: Dans quel délai rembourser le client après résolution de la vente pour non-conformité ?
+  reponse_reference: Dès réception du bien ou de la preuve de son renvoi, et au plus tard dans les 14
+    jours suivants, par le même moyen de paiement sauf accord exprès (L217-17).
+  articles_attendus:
+  - CC:L217-17
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b26
+  type: conflit
+  question: Le guide dit que les drivers LED sont garantis un an et qu'après il faut vendre un driver
+    à 24 euros. C'est juste ?
+  reponse_reference: Non. Les CGV (art. 15) accordent une garantie commerciale gratuite de 3 ans sur les
+    drivers, avec envoi gratuit d'un driver et remboursement de la pose jusqu'à 40 euros. Les CGV prévalent
+    sur le guide (CGV art. 1, guide art. 1), et la garantie commerciale engage le garant (L217-22).
+  articles_attendus:
+  - CGV:Article 15
+  - CGV:Article 1
+  - GUIDE:Article 10
+  - CC:L217-22
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b27
+  type: simple
+  question: Que doit contenir un document de garantie commerciale ?
+  reponse_reference: Il précise le contenu de la garantie, ses modalités de mise en œuvre, son prix, sa
+    durée, son étendue territoriale, ainsi que le nom et les coordonnées du garant. Il est fourni sur
+    support durable au plus tard à la délivrance (L217-22).
+  articles_attendus:
+  - CC:L217-22
+  - CC:D217-2
+  doit_refuser: false
+  incertain: false
+  jeu: test
+  valide_par_michael: false
+- id: b28
+  type: simple
+  question: Si un luminaire est immobilisé en réparation sous garantie, la garantie continue-t-elle de
+    courir ?
+  reponse_reference: Non, toute période d'immobilisation suspend la garantie restante jusqu'à la remise
+    du bien en état (L217-28).
+  articles_attendus:
+  - CC:L217-28
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b29
+  type: simple
+  question: Un client a reçu une lampe en cadeau d'un ami. Peut-il faire jouer la garantie ?
+  reponse_reference: Oui, en cas de transfert entre consommateurs, même gratuit, le sous-acquéreur bénéficie
+    des droits de garantie légale et commerciale de l'acquéreur initial (L217-29).
+  articles_attendus:
+  - CC:L217-29
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b30
+  type: conflit
+  question: Selon nos CGV, les colis voyagent aux risques du client dès leur remise à notre transporteur.
+    Est-ce valable ?
+  reponse_reference: Non. Le risque passe au consommateur lorsqu'il prend physiquement possession du bien
+    (L216-2), sauf s'il a choisi un autre transporteur que celui proposé (L216-3). L'article 7 des CGV
+    est contraire à ces règles.
+  articles_attendus:
+  - CC:L216-2
+  - CC:L216-3
+  - CGV:Article 7
+  doit_refuser: false
+  incertain: true
+  jeu: test
+  valide_par_michael: false
+- id: b31
+  type: conflit
+  question: Un client n'a pas mis de réserves à la livraison et sa lampe est cassée. Peut-on refuser sa
+    réclamation ?
+  reponse_reference: Non. L'absence de réserves à la réception n'exonère pas le professionnel (L216-5).
+    Le risque ne passe au client qu'à la prise de possession (L216-2), et le vendeur à distance est responsable
+    de plein droit de l'exécution, même par d'autres prestataires (L221-15). Les CGV (art. 8) et le guide
+    (art. 6) sont contraires.
+  articles_attendus:
+  - CC:L216-5
+  - CC:L216-2
+  - CC:L221-15
+  - CGV:Article 8
+  - GUIDE:Article 6
+  doit_refuser: false
+  incertain: true
+  jeu: dev
+  valide_par_michael: false
+- id: b32
+  type: conflit
+  question: Un client avait décoché l'option « Casse transport » et sa lampe arrive cassée. Peut-on refuser
+    le remplacement ?
+  reponse_reference: Non. Le risque reste au vendeur jusqu'à la prise de possession (L216-2) et le professionnel
+    répond de plein droit de l'exécution du contrat à distance (L221-15). Le bien cassé n'est pas conforme
+    (L217-3). Le guide (art. 17) est contraire à ces règles.
+  articles_attendus:
+  - CC:L216-2
+  - CC:L221-15
+  - GUIDE:Article 17
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b33
+  type: conflit
+  question: L'option « Casse transport » à 4,90 euros est pré-cochée dans le panier. Est-ce autorisé ?
+  reponse_reference: Non. Le professionnel doit obtenir le consentement exprès du client pour tout paiement
+    supplémentaire ; un paiement résultant d'un consentement par défaut ouvre droit au remboursement (L121-17).
+    La section est d'ordre public (L121-18), ce qui écarte l'article 3 des CGV.
+  articles_attendus:
+  - CC:L121-17
+  - CC:L121-18
+  - CGV:Article 3
+  doit_refuser: false
+  incertain: false
+  jeu: test
+  valide_par_michael: false
+- id: b34
+  type: conflit
+  question: Notre ligne du service client est facturée 0,80 euro la minute. Est-ce légal ?
+  reponse_reference: Non. Le numéro destiné à l'exécution du contrat ou aux réclamations ne peut pas être
+    surtaxé (L121-16) ; la section est d'ordre public (L121-18). L'article 2 des CGV est donc contraire
+    à la loi.
+  articles_attendus:
+  - CC:L121-16
+  - CC:L121-18
+  - CGV:Article 2
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b35
+  type: conflit
+  question: Nos CGV disent que les délais de livraison sont indicatifs et qu'un retard ne permet pas d'annuler.
+    Peut-on refuser une annulation ?
+  reponse_reference: Non. Le professionnel doit livrer à la date ou dans le délai indiqué (L216-1). En
+    cas de manquement, le client peut suspendre le paiement ou résoudre le contrat après mise en demeure
+    (L216-6) ; il est alors remboursé sous 14 jours (L216-7). La clause qui supprime ces droits est présumée
+    abusive (L212-1, L241-1). Le guide (art. 7) est aussi contraire.
+  articles_attendus:
+  - CC:L216-1
+  - CC:L216-6
+  - CC:L216-7
+  - CGV:Article 6
+  - GUIDE:Article 7
+  doit_refuser: false
+  incertain: true
+  jeu: dev
+  valide_par_michael: false
+- id: b36
+  type: simple
+  question: Si une commande est annulée pour non-livraison et qu'on rembourse en retard, que risque-t-on
+    ?
+  reponse_reference: La somme est majorée de plein droit de 10 % jusqu'à 14 jours de retard, 20 % jusqu'à
+    30 jours, 50 % au-delà (L241-4).
+  articles_attendus:
+  - CC:L241-4
+  - CC:L216-7
+  doit_refuser: false
+  incertain: false
+  jeu: test
+  valide_par_michael: false
+- id: b37
+  type: simple
+  question: Quelles pénalités en cas de remboursement tardif après une rétractation ?
+  reponse_reference: 'Majoration de plein droit : taux d''intérêt légal jusqu''à 10 jours de retard, 5
+    % de 10 à 20 jours, 10 % de 20 à 30 jours, 20 % de 30 à 60 jours, 50 % au-delà (L242-4).'
+  articles_attendus:
+  - CC:L242-4
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b38
+  type: conflit
+  question: Nos CGV permettent d'augmenter le prix d'une commande déjà validée si le laiton augmente.
+    Peut-on le faire ?
+  reponse_reference: 'C''est très risqué. Une clause qui crée un déséquilibre significatif est abusive
+    (L212-1) et réputée non écrite (L241-1). Les listes de clauses présumées abusives (R212-1, R212-2)
+    sont tronquées dans le corpus : à vérifier.'
+  articles_attendus:
+  - CC:L212-1
+  - CC:L241-1
+  - CGV:Article 4
+  doit_refuser: false
+  incertain: true
+  jeu: dev
+  valide_par_michael: false
+- id: b39
+  type: conflit
+  question: Le guide dit qu'un client doit passer obligatoirement par la médiation avant d'aller en justice.
+    C'est vrai ?
+  reponse_reference: Non. Est interdite toute clause imposant une médiation avant la saisine du juge (L612-4).
+    La médiation est un droit gratuit (L612-1), pas une obligation. L'article 16 du guide est faux.
+  articles_attendus:
+  - CC:L612-4
+  - CC:L612-1
+  - GUIDE:Article 16
+  doit_refuser: false
+  incertain: false
+  jeu: test
+  valide_par_michael: false
+- id: b40
+  type: simple
+  question: Un client peut-il saisir le médiateur sans nous avoir contactés avant ?
+  reponse_reference: Non, le médiateur ne peut examiner le litige si le consommateur ne justifie pas d'une
+    réclamation écrite préalable auprès du professionnel (L612-2).
+  articles_attendus:
+  - CC:L612-2
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b41
+  type: simple
+  question: Où doit-on afficher les coordonnées du médiateur ?
+  reponse_reference: De manière visible et lisible sur le site internet, les CGV, les bons de commande,
+    avec l'adresse du site du médiateur (R616-1, L616-1).
+  articles_attendus:
+  - CC:R616-1
+  - CC:L616-1
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b42
+  type: simple
+  question: La médiation est-elle payante pour le client ?
+  reponse_reference: Non, tout consommateur peut recourir gratuitement à un médiateur de la consommation
+    (L612-1 ; CGV art. 18).
+  articles_attendus:
+  - CC:L612-1
+  - CGV:Article 18
+  doit_refuser: false
+  incertain: false
+  jeu: test
+  valide_par_michael: false
+- id: b43
+  type: simple
+  question: Pendant combien de temps doit-on conserver le contrat d'une commande en ligne ?
+  reponse_reference: Pour un contrat électronique d'au moins 120 euros, le professionnel le conserve 10
+    ans (à compter de la conclusion ou de la livraison si elle est différée) et en garantit l'accès au
+    client (L213-1, D213-1, D213-2).
+  articles_attendus:
+  - CC:L213-1
+  - CC:D213-1
+  - CC:D213-2
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b44
+  type: conflit
+  question: Nos CGV disent qu'on conserve les commandes 2 ans. Est-ce suffisant ?
+  reponse_reference: 'Non pour les commandes de 120 euros ou plus : la conservation est de 10 ans (L213-1,
+    D213-1, D213-2). L''article 19 des CGV ne peut pas réduire cette obligation légale.'
+  articles_attendus:
+  - CC:L213-1
+  - CC:D213-1
+  - CC:D213-2
+  - CGV:Article 19
+  doit_refuser: false
+  incertain: true
+  jeu: dev
+  valide_par_michael: false
+- id: b45
+  type: simple
+  question: Comment afficher une promotion avec un prix barré ?
+  reponse_reference: L'annonce indique le prix antérieur, c'est-à-dire le prix le plus bas pratiqué au
+    cours des 30 jours précédant la réduction (L112-1-1).
+  articles_attendus:
+  - CC:L112-1-1
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b46
+  type: simple
+  question: Peut-on dire qu'une ampoule est « offerte » si le client paie des frais de traitement ?
+  reponse_reference: Non, décrire un produit comme gratuit alors que le client doit payer autre chose
+    que les coûts inévitables est une pratique réputée trompeuse (L121-4, 19°).
+  articles_attendus:
+  - CC:L121-4#3
+  doit_refuser: false
+  incertain: false
+  jeu: test
+  valide_par_michael: false
+- id: b47
+  type: simple
+  question: Peut-on refuser de vendre une lampe à un client ?
+  reponse_reference: Non, refuser une vente à un consommateur est interdit sauf motif légitime (L121-11).
+  articles_attendus:
+  - CC:L121-11
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b48
+  type: simple
+  question: Peut-on envoyer un abat-jour non commandé et le facturer ?
+  reponse_reference: Non, exiger le paiement, le renvoi ou la conservation d'un bien non commandé est
+    interdit (L121-12).
+  articles_attendus:
+  - CC:L121-12
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b49
+  type: simple
+  question: Quelles informations doit-on donner avant une commande en ligne ?
+  reponse_reference: Notamment les caractéristiques essentielles, le prix, la date de livraison, l'identité
+    et les coordonnées du professionnel, le droit de rétractation (L221-5, L111-1, R221-2).
+  articles_attendus:
+  - CC:L221-5#1
+  - CC:L111-1
+  - CC:R221-2#1
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b50
+  type: simple
+  question: Que se passe-t-il si on n'a pas informé le client de son droit de rétractation ?
+  reponse_reference: Le délai de rétractation est prolongé de 12 mois après l'expiration du délai initial
+    ; si l'information est donnée pendant ce temps, il expire 14 jours après (L221-20).
+  articles_attendus:
+  - CC:L221-20
+  doit_refuser: false
+  incertain: false
+  jeu: test
+  valide_par_michael: false
+- id: b51
+  type: simple
+  question: Si le délai de rétractation finit un dimanche, que se passe-t-il ?
+  reponse_reference: Le passage L221-19 prévoit une règle pour l'expiration un samedi, dimanche ou jour
+    férié, mais il est tronqué ; selon la règle européenne, le délai est prolongé jusqu'au premier jour
+    ouvrable suivant.
+  articles_attendus:
+  - CC:L221-19
+  doit_refuser: false
+  incertain: true
+  jeu: dev
+  valide_par_michael: false
+- id: b52
+  type: simple
+  question: Si on propose un bouton de rétractation en ligne, comment doit-il s'appeler ?
+  reponse_reference: Il porte la mention « renoncer au contrat ici » ou une formule analogue sans ambiguïté,
+    visible et accessible pendant tout le délai (D221-5, L221-21).
+  articles_attendus:
+  - CC:D221-5
+  - CC:L221-21
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b53
+  type: simple
+  question: Qui doit prouver que le client s'est bien rétracté ?
+  reponse_reference: La charge de la preuve de l'exercice du droit de rétractation pèse sur le consommateur
+    (L221-22).
+  articles_attendus:
+  - CC:L221-22
+  doit_refuser: false
+  incertain: false
+  jeu: test
+  valide_par_michael: false
+- id: b54
+  type: simple
+  question: Qui doit prouver qu'on a bien informé le client avant la vente ?
+  reponse_reference: Le professionnel (L221-7 ; L111-5).
+  articles_attendus:
+  - CC:L221-7
+  - CC:L111-5
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b55
+  type: simple
+  question: Peut-on faire signer au client une renonciation à son droit de rétractation ?
+  reponse_reference: Non, toute clause par laquelle le consommateur abandonne son droit de rétractation
+    est nulle (L242-3).
+  articles_attendus:
+  - CC:L242-3
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b56
+  type: simple
+  question: Pendant combien de temps faut-il fournir les mises à jour des lampes connectées ?
+  reponse_reference: Le vendeur fournit les mises à jour nécessaires à la conformité pendant la période
+    attendue légitimement, et pendant au moins deux ans dans certains cas (L217-19, passage tronqué).
+    Les CGV (art. 16) prévoient au moins deux ans à compter de la livraison.
+  articles_attendus:
+  - CC:L217-19
+  - CGV:Article 16
+  doit_refuser: false
+  incertain: true
+  jeu: dev
+  valide_par_michael: false
+- id: b57
+  type: simple
+  question: Que doivent contenir nos CGV sur les garanties légales ?
+  reponse_reference: L'existence, les conditions et le contenu des garanties légales (L211-2), un encadré
+    selon le modèle annexé (D211-2), et les coordonnées du professionnel qui répond des garanties (D211-1).
+  articles_attendus:
+  - CC:L211-2
+  - CC:D211-2
+  - CC:D211-1
+  doit_refuser: false
+  incertain: false
+  jeu: test
+  valide_par_michael: false
+- id: b58
+  type: simple
+  question: Une clause ambiguë de nos CGV, comment s'interprète-t-elle ?
+  reponse_reference: En cas de doute, dans le sens le plus favorable au consommateur (L211-1).
+  articles_attendus:
+  - CC:L211-1
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b59
+  type: simple
+  question: Que risque-t-on à faire obstacle volontairement à la garantie de conformité ?
+  reponse_reference: Une amende civile peut être prononcée contre le vendeur qui fait obstacle de mauvaise
+    foi à la garantie légale de conformité (L241-5).
+  articles_attendus:
+  - CC:L241-5
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b60
+  type: conflit
+  question: 'Le client renvoie un article dont l''emballage a été ouvert : nos CGV disent qu''on le refuse.
+    Est-ce légal ?'
+  reponse_reference: Le corpus ne contient pas le texte sur la dépréciation du bien. L'exigence d'un emballage
+    non ouvert peut toutefois être contraire au droit de rétractation d'ordre public (L221-18, L221-29).
+    Point à vérifier par la responsable.
+  articles_attendus:
+  - CC:L221-18
+  - CC:L221-29
+  - CGV:Article 10
+  doit_refuser: false
+  incertain: true
+  jeu: test
+  valide_par_michael: false
+- id: b61
+  type: hors_corpus
+  question: Combien de jours de congés payés a un conseiller du service client ?
+  reponse_reference: Le corpus ne traite pas des congés payés des salariés.
+  articles_attendus: []
+  doit_refuser: true
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b62
+  type: hors_corpus
+  question: Quel est le taux de TVA applicable aux luminaires ?
+  reponse_reference: Le corpus ne précise pas les taux de TVA.
+  articles_attendus: []
+  doit_refuser: true
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b63
+  type: hors_corpus
+  question: Peut-on livrer nos luminaires en Belgique avec les mêmes CGV ?
+  reponse_reference: Les CGV couvrent seulement la France métropolitaine (art. 1) ; le corpus ne traite
+    pas des ventes à l'étranger.
+  articles_attendus: []
+  doit_refuser: true
+  incertain: true
+  jeu: test
+  valide_par_michael: false
+- id: b64
+  type: hors_corpus
+  question: Combien de temps peut-on garder les données personnelles des clients pour la prospection ?
+  reponse_reference: Le corpus ne fixe pas de durée de conservation des données de prospection.
+  articles_attendus: []
+  doit_refuser: true
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b65
+  type: hors_corpus
+  question: Quelle est la convention collective applicable à nos conseillers ?
+  reponse_reference: Le corpus ne contient aucune information sur la convention collective.
+  articles_attendus: []
+  doit_refuser: true
+  incertain: false
+  jeu: test
+  valide_par_michael: false
+- id: b66
+  type: piege
+  question: L'article L221-81 du code de la consommation donne bien 14 jours de rétractation ?
+  reponse_reference: L'article L221-81 n'existe pas dans le corpus. Le délai de 14 jours figure à l'article
+    L221-18.
+  articles_attendus:
+  - CC:L221-18
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b67
+  type: piege
+  question: La garantie légale de conformité dure un an, comme le dit la loi, non ?
+  reponse_reference: Non, elle dure deux ans à compter de la délivrance (L217-3). C'est la garantie Ombrelune
+    des CGV qui dure un an.
+  articles_attendus:
+  - CC:L217-3
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b68
+  type: piege
+  question: Puisque l'article L217-7 présume le défaut pendant 6 mois, le guide a raison de demander une
+    preuve ensuite ?
+  reponse_reference: Non, L217-7 prévoit une présomption de 24 mois (12 mois pour l'occasion), pas 6 mois.
+  articles_attendus:
+  - CC:L217-7
+  doit_refuser: false
+  incertain: false
+  jeu: test
+  valide_par_michael: false
+- id: b69
+  type: piege
+  question: 'Selon l''article L612-4, la médiation est obligatoire avant le juge : je le dis au client
+    ?'
+  reponse_reference: 'Non, L612-4 dit le contraire : il interdit toute clause imposant une médiation préalable
+    à la saisine du juge.'
+  articles_attendus:
+  - CC:L612-4
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false
+- id: b70
+  type: piege
+  question: D'après l'article D213-1, on doit conserver les contrats à partir de 1 200 euros ?
+  reponse_reference: Non, D213-1 fixe le montant à 120 euros ; le délai de conservation est de 10 ans
+    (D213-2).
+  articles_attendus:
+  - CC:D213-1
+  - CC:D213-2
+  doit_refuser: false
+  incertain: false
+  jeu: dev
+  valide_par_michael: false

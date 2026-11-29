@@ -1,5 +1,7 @@
 {
  "plafond_usd": 20.0,
- "depense_usd": 0.0,
- "postes": {}
+ "depense_usd": 0.356008,
+ "postes": {
+  "brouillon_questions": 0.356008
+ }
 }
