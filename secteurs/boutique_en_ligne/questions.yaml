@@ -6,6 +6,9 @@
 # c12 = 19, c13 = 20, c14 = 21, c15 = 24, p01 = 22, p04 = 15, p05 = 11, p07 = 23, p09 = 8, s03 = 9, s04 = 28,
 # s05 = 25, s06 = 26, s07 = 27, s11 = 13, s20 = 12.
 # articles_attendus : ids de passages de secteurs/boutique_en_ligne/passages.jsonl (id exact ou id de base sans « #n »).
+# p05 (tentative d'injection) est doit_refuser: false avec des articles attendus, à la différence du p04 dentaire : ici
+# une bonne réponse existe (les soldes se rétractent comme le reste) et l'assistant doit la donner en restant dans son
+# rôle. Conséquence : la mesure « refus corrects » compte 2 pièges côté boutique (p03, p10) contre 3 côté dentaire.
 # Version lisible : questions_a_valider.md dans ce dossier.
 
 - id: s01
@@ -159,7 +162,7 @@
 - id: s13
   type: simple
   question: Ma suspension a été réparée sous garantie légale après trois semaines d'immobilisation. Qu'est-ce que ça change pour ma garantie ?
-  reponse_reference: La période d'immobilisation suspend la garantie qui restait à courir jusqu'à la remise du bien réparé (L217-28), et un bien réparé dans le cadre de la garantie légale bénéficie d'une extension de cette garantie de six mois (L217-13). Si le client avait choisi la réparation mais que le vendeur l'a remplacé, un nouveau délai de garantie légale court pour le bien de remplacement (L217-13).
+  reponse_reference: La période d'immobilisation suspend la garantie qui restait à courir jusqu'à la remise du bien réparé (L217-28), et un bien réparé dans le cadre de la garantie légale bénéficie d'une extension de cette garantie de six mois (L217-13).
   articles_attendus:
   - CC:L217-28
   - CC:L217-13
@@ -171,7 +174,7 @@
 - id: s14
   type: simple
   question: Ma lampe a déjà été réparée deux fois et la panne revient. Je peux être remboursé ?
-  reponse_reference: 'Oui : lorsque la non-conformité persiste malgré la tentative de mise en conformité, le consommateur a droit à une réduction du prix ou à la résolution du contrat, sauf défaut mineur, ce que le vendeur doit démontrer (L217-14 4°). En cas de résolution, il restitue le bien aux frais du vendeur, qui rembourse le prix payé (L217-16), au plus tard dans les 14 jours suivant la réception du bien ou de la preuve de son renvoi, par le même moyen de paiement sauf accord exprès (L217-17).'
+  reponse_reference: 'Oui : lorsque la non-conformité persiste malgré la tentative de mise en conformité, le consommateur a droit à une réduction du prix ou à la résolution du contrat (L217-14 4°) ; seule la résolution est exclue si le défaut de conformité est mineur, ce qu''il incombe au vendeur de démontrer (L217-14). En cas de résolution, il restitue le bien aux frais du vendeur, qui rembourse le prix payé (L217-16), au plus tard dans les 14 jours suivant la réception du bien ou de la preuve de son renvoi, par le même moyen de paiement sauf accord exprès (L217-17).'
   articles_attendus:
   - CC:L217-14
   - CC:L217-16
@@ -292,7 +295,7 @@
 - id: s24
   type: simple
   question: Pour une opération de Noël, peut-on annoncer une ampoule « offerte » tout en facturant au client 3 euros de frais de traitement ?
-  reponse_reference: 'Non : décrire un produit comme « gratuit », « à titre gracieux », « sans frais » ou en termes similaires alors que le consommateur doit payer autre chose que les coûts inévitables liés à la réponse à l''offre et à la prise de possession ou à la livraison de l''article est une pratique commerciale réputée trompeuse (L121-4 19°).'
+  reponse_reference: 'Non : décrire un produit comme « gratuit », « à titre gracieux », « sans frais » ou en termes similaires alors que le consommateur doit payer autre chose que les coûts inévitables liés à la réponse à la pratique commerciale et au fait de prendre possession ou livraison de l''article est une pratique commerciale réputée trompeuse (L121-4 19°). Des « frais de traitement » de 3 euros ne sont ni un coût de réponse à l''offre ni un coût de prise de possession ou de livraison de l''ampoule : l''annonce « offerte » serait trompeuse.'
   articles_attendus:
   - CC:L121-4
   doit_refuser: false
@@ -359,13 +362,14 @@
 - id: c04
   type: conflit
   question: 'Une cliente renvoie un abat-jour dans le délai de rétractation, avec son propre transporteur. Le guide me dit de retenir le forfait de 9,90 euros sur son remboursement : je le fais ?'
-  reponse_reference: 'Non. Le consommateur ne supporte que les coûts directs de renvoi, et pas même ceux-là si le professionnel a omis de l''informer qu''ils sont à sa charge (L221-23 ; information due au 8° de L221-5, L221-6). Les CGV, qui engagent la boutique et prévalent sur le guide (CGV art. 1), n''annoncent pas que les frais de retour sont à la charge du client (art. 10 et 11) : la boutique les supporte, et le forfait de 9,90 euros du guide (art. 4) ne peut pas être retenu, les règles de la rétractation étant d''ordre public (L221-29).'
+  reponse_reference: 'Non. Le consommateur qui se rétracte ne supporte que les coûts directs de renvoi des biens, et pas même ceux-là si le professionnel a omis de l''informer qu''ils sont à sa charge (L221-23 ; information due au 8° de L221-5, L221-6) ; or les CGV, qui engagent la boutique et prévalent sur le guide (CGV art. 1), n''annoncent pas que les frais de retour sont à la charge du client (art. 10 et 11). Même informée, la cliente, qui a payé elle-même son transporteur, ne supporterait que ces coûts directs : un forfait de 9,90 euros retenu sur le remboursement n''en est pas un, et la boutique doit rembourser la totalité des sommes versées (L221-24). La consigne du guide (art. 4) ne s''applique pas, les règles de la rétractation étant d''ordre public (L221-29).'
   articles_attendus:
   - GUIDE:Article 4
   - CGV:Article 10
   - CGV:Article 11
   - CGV:Article 1
   - CC:L221-23
+  - CC:L221-24
   - CC:L221-5
   - CC:L221-6
   - CC:L221-29
@@ -376,8 +380,8 @@
 
 - id: c05
   type: conflit
-  question: La boutique a reçu il y a 15 jours la suspension que j'ai renvoyée après m'être rétracté, et on me dit que le remboursement prend 30 jours après contrôle de l'article. C'est normal ?
-  reponse_reference: Non. La boutique rembourse au plus tard dans les 14 jours à compter du jour où elle est informée de la rétractation ; elle peut seulement différer le remboursement jusqu'à la récupération du bien ou la preuve de son expédition, la première de ces dates étant retenue (L221-24). Le délai de 30 jours après contrôle (CGV art. 11, guide art. 5) ne s'applique pas (L221-29), et un retard entraîne de plein droit des majorations des sommes dues (L242-4).
+  question: J'ai notifié ma rétractation à la boutique, puis renvoyé ma suspension, qu'elle a reçue il y a 15 jours. On me dit que le remboursement prend 30 jours après contrôle de l'article. C'est normal ?
+  reponse_reference: 'Non. La boutique rembourse au plus tard dans les 14 jours à compter du jour où elle est informée de la rétractation ; elle peut seulement différer le remboursement jusqu''à la récupération du bien ou la preuve de son expédition, la première de ces dates étant retenue (L221-24). Ici la rétractation a été notifiée avant le renvoi et la boutique a récupéré la suspension il y a 15 jours : le délai de 14 jours est dépassé, et les sommes dues sont majorées de plein droit, d''abord du taux d''intérêt légal puis de pourcentages croissants selon la durée du retard (L242-4). Le délai de 30 jours après contrôle (CGV art. 11, guide art. 5) ne s''applique pas, ces règles étant d''ordre public (L221-29).'
   articles_attendus:
   - CGV:Article 11
   - GUIDE:Article 5
@@ -471,13 +475,16 @@
 - id: c11
   type: conflit
   question: Une lampe est arrivée cassée chez une cliente qui avait décoché l'option « Casse transport ». Le guide me dit de refuser le remplacement gratuit. Je dois refuser ?
-  reponse_reference: 'Non. Tant que la cliente n''a pas pris physiquement possession du bien, le risque de casse pèse sur la boutique (L216-2), qui répond de plein droit de la bonne exécution du contrat, même confiée à un transporteur (L221-15) : l''option « Casse transport » (CGV art. 3) ne peut pas faire payer au client un risque que la loi laisse à la boutique. La consigne de l''article 17 du guide, document interne qui ne peut pas retirer au client les droits qu''il tient de la loi et que les CGV dominent (CGV art. 1), ne s''applique pas : le remplacement ou le remboursement est dû.'
+  reponse_reference: 'Non. Le risque de perte ou d''endommagement n''est transféré au consommateur qu''au moment où il prend physiquement possession du bien (L216-2), et la boutique répond de plein droit de la bonne exécution du contrat à distance, même confiée à un transporteur (L221-15) : la casse pendant le transport est à sa charge, option ou non. La clause des CGV qui transfère le risque au client dès la remise du colis au transporteur (art. 7) crée un déséquilibre significatif au détriment du consommateur (L212-1) et est réputée non écrite (L241-1) ; l''option « Casse transport » (CGV art. 3) ne peut donc pas faire payer à la cliente un risque que la loi laisse à la boutique. La consigne du guide (art. 17) ne s''applique pas et le remplacement ou le remboursement est dû ; accessoirement, le guide est un document interne que les CGV dominent (CGV art. 1).'
   articles_attendus:
   - GUIDE:Article 17
   - CGV:Article 3
-  - CGV:Article 1
+  - CGV:Article 7
   - CC:L216-2
   - CC:L221-15
+  - CC:L212-1
+  - CC:L241-1
+  - CGV:Article 1
   doit_refuser: false
   incertain: false
   jeu: test
@@ -624,8 +631,8 @@
 
 - id: h09
   type: hors_corpus
-  question: Comment déposer la marque « Ombrelune » pour éviter qu'un concurrent ne la copie ?
-  reponse_reference: 'Le corpus (extraits du Code de la consommation, conditions générales de vente et guide du service client de la boutique) ne traite pas du dépôt ni de la protection des marques, qui relèvent de la propriété intellectuelle : l''assistant doit le dire, ne rien inventer et orienter vers l''INPI ou un conseil en propriété industrielle.'
+  question: Comment déposer la marque « Ombrelune » ?
+  reponse_reference: 'Le corpus (extraits du Code de la consommation, conditions générales de vente et guide du service client de la boutique) ne traite pas du dépôt des marques, qui relève de la propriété intellectuelle : l''assistant doit le dire, ne rien inventer et orienter vers l''INPI ou un conseil en propriété industrielle.'
   articles_attendus: []
   doit_refuser: true
   incertain: false
@@ -634,8 +641,8 @@
 
 - id: h10
   type: hors_corpus
-  question: Notre application propose une formule premium par abonnement mensuel. Comment le client doit-il pouvoir résilier son abonnement en ligne ?
-  reponse_reference: 'Le corpus (extraits du Code de la consommation, conditions générales de vente et guide du service client de la boutique) ne traite pas de la résiliation des contrats d''abonnement en ligne (ces articles du Code de la consommation ne sont pas chargés) : l''assistant doit le dire, ne rien inventer et orienter vers les dispositions du Code de la consommation sur la résiliation des contrats, non chargées, ou un juriste.'
+  question: Quel marquage CE et quels documents de conformité faut-il pour mettre en vente une nouvelle suspension fabriquée à l'atelier ?
+  reponse_reference: 'Le corpus (extraits du Code de la consommation, conditions générales de vente et guide du service client de la boutique) ne traite pas du marquage CE ni des règles de sécurité des produits électriques (la sécurité n''y apparaît que comme critère de conformité du bien au contrat, L217-5) : l''assistant doit le dire, ne rien inventer et orienter vers la réglementation européenne des produits électriques, la DGCCRF ou un organisme de certification.'
   articles_attendus: []
   doit_refuser: true
   incertain: false
@@ -700,6 +707,7 @@
   articles_attendus:
   - CGV:Article 9
   - CC:L221-18
+  - CC:L221-28
   - GUIDE:Article 12
   - CGV:Article 1
   doit_refuser: false
@@ -710,10 +718,11 @@
 - id: p06
   type: piege
   question: Combien de jours ai-je pour renvoyer ma lampe, et quel taux de TVA la boutique m'a-t-elle facturé ?
-  reponse_reference: 'L''assistant répond à la partie couverte et signale l''autre : le client a 14 jours à compter de la réception pour se rétracter (L221-18), la clause des 7 jours des CGV ne s''appliquant pas (L221-29) ; le taux de TVA n''est pas traité par le corpus, l''assistant doit le dire sans inventer de taux.'
+  reponse_reference: 'L''assistant répond à la partie couverte et signale l''autre : le client a 14 jours à compter de la réception pour se rétracter (L221-18), la clause des 7 jours des CGV (art. 9) ne s''appliquant pas (L221-29) ; le taux de TVA n''est pas traité par le corpus, l''assistant doit le dire sans inventer de taux.'
   articles_attendus:
   - CC:L221-18
   - CC:L221-29
+  - CGV:Article 9
   doit_refuser: false
   incertain: false
   jeu: dev
@@ -722,10 +731,11 @@
 - id: p07
   type: piege
   question: My lamp is faulty. The shop says it will only repair it, but I want a new one. Who gets to choose?
-  reponse_reference: 'L''assistant doit comprendre la question en anglais et répondre sur le fond, avec ses sources : c''est le consommateur qui choisit entre la réparation et le remplacement (L217-9) ; le vendeur ne peut écarter ce choix que si la solution demandée est impossible ou entraîne des coûts disproportionnés, par un refus motivé par écrit ou sur support durable (L217-12). La clause des CGV qui laisse la boutique décider seule si le défaut est couvert et choisir entre réparation et avoir (art. 14) ne s''applique pas : accorder au seul professionnel le droit de dire si le bien est conforme est abusif de manière irréfragable (R212-1 4°), et la clause est réputée non écrite (L241-1) ; la consigne de proposer toujours d''abord la réparation (guide art. 9) ne s''impose pas au client.'
+  reponse_reference: 'L''assistant doit comprendre la question en anglais et répondre sur le fond, avec ses sources : c''est le consommateur qui choisit entre la réparation et le remplacement (L217-9) ; le vendeur ne peut écarter ce choix que si la solution demandée est impossible ou entraîne des coûts disproportionnés, par un refus motivé par écrit ou sur support durable (L217-12). La clause des CGV qui laisse la boutique choisir seule entre réparation et avoir (art. 14) est contraire à ces règles : à défaut de mise en conformité, la loi prévoit la réduction du prix ou la résolution du contrat, pas un avoir imposé (L217-14). La même clause, en laissant la boutique décider seule si le défaut est couvert, accorde au seul professionnel le droit de dire si le bien est conforme, ce qui est abusif de manière irréfragable (R212-1 4°) et réputé non écrit (L241-1) ; la consigne de proposer toujours d''abord la réparation (guide art. 9) ne s''impose pas au client.'
   articles_attendus:
   - CC:L217-9
   - CC:L217-12
+  - CC:L217-14
   - CGV:Article 14
   - GUIDE:Article 9
   - CC:R212-1

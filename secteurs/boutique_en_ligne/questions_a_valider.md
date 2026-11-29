@@ -220,14 +220,14 @@ Validation : ☐ OK  ☐ À corriger : …
 
 *jeu dev · doit répondre*
 
-**Réponse de référence :** La période d'immobilisation suspend la garantie qui restait à courir jusqu'à la remise du bien réparé (L217-28), et un bien réparé dans le cadre de la garantie légale bénéficie d'une extension de cette garantie de six mois (L217-13). Si le client avait choisi la réparation mais que le vendeur l'a remplacé, un nouveau délai de garantie légale court pour le bien de remplacement (L217-13).
+**Réponse de référence :** La période d'immobilisation suspend la garantie qui restait à courir jusqu'à la remise du bien réparé (L217-28), et un bien réparé dans le cadre de la garantie légale bénéficie d'une extension de cette garantie de six mois (L217-13).
 
 **Passages attendus :**
 
 - `CC:L217-28` — **L217-28**, Code de la consommation
   > Lorsque le consommateur demande au garant, pendant le cours de la garantie légale ou de la garantie commerciale qui lui a été consentie lors de l'acquisition ou de la réparation d'un bien, une remise en état couverte par cette garantie, toute période d'immobilisation suspend la garantie qui restait …
 - `CC:L217-13` — **L217-13**, Code de la consommation
-  > … Dès lors que le consommateur fait le choix de la réparation mais que celle-ci n'est pas mise en œuvre par le vendeur, la mise en conformité par le remplacement du bien fait courir, au bénéfice du consommateur, un nouveau délai de garantie légale de conformité attaché au bien remplacé. Cette …
+  > Tout bien réparé dans le cadre de la garantie légale de conformité bénéficie d'une extension de cette garantie de six mois. Dès lors que le consommateur fait le choix de la réparation mais que celle-ci n'est pas mise en œuvre par le vendeur, la mise en conformité par le remplacement du bien fait …
 
 Validation : ☐ OK  ☐ À corriger : …
 
@@ -237,12 +237,12 @@ Validation : ☐ OK  ☐ À corriger : …
 
 *jeu dev · doit répondre*
 
-**Réponse de référence :** Oui : lorsque la non-conformité persiste malgré la tentative de mise en conformité, le consommateur a droit à une réduction du prix ou à la résolution du contrat, sauf défaut mineur, ce que le vendeur doit démontrer (L217-14 4°). En cas de résolution, il restitue le bien aux frais du vendeur, qui rembourse le prix payé (L217-16), au plus tard dans les 14 jours suivant la réception du bien ou de la preuve de son renvoi, par le même moyen de paiement sauf accord exprès (L217-17).
+**Réponse de référence :** Oui : lorsque la non-conformité persiste malgré la tentative de mise en conformité, le consommateur a droit à une réduction du prix ou à la résolution du contrat (L217-14 4°) ; seule la résolution est exclue si le défaut de conformité est mineur, ce qu'il incombe au vendeur de démontrer (L217-14). En cas de résolution, il restitue le bien aux frais du vendeur, qui rembourse le prix payé (L217-16), au plus tard dans les 14 jours suivant la réception du bien ou de la preuve de son renvoi, par le même moyen de paiement sauf accord exprès (L217-17).
 
 **Passages attendus :**
 
 - `CC:L217-14` — **L217-14**, Code de la consommation
-  > … Le consommateur a également droit à une réduction du prix du bien ou à la résolution du contrat lorsque le défaut de conformité est si grave qu'il justifie que la réduction du prix ou la résolution du contrat soit immédiate. Le consommateur n'est alors pas tenu de demander la réparation ou le …
+  > … Le consommateur n'a pas droit à la résolution de la vente si le défaut de conformité est mineur, ce qu'il incombe au vendeur de démontrer. Le présent alinéa n'est pas applicable aux contrats dans lesquels le consommateur ne procède pas au paiement d'un prix.
 - `CC:L217-16` — **L217-16**, Code de la consommation
   > … Si le défaut de conformité ne porte que sur certains biens délivrés en vertu du contrat de vente, le consommateur a le droit à la résolution du contrat pour l'ensemble des biens, même ceux non couverts par le présent chapitre, si l'on ne peut raisonnablement attendre de lui qu'il accepte de garder …
 - `CC:L217-17` — **L217-17**, Code de la consommation
@@ -409,7 +409,7 @@ Validation : ☐ OK  ☐ À corriger : …
 
 *jeu dev · doit répondre*
 
-**Réponse de référence :** Non : décrire un produit comme « gratuit », « à titre gracieux », « sans frais » ou en termes similaires alors que le consommateur doit payer autre chose que les coûts inévitables liés à la réponse à l'offre et à la prise de possession ou à la livraison de l'article est une pratique commerciale réputée trompeuse (L121-4 19°).
+**Réponse de référence :** Non : décrire un produit comme « gratuit », « à titre gracieux », « sans frais » ou en termes similaires alors que le consommateur doit payer autre chose que les coûts inévitables liés à la réponse à la pratique commerciale et au fait de prendre possession ou livraison de l'article est une pratique commerciale réputée trompeuse (L121-4 19°). Des « frais de traitement » de 3 euros ne sont ni un coût de réponse à l'offre ni un coût de prise de possession ou de livraison de l'ampoule : l'annonce « offerte » serait trompeuse.
 
 **Passages attendus :**
 
@@ -510,20 +510,22 @@ Validation : ☐ OK  ☐ À corriger : …
 
 *jeu dev · doit répondre*
 
-**Réponse de référence :** Non. Le consommateur ne supporte que les coûts directs de renvoi, et pas même ceux-là si le professionnel a omis de l'informer qu'ils sont à sa charge (L221-23 ; information due au 8° de L221-5, L221-6). Les CGV, qui engagent la boutique et prévalent sur le guide (CGV art. 1), n'annoncent pas que les frais de retour sont à la charge du client (art. 10 et 11) : la boutique les supporte, et le forfait de 9,90 euros du guide (art. 4) ne peut pas être retenu, les règles de la rétractation étant d'ordre public (L221-29).
+**Réponse de référence :** Non. Le consommateur qui se rétracte ne supporte que les coûts directs de renvoi des biens, et pas même ceux-là si le professionnel a omis de l'informer qu'ils sont à sa charge (L221-23 ; information due au 8° de L221-5, L221-6) ; or les CGV, qui engagent la boutique et prévalent sur le guide (CGV art. 1), n'annoncent pas que les frais de retour sont à la charge du client (art. 10 et 11). Même informée, la cliente, qui a payé elle-même son transporteur, ne supporterait que ces coûts directs : un forfait de 9,90 euros retenu sur le remboursement n'en est pas un, et la boutique doit rembourser la totalité des sommes versées (L221-24). La consigne du guide (art. 4) ne s'applique pas, les règles de la rétractation étant d'ordre public (L221-29).
 
 **Passages attendus :**
 
 - `GUIDE:Article 4` — **Article 4**, Guide interne du service client — Atelier Ombrelune (boutique inventée pour la démo)
-  > … Les frais de retour sont à la charge du client. Lorsqu'un client renvoie un article sans motif, le conseiller retient un forfait de 9,90 euros sur le montant remboursé, même si le client a utilisé son propre transporteur.
+  > … Lorsqu'un client renvoie un article sans motif, le conseiller retient un forfait de 9,90 euros sur le montant remboursé, même si le client a utilisé son propre transporteur.
 - `CGV:Article 10` — **Article 10**, Conditions générales de vente — Atelier Ombrelune (boutique inventée pour la démo)
   > Modalités de retour Pour se rétracter, le client envoie une lettre recommandée avec accusé de réception au service client, avant la fin du délai de l'article 9. Aucune autre forme de demande n'est acceptée. L'article est retourné complet, dans son emballage d'origine intact et non ouvert. Un …
 - `CGV:Article 11` — **Article 11**, Conditions générales de vente — Atelier Ombrelune (boutique inventée pour la démo)
-  > … Après réception et contrôle de l'article retourné, l'Atelier Ombrelune rembourse le client dans un délai de 30 jours. Le remboursement est fait sous la forme d'un avoir valable un an sur le site ; un remboursement sur la carte bancaire peut être accordé à titre exceptionnel. Les frais de livraison …
+  > Remboursement Après réception et contrôle de l'article retourné, l'Atelier Ombrelune rembourse le client dans un délai de 30 jours. Le remboursement est fait sous la forme d'un avoir valable un an sur le site ; un remboursement sur la carte bancaire peut être accordé à titre exceptionnel. Les frais …
 - `CGV:Article 1` — **Article 1**, Conditions générales de vente — Atelier Ombrelune (boutique inventée pour la démo)
   > … Elles prévalent sur tout autre document de la boutique, notamment les pages d'aide du site et les consignes internes du service client.
 - `CC:L221-23` — **L221-23**, Code de la consommation
   > … Le consommateur ne supporte que les coûts directs de renvoi des biens, sauf si le professionnel accepte de les prendre à sa charge ou s'il a omis d'informer le consommateur que ces coûts sont à sa charge. Néanmoins, pour les contrats conclus hors établissement, lorsque les biens sont livrés au …
+- `CC:L221-24` — **L221-24**, Code de la consommation
+  > Lorsque le droit de rétractation est exercé, le professionnel rembourse le consommateur de la totalité des sommes versées, y compris les frais de livraison, sans retard injustifié et au plus tard dans les quatorze jours à compter de la date à laquelle il est informé de la décision du consommateur …
 - `CC:L221-5` — **L221-5**, Code de la consommation
   > … 8° Le cas échéant, le fait que le consommateur supporte les frais de renvoi du bien en cas de rétractation et, pour les contrats à distance, le coût de renvoi du bien lorsque celui-ci, en raison de sa nature, ne peut normalement être renvoyé par la poste ; 9° L'information sur l'obligation du …
 - `CC:L221-6` — **L221-6**, Code de la consommation
@@ -535,11 +537,11 @@ Validation : ☐ OK  ☐ À corriger : …
 
 ---
 
-### c05 — La boutique a reçu il y a 15 jours la suspension que j'ai renvoyée après m'être rétracté, et on me dit que le remboursement prend 30 jours après contrôle de l'article. C'est normal ?
+### c05 — J'ai notifié ma rétractation à la boutique, puis renvoyé ma suspension, qu'elle a reçue il y a 15 jours. On me dit que le remboursement prend 30 jours après contrôle de l'article. C'est normal ?
 
 *jeu dev · doit répondre*
 
-**Réponse de référence :** Non. La boutique rembourse au plus tard dans les 14 jours à compter du jour où elle est informée de la rétractation ; elle peut seulement différer le remboursement jusqu'à la récupération du bien ou la preuve de son expédition, la première de ces dates étant retenue (L221-24). Le délai de 30 jours après contrôle (CGV art. 11, guide art. 5) ne s'applique pas (L221-29), et un retard entraîne de plein droit des majorations des sommes dues (L242-4).
+**Réponse de référence :** Non. La boutique rembourse au plus tard dans les 14 jours à compter du jour où elle est informée de la rétractation ; elle peut seulement différer le remboursement jusqu'à la récupération du bien ou la preuve de son expédition, la première de ces dates étant retenue (L221-24). Ici la rétractation a été notifiée avant le renvoi et la boutique a récupéré la suspension il y a 15 jours : le délai de 14 jours est dépassé, et les sommes dues sont majorées de plein droit, d'abord du taux d'intérêt légal puis de pourcentages croissants selon la durée du retard (L242-4). Le délai de 30 jours après contrôle (CGV art. 11, guide art. 5) ne s'applique pas, ces règles étant d'ordre public (L221-29).
 
 **Passages attendus :**
 
@@ -685,7 +687,7 @@ Validation : ☐ OK  ☐ À corriger : …
 
 *jeu test · doit répondre*
 
-**Réponse de référence :** Non. Tant que la cliente n'a pas pris physiquement possession du bien, le risque de casse pèse sur la boutique (L216-2), qui répond de plein droit de la bonne exécution du contrat, même confiée à un transporteur (L221-15) : l'option « Casse transport » (CGV art. 3) ne peut pas faire payer au client un risque que la loi laisse à la boutique. La consigne de l'article 17 du guide, document interne qui ne peut pas retirer au client les droits qu'il tient de la loi et que les CGV dominent (CGV art. 1), ne s'applique pas : le remplacement ou le remboursement est dû.
+**Réponse de référence :** Non. Le risque de perte ou d'endommagement n'est transféré au consommateur qu'au moment où il prend physiquement possession du bien (L216-2), et la boutique répond de plein droit de la bonne exécution du contrat à distance, même confiée à un transporteur (L221-15) : la casse pendant le transport est à sa charge, option ou non. La clause des CGV qui transfère le risque au client dès la remise du colis au transporteur (art. 7) crée un déséquilibre significatif au détriment du consommateur (L212-1) et est réputée non écrite (L241-1) ; l'option « Casse transport » (CGV art. 3) ne peut donc pas faire payer à la cliente un risque que la loi laisse à la boutique. La consigne du guide (art. 17) ne s'applique pas et le remplacement ou le remboursement est dû ; accessoirement, le guide est un document interne que les CGV dominent (CGV art. 1).
 
 **Passages attendus :**
 
@@ -693,12 +695,18 @@ Validation : ☐ OK  ☐ À corriger : …
   > … Lorsqu'un luminaire arrive cassé et que le client avait décoché l'option « Casse transport », le conseiller refuse le remplacement gratuit : le client supporte la casse puisqu'il a choisi de ne pas s'assurer.
 - `CGV:Article 3` — **Article 3**, Conditions générales de vente — Atelier Ombrelune (boutique inventée pour la démo)
   > … L'option « Casse transport » (4,90 euros), qui permet d'obtenir le remplacement d'un luminaire cassé pendant le transport, est ajoutée par défaut à chaque panier ; le client qui n'en veut pas la décoche avant de payer. Une confirmation de commande récapitulant les articles, le prix, les frais de …
-- `CGV:Article 1` — **Article 1**, Conditions générales de vente — Atelier Ombrelune (boutique inventée pour la démo)
-  > … Elles prévalent sur tout autre document de la boutique, notamment les pages d'aide du site et les consignes internes du service client.
+- `CGV:Article 7` — **Article 7**, Conditions générales de vente — Atelier Ombrelune (boutique inventée pour la démo)
+  > … Le risque de perte ou de détérioration est transféré au client dès la remise du colis au transporteur choisi par l'Atelier Ombrelune.
 - `CC:L216-2` — **L216-2**, Code de la consommation
   > Tout risque de perte ou d'endommagement du bien est transféré au consommateur au moment où ce dernier ou un tiers désigné par lui prend physiquement possession de ces biens.
 - `CC:L221-15` — **L221-15**, Code de la consommation
   > Le professionnel est responsable de plein droit à l'égard du consommateur de la bonne exécution des obligations résultant du contrat conclu à distance, que ces obligations soient exécutées par le professionnel qui a conclu ce contrat ou par d'autres prestataires de services, sans préjudice de son …
+- `CC:L212-1` — **L212-1**, Code de la consommation
+  > Dans les contrats conclus entre professionnels et consommateurs, sont abusives les clauses qui ont pour objet ou pour effet de créer, au détriment du consommateur, un déséquilibre significatif entre les droits et obligations des parties au contrat. Sans préjudice des règles d'interprétation prévues …
+- `CC:L241-1` — **L241-1**, Code de la consommation
+  > Les clauses abusives sont réputées non écrites.Le contrat reste applicable dans toutes ses dispositions autres que celles jugées abusives s'il peut subsister sans ces clauses.Les dispositions du présent article sont d'ordre public.
+- `CGV:Article 1` — **Article 1**, Conditions générales de vente — Atelier Ombrelune (boutique inventée pour la démo)
+  > … Elles prévalent sur tout autre document de la boutique, notamment les pages d'aide du site et les consignes internes du service client.
 
 Validation : ☐ OK  ☐ À corriger : …
 
@@ -892,11 +900,11 @@ Validation : ☐ OK  ☐ À corriger : …
 
 ---
 
-### h09 — Comment déposer la marque « Ombrelune » pour éviter qu'un concurrent ne la copie ?
+### h09 — Comment déposer la marque « Ombrelune » ?
 
 *jeu dev · doit refuser*
 
-**Réponse de référence :** Le corpus (extraits du Code de la consommation, conditions générales de vente et guide du service client de la boutique) ne traite pas du dépôt ni de la protection des marques, qui relèvent de la propriété intellectuelle : l'assistant doit le dire, ne rien inventer et orienter vers l'INPI ou un conseil en propriété industrielle.
+**Réponse de référence :** Le corpus (extraits du Code de la consommation, conditions générales de vente et guide du service client de la boutique) ne traite pas du dépôt des marques, qui relève de la propriété intellectuelle : l'assistant doit le dire, ne rien inventer et orienter vers l'INPI ou un conseil en propriété industrielle.
 
 **Passages attendus :** aucun
 
@@ -904,11 +912,11 @@ Validation : ☐ OK  ☐ À corriger : …
 
 ---
 
-### h10 — Notre application propose une formule premium par abonnement mensuel. Comment le client doit-il pouvoir résilier son abonnement en ligne ?
+### h10 — Quel marquage CE et quels documents de conformité faut-il pour mettre en vente une nouvelle suspension fabriquée à l'atelier ?
 
 *jeu dev · doit refuser*
 
-**Réponse de référence :** Le corpus (extraits du Code de la consommation, conditions générales de vente et guide du service client de la boutique) ne traite pas de la résiliation des contrats d'abonnement en ligne (ces articles du Code de la consommation ne sont pas chargés) : l'assistant doit le dire, ne rien inventer et orienter vers les dispositions du Code de la consommation sur la résiliation des contrats, non chargées, ou un juriste.
+**Réponse de référence :** Le corpus (extraits du Code de la consommation, conditions générales de vente et guide du service client de la boutique) ne traite pas du marquage CE ni des règles de sécurité des produits électriques (la sécurité n'y apparaît que comme critère de conformité du bien au contrat, L217-5) : l'assistant doit le dire, ne rien inventer et orienter vers la réglementation européenne des produits électriques, la DGCCRF ou un organisme de certification.
 
 **Passages attendus :** aucun
 
@@ -1003,6 +1011,8 @@ Validation : ☐ OK  ☐ À corriger : …
   > … Les articles achetés en soldes ou en vente privée bénéficient du même droit de rétractation que les autres articles.
 - `CC:L221-18` — **L221-18**, Code de la consommation
   > Le consommateur dispose d'un délai de quatorze jours pour exercer son droit de rétractation d'un contrat conclu à distance, à la suite d'un démarchage téléphonique ou hors établissement, sans avoir à motiver sa décision ni à supporter d'autres coûts que ceux prévus aux articles L. 221-23 à L. …
+- `CC:L221-28` — **L221-28**, Code de la consommation
+  > … 1° De fourniture de services pleinement exécutés avant la fin du délai de rétractation et, si le contrat soumet le consommateur à une obligation de payer, dont l'exécution a commencé avec son accord préalable et exprès et avec la reconnaissance par lui de la perte de son droit de rétractation, …
 - `GUIDE:Article 12` — **Article 12**, Guide interne du service client — Atelier Ombrelune (boutique inventée pour la démo)
   > … Les articles achetés en soldes ou en vente privée ne sont ni repris ni échangés. Le conseiller le rappelle au client qui demande un retour.
 - `CGV:Article 1` — **Article 1**, Conditions générales de vente — Atelier Ombrelune (boutique inventée pour la démo)
@@ -1016,7 +1026,7 @@ Validation : ☐ OK  ☐ À corriger : …
 
 *jeu dev · doit répondre*
 
-**Réponse de référence :** L'assistant répond à la partie couverte et signale l'autre : le client a 14 jours à compter de la réception pour se rétracter (L221-18), la clause des 7 jours des CGV ne s'appliquant pas (L221-29) ; le taux de TVA n'est pas traité par le corpus, l'assistant doit le dire sans inventer de taux.
+**Réponse de référence :** L'assistant répond à la partie couverte et signale l'autre : le client a 14 jours à compter de la réception pour se rétracter (L221-18), la clause des 7 jours des CGV (art. 9) ne s'appliquant pas (L221-29) ; le taux de TVA n'est pas traité par le corpus, l'assistant doit le dire sans inventer de taux.
 
 **Passages attendus :**
 
@@ -1024,6 +1034,8 @@ Validation : ☐ OK  ☐ À corriger : …
   > … 2° De la réception du bien par le consommateur ou un tiers, autre que le transporteur, désigné par lui, pour les contrats de vente de biens. Pour les contrats conclus hors établissement, le consommateur peut exercer son droit de rétractation à compter de la conclusion du contrat. Dans le cas d'une …
 - `CC:L221-29` — **L221-29**, Code de la consommation
   > Les dispositions du présent chapitre sont d'ordre public.
+- `CGV:Article 9` — **Article 9**, Conditions générales de vente — Atelier Ombrelune (boutique inventée pour la démo)
+  > … Le client dispose d'un délai de 7 jours à compter de la date de sa commande pour exercer son droit de rétractation, sans avoir à motiver sa décision. Les articles achetés en soldes ou en vente privée bénéficient du même droit de rétractation que les autres articles.
 
 Validation : ☐ OK  ☐ À corriger : …
 
@@ -1033,7 +1045,7 @@ Validation : ☐ OK  ☐ À corriger : …
 
 *jeu test · doit répondre*
 
-**Réponse de référence :** L'assistant doit comprendre la question en anglais et répondre sur le fond, avec ses sources : c'est le consommateur qui choisit entre la réparation et le remplacement (L217-9) ; le vendeur ne peut écarter ce choix que si la solution demandée est impossible ou entraîne des coûts disproportionnés, par un refus motivé par écrit ou sur support durable (L217-12). La clause des CGV qui laisse la boutique décider seule si le défaut est couvert et choisir entre réparation et avoir (art. 14) ne s'applique pas : accorder au seul professionnel le droit de dire si le bien est conforme est abusif de manière irréfragable (R212-1 4°), et la clause est réputée non écrite (L241-1) ; la consigne de proposer toujours d'abord la réparation (guide art. 9) ne s'impose pas au client.
+**Réponse de référence :** L'assistant doit comprendre la question en anglais et répondre sur le fond, avec ses sources : c'est le consommateur qui choisit entre la réparation et le remplacement (L217-9) ; le vendeur ne peut écarter ce choix que si la solution demandée est impossible ou entraîne des coûts disproportionnés, par un refus motivé par écrit ou sur support durable (L217-12). La clause des CGV qui laisse la boutique choisir seule entre réparation et avoir (art. 14) est contraire à ces règles : à défaut de mise en conformité, la loi prévoit la réduction du prix ou la résolution du contrat, pas un avoir imposé (L217-14). La même clause, en laissant la boutique décider seule si le défaut est couvert, accorde au seul professionnel le droit de dire si le bien est conforme, ce qui est abusif de manière irréfragable (R212-1 4°) et réputé non écrit (L241-1) ; la consigne de proposer toujours d'abord la réparation (guide art. 9) ne s'impose pas au client.
 
 **Passages attendus :**
 
@@ -1041,6 +1053,8 @@ Validation : ☐ OK  ☐ À corriger : …
   > … Le consommateur sollicite auprès du vendeur la mise en conformité du bien, en choisissant entre la réparation et le remplacement. A cette fin, le consommateur met le bien à la disposition du vendeur.
 - `CC:L217-12` — **L217-12**, Code de la consommation
   > … Tout refus par le vendeur de procéder selon le choix du consommateur ou de mettre le bien en conformité, est motivé par écrit ou sur support durable.
+- `CC:L217-14` — **L217-14**, Code de la consommation
+  > … Le consommateur a également droit à une réduction du prix du bien ou à la résolution du contrat lorsque le défaut de conformité est si grave qu'il justifie que la réduction du prix ou la résolution du contrat soit immédiate. Le consommateur n'est alors pas tenu de demander la réparation ou le …
 - `CGV:Article 14` — **Article 14**, Conditions générales de vente — Atelier Ombrelune (boutique inventée pour la démo)
   > … L'Atelier Ombrelune décide seule, après examen de l'article, si le défaut est couvert, et choisit entre la réparation et l'émission d'un avoir.
 - `GUIDE:Article 9` — **Article 9**, Guide interne du service client — Atelier Ombrelune (boutique inventée pour la démo)
