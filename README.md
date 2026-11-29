@@ -62,7 +62,7 @@ Les questions sont partagées en deux : **53 de réglage** (dev), sur lesquelles
 
 Chaque réponse est notée par un **juge Claude Opus 5.5**, qui reçoit la question, la référence validée, la réponse et, pour chaque citation, le texte cité et la phrase qui s'appuie dessus. Sa consigne rappelle la hiérarchie des normes et lui interdit de la réduire à « le plus favorable l'emporte ».
 
-**Accord entre mon jugement et celui du juge : 10 sur 10** (relecture de 10 réponses tirées au hasard, dont une jugée fausse, `evals/relecture_michael.md`).
+**Accord entre mon jugement et celui du juge : 10 sur 10** (relecture de 10 réponses tirées au hasard, dont une jugée fausse, `secteurs/cabinet_dentaire/relecture_michael.md`).
 
 ## Résultats mesurés
 
@@ -85,7 +85,7 @@ Configuration retenue : recherche hybride mots-clés + sens (Voyage `voyage-4`),
 - **Bon article retrouvé : 76 %.** C'est la recherche, identique quel que soit le modèle. Sur les 21 questions comptées, 5 n'ont pas tous leurs articles attendus dans les passages ; dans 3 de ces 5 cas, la réponse reste juste. Les 2 autres réponses (un arrêt maladie de 3 mois, un complément aux indemnités journalières) sont incomplètes : la règle absente des passages manque aussi à la réponse, elle n'est pas inventée.
 - **Affirmations sans source : 27.** Le détecteur du code est volontairement strict : il signale toute phrase avec un chiffre ou un mot factuel sans citation. À la relecture, une à une, nous n'en avons vu aucune qui ajoute une règle absente des passages : ce sont des conclusions tirées d'une phrase citée juste avant (« Elle doit donc prévenir 48 heures à l'avance »), des réserves (« les passages ne disent rien sur… ») et des calculs sur le cas posé.
 
-**Petits effectifs, à lire avec prudence** : sur les 21 questions test qui ne doivent pas être refusées, une question pèse 4,8 points. La marge de Sonnet sur la réponse correcte est mince (18 sur 21, soit 85,7 % pour un objectif de 85 %) et repose sur un juge, que j'ai contrôlé sur 10 réponses seulement (10 accords sur 10). Erreurs commentées une à une : `evals/RESULTATS.md`.
+**Petits effectifs, à lire avec prudence** : sur les 21 questions test qui ne doivent pas être refusées, une question pèse 4,8 points. La marge de Sonnet sur la réponse correcte est mince (18 sur 21, soit 85,7 % pour un objectif de 85 %) et repose sur un juge, que j'ai contrôlé sur 10 réponses seulement (10 accords sur 10). Erreurs commentées une à une : `secteurs/cabinet_dentaire/RESULTATS.md`.
 
 ### Expérience 1 : comment retrouver le bon article ?
 
@@ -124,7 +124,7 @@ Règle fixée d'avance : le moins cher qui tient tous les objectifs, sinon celui
 - La démo en ligne limite le nombre de questions libres par jour ; ce compteur repart à zéro à chaque réveil du serveur gratuit (voir [Mise en ligne](#mise-en-ligne)). Les 5 exemples sont calculés une fois pour toutes et ne coûtent rien.
 - **Dépense totale de l'évaluation : 8,03 $** sur un budget de 20 $ (assistant Opus 3,02 $, Sonnet 1,13 $, Haiku 0,09 $, juge 3,79 $), plus quelques centimes de Voyage.
 
-Pour refaire les mesures : `uv run python evals/run_recherche.py --jeu dev --essai retenu` (recherche), puis `uv run python evals/run_complet.py passer --config sonnet_low --jeu tous --seuil 0.5636` et `rapport` (payant ; les caches de `evals/.cache/` évitent de repayer). Décisions datées : `evals/DECISIONS.md`.
+Pour refaire les mesures : `uv run python evals/run_recherche.py --jeu dev --essai retenu` (recherche), puis `uv run python evals/run_complet.py passer --config sonnet_low --jeu tous --seuil 0.5636` et `rapport` (payant ; les caches de `evals/.cache/` évitent de repayer). Décisions datées : `secteurs/cabinet_dentaire/DECISIONS.md`.
 
 ## Démarrage rapide
 
@@ -135,7 +135,7 @@ uv sync
 uv run streamlit run app/main.py
 ```
 
-Les textes, l'index et les vecteurs sont dans le dépôt : rien à construire. Les 5 exemples sont servis depuis `data/exemples.json`, sans appel à Claude ni à Voyage. Une question libre appelle Voyage (recherche) et Claude (réponse), environ 2 centimes. Le dépôt contient aussi la configuration Render de la démo en ligne (`render.yaml`).
+Les textes, l'index et les vecteurs sont dans le dépôt : rien à construire. Les 5 exemples sont servis depuis `secteurs/cabinet_dentaire/exemples.json`, sans appel à Claude ni à Voyage. Une question libre appelle Voyage (recherche) et Claude (réponse), environ 2 centimes. Le dépôt contient aussi la configuration Render de la démo en ligne (`render.yaml`).
 
 ### Mise en ligne
 
@@ -197,7 +197,7 @@ Cet assistant donne une **information générale, pas un conseil juridique**. Le
 - **Source : DILA / Légifrance, Licence Ouverte / Open Licence 2.0 (Etalab), https://www.etalab.gouv.fr/licence-ouverte-open-licence/ ; textes redécoupés par article.**
 - Code du travail : export JSON public `SocialGouv/legi-data` (données DILA), dépôt mis à jour le 2026-11-20. Seuls les articles en vigueur des thèmes de `THEMES_CODE_DU_TRAVAIL` sont gardés.
 - Convention collective nationale des cabinets dentaires (IDCC 1619) : dump complet KALI de la DILA du 2026-11-08. Les archives incrémentales ne sont pas appliquées. `SocialGouv/kali-data` ne contient pas les articles de cette convention.
-- Reconstruction : `uv run python scripts/construire_corpus.py` (télécharge dans `data/brut/`, ignoré par git, et écrit `data/passages.jsonl`).
+- Reconstruction : `uv run python scripts/construire_corpus.py` (télécharge dans `data/brut/`, ignoré par git, et écrit `secteurs/cabinet_dentaire/passages.jsonl`).
 - Démo et captures du README : `scripts/capturer_demo.py` (rejoue les 5 exemples, sans appel payant).
 
 ## Licence

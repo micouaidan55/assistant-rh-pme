@@ -1,0 +1,100 @@
+"""Fiche d'un secteur (`secteurs/<nom>/`) : chargement, contrôles, et le dentaire identique à la version 1."""
+
+from pathlib import Path
+
+import pytest
+import yaml
+from pydantic import ValidationError
+
+from assistant_rh.corpus.stockage import lire_passages
+from assistant_rh.secteur import charger_secteur, secteurs_disponibles, verifier_secteur
+
+FIX = Path(__file__).parent / "fixtures"
+
+
+def _fiche(dossier: Path, **changements) -> Path:
+    """Un secteur minimal valide dans `dossier`, avec les champs de `changements` remplacés."""
+    dossier.mkdir(parents=True, exist_ok=True)
+    fiche = {"titre": "Essai · RH", "description": "Un secteur d'essai.",
+             "niveaux": {"loi": "loi", "convention": "convention collective"},
+             "socle": ["CT:L2253-1"], "seuils": {"reclasseur": 0.5}, "exemples": ["Une question ?"],
+             "message_refus": "Je ne sais pas."}
+    fiche.update(changements)
+    (dossier / "secteur.yaml").write_text(yaml.safe_dump(fiche, allow_unicode=True), encoding="utf-8")
+    (dossier / "consigne.md").write_text("Réponds. Sinon {BALISE_REFUS}.\n", encoding="utf-8")
+    (dossier / "juge.md").write_text("Règles de priorité.\n", encoding="utf-8")
+    return dossier
+
+
+def test_charge_le_dentaire():
+    s = charger_secteur("cabinet_dentaire")
+    assert s.nom == "cabinet_dentaire"
+    assert s.seuils == {"reclasseur": 0.5636}
+    assert s.socle[0] == "CT:L2253-1"
+    assert "[REFUS]" in s.consigne and "{" not in s.consigne
+    assert s.passages_jsonl.exists()
+
+
+def test_consigne_identique_a_la_v1():
+    # Texte de CONSIGNE lu dans `git show c47f60b:src/assistant_rh/reponse/consigne.py` : même consigne,
+    # donc mêmes clés de cache pour les réponses déjà payées.
+    assert charger_secteur("cabinet_dentaire").consigne == (FIX / "consigne_v1.txt").read_text(encoding="utf-8")
+
+
+def test_message_refus_identique_a_la_v1():
+    assert charger_secteur("cabinet_dentaire").message_refus == (
+        "Ce point n'est pas couvert par mes documents (Code du travail, convention des cabinets dentaires, "
+        "documents du cabinet). Je préfère ne pas répondre plutôt que risquer une erreur.")
+
+
+def test_dentaire_coherent_avec_ses_passages():
+    s = charger_secteur("cabinet_dentaire")
+    verifier_secteur(s, lire_passages(s.passages_jsonl))  # ne lève rien
+
+
+def test_socle_absent_leve_une_erreur(tmp_path):
+    s = charger_secteur("essai", racine=_fiche(tmp_path / "essai", socle=["CT:INEXISTANT"]).parent)
+    passages = lire_passages(charger_secteur("cabinet_dentaire").passages_jsonl)
+    with pytest.raises(ValueError, match="CT:INEXISTANT"):
+        verifier_secteur(s, passages)
+
+
+def test_niveau_d_un_passage_absent_de_la_fiche_leve_une_erreur(tmp_path):
+    s = charger_secteur("essai", racine=_fiche(tmp_path / "essai").parent)
+    passages = lire_passages(charger_secteur("cabinet_dentaire").passages_jsonl)  # contient accord_entreprise
+    with pytest.raises(ValueError, match="accord_entreprise"):
+        verifier_secteur(s, passages)
+
+
+def test_niveau_inconnu_leve_une_erreur(tmp_path):
+    _fiche(tmp_path / "essai", niveaux={"decret": "Décret"})
+    with pytest.raises(ValidationError):
+        charger_secteur("essai", racine=tmp_path)
+
+
+def test_fichier_manquant(tmp_path):
+    (_fiche(tmp_path / "essai") / "consigne.md").unlink()
+    with pytest.raises(FileNotFoundError, match="consigne.md"):
+        charger_secteur("essai", racine=tmp_path)
+
+
+def test_secteur_absent(tmp_path):
+    with pytest.raises(FileNotFoundError, match="secteur.yaml"):
+        charger_secteur("inconnu", racine=tmp_path)
+
+
+def test_secteurs_disponibles():
+    assert secteurs_disponibles() == ["cabinet_dentaire"]
+
+
+def test_secteurs_disponibles_ignore_les_dossiers_sans_fiche(tmp_path):
+    _fiche(tmp_path / "b")
+    _fiche(tmp_path / "a")
+    (tmp_path / "vide").mkdir()
+    assert secteurs_disponibles(tmp_path) == ["a", "b"]
+
+
+def test_chemins_du_secteur():
+    s = charger_secteur("cabinet_dentaire")
+    assert s.index_dir == s.dossier / "index" and s.exemples_json == s.dossier / "exemples.json"
+    assert s.questions_yaml.exists() and s.resultats_md.exists() and s.resultats_dir.is_dir()

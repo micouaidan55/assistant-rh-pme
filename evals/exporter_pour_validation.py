@@ -1,21 +1,22 @@
-"""Écrit evals/questions_a_valider.md : le jeu d'évaluation en clair, pour relecture par Michael.
+"""Écrit `secteurs/<nom>/questions_a_valider.md` : le jeu d'évaluation en clair, pour relecture par Michael.
 
-Usage : uv run python evals/exporter_pour_validation.py
+Usage : uv run python evals/exporter_pour_validation.py [--secteur cabinet_dentaire]
 """
 
+import argparse
 import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from assistant_rh.config import PASSAGES_JSONL, RACINE  # noqa: E402
+from assistant_rh.config import SECTEUR_DEFAUT  # noqa: E402
 from assistant_rh.corpus.stockage import lire_passages  # noqa: E402
 from assistant_rh.modeles import Passage  # noqa: E402
+from assistant_rh.secteur import Secteur, charger_secteur, secteurs_disponibles  # noqa: E402
 from evals.jeu import QuestionEval, charger_jeu  # noqa: E402
 
-QUESTIONS = RACINE / "evals" / "questions.yaml"
-SORTIE = RACINE / "evals" / "questions_a_valider.md"
+SORTIE = "questions_a_valider.md"  # dans le dossier du secteur
 LONGUEUR_EXTRAIT = 300
 
 TITRES = {
@@ -78,14 +79,16 @@ def _bloc(q: QuestionEval, par_id: dict[str, Passage]) -> str:
     return "\n".join(lignes)
 
 
-def exporter(chemin_questions: Path = QUESTIONS, sortie: Path = SORTIE) -> Path:
-    passages = lire_passages(PASSAGES_JSONL)
+def exporter(secteur: Secteur, chemin_questions: Path | None = None, sortie: Path | None = None) -> Path:
+    chemin_questions = chemin_questions or secteur.questions_yaml
+    sortie = sortie or secteur.dossier / SORTIE
+    passages = lire_passages(secteur.passages_jsonl)
     par_id = {p.id: p for p in passages}
     jeu = charger_jeu(chemin_questions, passages)
     parties = [
         "# Jeu d'évaluation à valider",
         "",
-        "Fichier généré par `evals/exporter_pour_validation.py` à partir de `evals/questions.yaml` "
+        f"Fichier généré par `evals/exporter_pour_validation.py` à partir de `secteurs/{secteur.nom}/questions.yaml` "
         "(ne pas modifier à la main). Pour chaque question : la réponse de référence, les passages "
         "attendus avec leur libellé et un extrait du texte (300 caractères au plus) pour vérifier sans ouvrir le corpus.",
         "",
@@ -100,4 +103,6 @@ def exporter(chemin_questions: Path = QUESTIONS, sortie: Path = SORTIE) -> Path:
 
 
 if __name__ == "__main__":
-    print(exporter())
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--secteur", choices=secteurs_disponibles(), default=SECTEUR_DEFAUT)
+    print(exporter(charger_secteur(ap.parse_args().secteur)))

@@ -10,11 +10,11 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from assistant_rh.config import (BETA_REPLI, EFFORT_REPONSE, MAX_TOKENS_REPONSE, MODELES_AVEC_REPLI)
+from assistant_rh.config import BETA_REPLI, MAX_TOKENS_REPONSE, MODELES_AVEC_REPLI
 from assistant_rh.couts import repli_servi
 from assistant_rh.modeles import Citation
 from assistant_rh.recherche.hybride import PassageNote
-from assistant_rh.reponse.consigne import BALISE_REFUS, CONSIGNE
+from assistant_rh.reponse.consigne import BALISE_REFUS
 
 
 class ResultatGeneration(BaseModel):
@@ -117,13 +117,14 @@ def _phrases(morceaux: list[tuple[str, bool]]) -> list[tuple[str, bool]]:
     return sortie
 
 
-def generer(question: str, passages: list[PassageNote], modele: str, client,
-            effort: str = EFFORT_REPONSE) -> ResultatGeneration:
+def generer(question: str, passages: list[PassageNote], modele: str, client, *, consigne: str,
+            effort: str) -> ResultatGeneration:
+    """`consigne` : celle du secteur (`Secteur.consigne`), envoyée en bloc système mis en cache."""
     params = dict(
         model=modele,
         max_tokens=MAX_TOKENS_REPONSE,
         output_config={"effort": effort},  # Haiku 5.5 accepte aussi l'effort (low à max)
-        system=[{"type": "text", "text": CONSIGNE, "cache_control": {"type": "ephemeral"}}],
+        system=[{"type": "text", "text": consigne, "cache_control": {"type": "ephemeral"}}],
         messages=[{"role": "user", "content": blocs_search_result(passages) + [{"type": "text", "text": question}]}],
     )
     # Pas de `thinking` (on ne peut pas le couper sur Opus 5.5), pas de pré-remplissage.

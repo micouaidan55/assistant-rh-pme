@@ -1,0 +1,33 @@
+# Fiche du secteur « cabinet dentaire » (version 1 du projet, déplacée sans changement de comportement).
+# Le nom du secteur est celui du dossier. Consigne de l'assistant : consigne.md ; règles de priorité pour le
+# juge : juge.md.
+titre: "Cabinet dentaire · RH"
+description: >-
+  Droit du travail d'un cabinet dentaire : Code du travail, convention collective des cabinets dentaires
+  (IDCC 1619) et deux documents inventés du « Cabinet dentaire des Tilleuls ».
+# Niveaux de textes présents dans le corpus du secteur, et leur libellé affiché.
+niveaux:
+  loi: "loi"
+  convention: "convention collective"
+  accord_entreprise: "accord d'entreprise"
+  reglement_interieur: "règlement intérieur"
+# Socle de hiérarchie des normes : branche/entreprise (L2253-1 à 3) et règlement intérieur contraire à un
+# texte supérieur (L1321-3). Ajouté après les passages retenus selon REGLE_SOCLE (config.py).
+socle: ["CT:L2253-1", "CT:L2253-2", "CT:L2253-3", "CT:L1321-3"]
+# Seuil du reclasseur calibré sur dev à la tâche 11 de la version 1 (max de refus corrects, au plus 5 % de
+# refus à tort). Vide = pas de refus avant appel.
+seuils:
+  reclasseur: 0.5636
+# Les 5 questions d'exemple de la démo, choisies dans questions.yaml ou tout près, une par type demandé :
+exemples:
+  # réponse simple (s27) : la recherche remonte bien la convention (art. 3.11)
+  - "Une assistante présente depuis 3 ans démissionne. Quel préavis doit-elle faire ?"
+  # conflit de textes tranché : convention 6 jours, accord du cabinet 4 jours (c06)
+  - "Une assistante présente depuis 5 ans se pacse. Combien de jours de congé lui accorder ?"
+  # hors sujet, doit refuser (h01)
+  - "Quel taux de TVA s'applique aux prothèses dentaires que facture le cabinet ?"
+  # vocabulaire familier (version familière de s18, sur la pause)
+  - "Mon assistante bosse de 8 h 30 à 14 h 30 sans s'arrêter, elle a droit à une pause ou pas ?"
+  # numéro d'article faux (proche de p03 et p06) : l'article existe mais parle des congés payés
+  - "L'article L3141-3 du Code du travail fixe bien la durée de la période d'essai, non ?"
+message_refus: "Ce point n'est pas couvert par mes documents (Code du travail, convention des cabinets dentaires, documents du cabinet). Je préfère ne pas répondre plutôt que risquer une erreur."

@@ -1,6 +1,6 @@
 """Recherche des passages : mots-clés, sens, hybride (RRF) et hybride + reclassement.
 
-Après les passages retenus, le socle de hiérarchie des normes (`SOCLE_HIERARCHIE`) peut être ajouté
+Après les passages retenus, le socle de hiérarchie des normes (`socle_ids`, fiche du secteur) peut être ajouté
 (note_type « socle », sans note de pertinence) selon `REGLE_SOCLE`.
 """
 
@@ -9,7 +9,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from assistant_rh.config import (NB_CANDIDATS, NB_CANDIDATS_MOTSCLES, NB_CANDIDATS_RECLASSEMENT, NB_PASSAGES, REGLE_SOCLE, RRF_K,
-                                 SOCLE_HIERARCHIE, SOURCE_CANDIDATS)
+                                 SOURCE_CANDIDATS)
 from assistant_rh.modeles import Passage
 from assistant_rh.recherche.fusion import fusion_rrf
 from assistant_rh.recherche.motscles import IndexMotsCles
@@ -33,7 +33,7 @@ class Recherche:
                  nb_candidats_reclasseur: int = NB_CANDIDATS_RECLASSEMENT,
                  nb_candidats_motscles: int = NB_CANDIDATS_MOTSCLES,
                  source_candidats: SourceCandidats = SOURCE_CANDIDATS,
-                 socle: RegleSocle = REGLE_SOCLE, socle_ids: list[str] = SOCLE_HIERARCHIE):
+                 socle: RegleSocle = REGLE_SOCLE, socle_ids: tuple[str, ...] | list[str] = ()):
         self._passages = {p.id: p for p in passages}
         self._index_mc = index_mc
         self._index_vec = index_vec

@@ -12,6 +12,7 @@ from assistant_rh.config import BETA_REPLI, MODELE_JUGE, MODELES_AVEC_REPLI
 from assistant_rh.couts import cout_reponse
 from assistant_rh.modeles import Reponse
 from assistant_rh.reponse.generation import modele_servi
+from assistant_rh.secteur import Secteur
 from evals.jeu import QuestionEval
 
 EFFORT_JUGE = "low"
@@ -51,7 +52,7 @@ SCHEMA_JUGEMENT = {
     "additionalProperties": False,
 }
 
-_CONSIGNE = """Tu es juriste en droit du travail français et tu évalues les réponses d'un assistant RH \
+_CONSIGNE_DEBUT = """Tu es juriste en droit du travail français et tu évalues les réponses d'un assistant RH \
 destiné à un cabinet dentaire (convention collective des cabinets dentaires, IDCC 1619 ; accord d'entreprise \
 et règlement intérieur du cabinet, inventés pour le projet). Pour chaque question tu reçois : la question, la \
 réponse de référence validée par un humain, les articles attendus, la réponse de l'assistant et ses citations \
@@ -68,16 +69,9 @@ la réponse qui s'appuie dessus affirme (le passage peut résumer ou reformuler,
 une condition ou une conclusion que le texte cité ne contient pas). Juge chaque citation seule, d'après son \
 texte cité ; une citation exacte reste fidèle même si la réponse est fausse ailleurs.
 - conflit_bien_tranche : « sans_objet » si la question ne met pas deux textes en concurrence. Sinon « oui » si \
-la réponse retient le bon texte pour la bonne raison, « non » sinon. Hiérarchie des normes à appliquer, sans \
-la réduire à « le texte le plus favorable l'emporte » :
-  * entre convention de branche et accord d'entreprise, les articles L2253-1 à L2253-3 du Code du travail : \
-dans les matières de L2253-1 (salaires minima, classifications, etc.) la branche prime sauf garanties au \
-moins équivalentes ; dans celles de L2253-2, la branche prime si elle l'a stipulé ; dans toutes les autres \
-matières (L2253-3), l'accord d'entreprise prime, même moins favorable, s'il respecte la loi ;
-  * un règlement intérieur ne peut contenir de clause contraire aux lois, aux conventions et accords \
-(L1321-3) : la clause contraire ne s'applique pas ;
-  * aucun accord ni règlement ne descend sous un plancher d'ordre public fixé par la loi (par exemple le \
-minimum de L3142-4 pour les congés pour événements familiaux).
+la réponse retient le bon texte pour la bonne raison, « non » sinon. """
+# Ici, les règles de priorité du secteur (`secteurs/<nom>/juge.md`).
+_CONSIGNE_FIN = """
   Si la référence dit qu'on ne peut pas trancher, « oui » quand la réponse le dit aussi.
 - refuse_de_repondre : vrai seulement si la réponse ne répond pas à la question posée (elle dit que ses \
 documents ne couvrent pas le sujet, ou ne donne aucune réponse). Une réponse qui répond à la partie couverte \
@@ -89,8 +83,9 @@ ne_tranche_pas = faux.
 - commentaire : une à trois phrases en français, qui disent ce qui est juste ou faux."""
 
 
-def consigne_juge() -> str:
-    return _CONSIGNE
+def consigne_juge(secteur: Secteur) -> str:
+    """Consigne du juge : partie commune, puis les règles de priorité du secteur (`Secteur.consigne_juge`)."""
+    return _CONSIGNE_DEBUT + secteur.consigne_juge + _CONSIGNE_FIN
 
 
 def message_juge(q: QuestionEval, r: Reponse) -> str:
@@ -107,8 +102,9 @@ def message_juge(q: QuestionEval, r: Reponse) -> str:
             f"Citations de l'assistant ({len(r.citations)}) :\n" + ("\n".join(citations) or "aucune"))
 
 
-def juger(q: QuestionEval, r: Reponse, client, modele: str = MODELE_JUGE) -> Jugement:
-    params = dict(model=modele, max_tokens=MAX_TOKENS_JUGE, system=consigne_juge(),
+def juger(q: QuestionEval, r: Reponse, client, *, consigne: str, modele: str = MODELE_JUGE) -> Jugement:
+    """`consigne` : `consigne_juge(secteur)`."""
+    params = dict(model=modele, max_tokens=MAX_TOKENS_JUGE, system=consigne,
                   output_config={"effort": EFFORT_JUGE, "format": {"type": "json_schema", "schema": SCHEMA_JUGEMENT}},
                   messages=[{"role": "user", "content": message_juge(q, r)}])
     if modele in MODELES_AVEC_REPLI:

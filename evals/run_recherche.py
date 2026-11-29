@@ -1,8 +1,9 @@
 """Mesure la recherche (bon article dans les passages donnés à Claude) pour les 4 modes.
 
-Usage : uv run python evals/run_recherche.py --jeu dev --essai retenu [--candidats 60] [--source hybride|sens]
-        [--socle jamais|mixte|toujours]
-Sans option, les réglages de `config.py`. Les notes du reclasseur et les vecteurs des questions sont gardés
+Usage : uv run python evals/run_recherche.py [--secteur cabinet_dentaire] --jeu dev|test|tous --essai retenu
+        [--candidats 60] [--source hybride|sens] [--socle jamais|mixte|toujours]
+Sans option, les réglages de `config.py` et le socle de la fiche du secteur. Résultats dans
+`secteurs/<nom>/resultats/`. Les notes du reclasseur et les vecteurs des questions sont gardés
 dans `evals/.cache/` : un couple (question, passage) n'est payé qu'une fois d'un essai à l'autre.
 
 Critère officiel : tous les articles attendus sont dans les passages (8 + socle éventuel).
@@ -21,13 +22,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import voyageai.error  # noqa: E402
 from dotenv import load_dotenv  # noqa: E402
 
-from assistant_rh.config import (INDEX_DIR, NB_CANDIDATS_MOTSCLES, NB_CANDIDATS_RECLASSEMENT,  # noqa: E402
-                                 NB_PASSAGES, PASSAGES_JSONL, RACINE, REGLE_SOCLE, SOURCE_CANDIDATS)
+from assistant_rh.config import (NB_CANDIDATS_MOTSCLES, NB_CANDIDATS_RECLASSEMENT, NB_PASSAGES,  # noqa: E402
+                                 RACINE, REGLE_SOCLE, SECTEUR_DEFAUT, SOURCE_CANDIDATS)
 from assistant_rh.corpus.stockage import lire_passages  # noqa: E402
 from assistant_rh.recherche.hybride import Recherche  # noqa: E402
 from assistant_rh.recherche.motscles import IndexMotsCles  # noqa: E402
 from assistant_rh.recherche.reclassement import ReclasseurVoyage  # noqa: E402
 from assistant_rh.recherche.vecteurs import IndexVecteurs, VectoriseurVoyage  # noqa: E402
+from assistant_rh.secteur import charger_secteur, secteurs_disponibles, verifier_secteur  # noqa: E402
 from evals.jeu import charger_jeu  # noqa: E402
 from evals.cache import ReclasseurEnCache, VectoriseurEnCache  # noqa: E402
 from evals.metriques import (au_moins_un, questions_comptees, rappel_a_k, tableau_markdown,  # noqa: E402
@@ -54,7 +56,8 @@ def _avec_reprise(f):
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--jeu", choices=("dev", "test"), default="dev")
+    ap.add_argument("--secteur", choices=secteurs_disponibles(), default=SECTEUR_DEFAUT)
+    ap.add_argument("--jeu", choices=("dev", "test", "tous"), default="dev")
     ap.add_argument("--essai", default="retenu", help="nom de l'essai (suffixe des fichiers de résultats)")
     ap.add_argument("--candidats", type=int, default=NB_CANDIDATS_RECLASSEMENT)
     ap.add_argument("--motscles", type=int, default=NB_CANDIDATS_MOTSCLES, help="BM25 en plus (source union)")
@@ -63,15 +66,18 @@ def main() -> None:
     args = ap.parse_args()
 
     load_dotenv(RACINE / ".env")
-    passages = lire_passages(PASSAGES_JSONL)
-    questions = [q for q in charger_jeu(RACINE / "evals" / "questions.yaml", passages) if q.jeu == args.jeu]
+    secteur = charger_secteur(args.secteur)
+    passages = lire_passages(secteur.passages_jsonl)
+    verifier_secteur(secteur, passages)
+    questions = [q for q in charger_jeu(secteur.questions_yaml, passages) if args.jeu in ("tous", q.jeu)]
     reclasseur_voyage = ReclasseurVoyage()
     reclasseur = ReclasseurEnCache(reclasseur_voyage, CACHE / "reclasseur.json")
     vectoriseur = VectoriseurEnCache(VectoriseurVoyage(), CACHE / "questions.json")
-    recherche = Recherche(passages, IndexMotsCles.charger(INDEX_DIR / "bm25.pkl"), IndexVecteurs.charger(INDEX_DIR),
+    index_dir = secteur.index_dir
+    recherche = Recherche(passages, IndexMotsCles.charger(index_dir / "bm25.pkl"), IndexVecteurs.charger(index_dir),
                           vectoriseur, reclasseur, nb_candidats_reclasseur=args.candidats,
                           nb_candidats_motscles=args.motscles,
-                          source_candidats=args.source, socle=args.socle)
+                          source_candidats=args.source, socle=args.socle, socle_ids=secteur.socle)
 
     resultats: dict[str, dict[str, list[str]]] = {m: {} for m in MODES}
     for q in questions:
@@ -99,14 +105,14 @@ def main() -> None:
     cout = reclasseur_voyage.jetons * PRIX_RERANK_PAR_MILLION / 1e6
 
     jour = date.today().isoformat()
-    dossier = RACINE / "evals" / "resultats"
+    dossier = secteur.resultats_dir
     dossier.mkdir(exist_ok=True)
     nom = f"recherche_{jour}_{args.essai}"
     (dossier / f"{nom}.json").write_text(
-        json.dumps({"jeu": args.jeu, "k": NB_PASSAGES, "reglages": reglages, "questions_par_type": nb_par_type,
+        json.dumps({"secteur": secteur.nom, "jeu": args.jeu, "k": NB_PASSAGES, "reglages": reglages, "questions_par_type": nb_par_type,
                     "jetons_reclasseur_payes": reclasseur_voyage.jetons, "resultats": detail},
                    ensure_ascii=False, indent=1), encoding="utf-8")
-    md = (f"# Recherche, essai « {args.essai} » (jeu {args.jeu}, {jour})\n\n"
+    md = (f"# Recherche, essai « {args.essai} » ({secteur.titre}, jeu {args.jeu}, {jour})\n\n"
           f"Réglages : {reglages}.\n\n"
           f"Passages comptés = passages donnés à Claude ({NB_PASSAGES} retenus + socle de hiérarchie éventuel) :\n"
           f"{taille}\n\n"

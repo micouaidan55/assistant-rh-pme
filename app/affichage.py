@@ -11,7 +11,6 @@ import re
 from dataclasses import dataclass, field
 from datetime import date
 
-from assistant_rh.config import SOCLE_HIERARCHIE
 from assistant_rh.modeles import Passage, Reponse
 from assistant_rh.reponse.generation import _decouper
 
@@ -45,10 +44,11 @@ def sources_citees(reponse: Reponse) -> list[SourceCitee]:
     return list(sources.values())
 
 
-def autres_passages(reponse: Reponse) -> list[tuple[Passage, bool]]:
-    """Passages lus mais pas cités, avec un drapeau « socle de hiérarchie » (règle qui dit quel texte l'emporte)."""
+def autres_passages(reponse: Reponse, socle: list[str]) -> list[tuple[Passage, bool]]:
+    """Passages lus mais pas cités, avec un drapeau « socle de hiérarchie » (règle qui dit quel texte l'emporte) ;
+    `socle` : ids du socle du secteur (`Secteur.socle`)."""
     cites = {c.passage_id for c in reponse.citations}
-    return [(p, p.id in SOCLE_HIERARCHIE) for p in reponse.passages if p.id not in cites]
+    return [(p, p.id in socle) for p in reponse.passages if p.id not in cites]
 
 
 def _phrases_d_un_appui(appui: str) -> set[str]:

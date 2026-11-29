@@ -1,10 +1,13 @@
 from anthropic.types import Usage
 
 from assistant_rh.modeles import Citation
-from assistant_rh.reponse.consigne import CONSIGNE, MESSAGE_REFUS
 from assistant_rh.reponse.controle import controle_apres_appel, est_factuelle, refus_avant_appel
 from assistant_rh.reponse.generation import ResultatGeneration
+from assistant_rh.secteur import charger_secteur
 from tests.test_generation import PN
+
+_DENTAIRE = charger_secteur("cabinet_dentaire")
+CONSIGNE, MESSAGE_REFUS = _DENTAIRE.consigne, _DENTAIRE.message_refus
 
 USAGE = Usage(input_tokens=10, output_tokens=10)
 CIT = Citation(passage_id="CT:L3142-4", texte_cite="x")

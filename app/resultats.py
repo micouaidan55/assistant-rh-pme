@@ -1,14 +1,14 @@
-"""Chiffres des onglets Évaluation et Coûts, lus dans `evals/resultats/complet_*_tous_*.json` et
-`evals/RESULTATS.md` (rien n'est recopié à la main)."""
+"""Chiffres des onglets Évaluation et Coûts d'un secteur, lus dans `secteurs/<nom>/resultats/complet_*_tous_*.json`
+et `secteurs/<nom>/RESULTATS.md` (rien n'est recopié à la main)."""
 
 import re
 from pathlib import Path
 
-from assistant_rh.config import EFFORT_RETENU, MODELE_RETENU, RACINE
+from assistant_rh.config import EFFORT_RETENU, MODELE_RETENU
+from assistant_rh.secteur import Secteur
 from evals.metriques import calculer_metriques
-from evals.run_complet import CONFIGS, OBJECTIFS, RESULTATS, lire_resultats, tient
+from evals.run_complet import CONFIGS, OBJECTIFS, lire_resultats, tient
 
-RESULTATS_MD = RACINE / "evals" / "RESULTATS.md"
 ORDRE = ["opus_low", "sonnet_low", "haiku", "opus_medium"]
 NOMS_MODELES = {"claude-opus-5-5": "Claude Opus 5.5", "claude-sonnet-5-5": "Claude Sonnet 5.5",
                 "claude-haiku-5-5": "Claude Haiku 5.5"}
@@ -37,24 +37,24 @@ def nom_config(config: str) -> str:
     return f"{nom_modele(modele)} ({EFFORTS.get(effort, effort)})"
 
 
-def fichiers(dossier: Path = RESULTATS) -> dict[str, Path]:
-    """Dernier fichier complet sur les 80 questions, par configuration, dans l'ordre d'affichage."""
+def fichiers(secteur: Secteur) -> dict[str, Path]:
+    """Dernier fichier complet sur toutes les questions, par configuration, dans l'ordre d'affichage."""
     trouves = {}
-    for f in sorted(dossier.glob("complet_*_tous_2*.json")):
+    for f in sorted(secteur.resultats_dir.glob("complet_*_tous_2*.json")):
         m = re.fullmatch(r"complet_(.+)_tous_[\d-]+\.json", f.name)
         if m and m.group(1) in CONFIGS:
             trouves[m.group(1)] = f
     return {c: trouves[c] for c in sorted(trouves, key=lambda c: ORDRE.index(c) if c in ORDRE else 99)}
 
 
-def lignes(config: str):
-    _, ls = lire_resultats(fichiers()[config])
+def lignes(secteur: Secteur, config: str):
+    _, ls = lire_resultats(secteur, fichiers(secteur)[config])
     return ls
 
 
-def mesures(jeu: str = "test") -> dict[str, dict]:
-    return {c: calculer_metriques([l[:3] for l in lignes(c) if jeu == "tous" or l[0].jeu == jeu])
-            for c in fichiers()}
+def mesures(secteur: Secteur, jeu: str = "test") -> dict[str, dict]:
+    return {c: calculer_metriques([l[:3] for l in lignes(secteur, c) if jeu == "tous" or l[0].jeu == jeu])
+            for c in fichiers(secteur)}
 
 
 def fmt(cle: str, v) -> str:
@@ -85,13 +85,13 @@ def objectifs_tenus(mc: dict) -> int:
     return sum(tient(cle, mc[cle]) for cle, _, _ in OBJECTIFS)
 
 
-def config_retenue() -> str | None:
+def config_retenue(secteur: Secteur) -> str | None:
     return next((c for c, (mod, eff) in CONFIGS.items() if (mod, eff) == (MODELE_RETENU, EFFORT_RETENU)
-                 and c in fichiers()), None)
+                 and c in fichiers(secteur)), None)
 
 
-def pourquoi_retenu(m: dict[str, dict]) -> str:
-    c = config_retenue()
+def pourquoi_retenu(secteur: Secteur, m: dict[str, dict]) -> str:
+    c = config_retenue(secteur)
     if c is None or c not in m:
         return f"Modèle retenu : {nom_modele(MODELE_RETENU)}."
     tenus = {k: objectifs_tenus(v) for k, v in m.items()}
@@ -101,14 +101,15 @@ def pourquoi_retenu(m: dict[str, dict]) -> str:
             f"(les autres : {autres}), pour **{fmt('cout_moyen_usd', m[c]['cout_moyen_usd'])}** par question.")
 
 
-def relecture_en_attente(chemin: Path = RESULTATS_MD) -> bool:
+def relecture_en_attente(chemin: Path) -> bool:
+    """`chemin` : `Secteur.resultats_md`."""
     try:
         return "en attente de relecture" in chemin.read_text(encoding="utf-8")
     except OSError:
         return True
 
 
-def section(motif_titre: str, chemin: Path = RESULTATS_MD) -> str:
+def section(motif_titre: str, chemin: Path) -> str:
     """Texte sous le premier titre de RESULTATS.md qui commence par `motif_titre` (expression régulière),
     jusqu'au titre suivant, quel que soit son niveau (une sous-section n'est donc pas reprise)."""
     try:
@@ -129,7 +130,7 @@ def couts_par_config(m: dict[str, dict]) -> list[dict]:
             for c, mc in m.items()]
 
 
-def couts_par_question(config: str) -> list[dict]:
+def couts_par_question(secteur: Secteur, config: str) -> list[dict]:
     return [{"Question": q.id, "Type": q.type, "Coût ($)": round(r.cout_usd, 4), "Temps (s)": round(r.duree_s, 1),
              "Refus avant Claude": r.cout_usd == 0}
-            for q, r, _, _ in lignes(config) if q.jeu == "test"]
+            for q, r, _, _ in lignes(secteur, config) if q.jeu == "test"]

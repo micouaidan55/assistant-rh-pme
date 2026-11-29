@@ -5,12 +5,14 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from app.exemples import EXEMPLES
 from app.plafond import PARIS
 from assistant_rh.config import PLAFOND_QUESTIONS_JOUR
 from assistant_rh.pipeline import ServiceIndisponible
+from assistant_rh.secteur import charger_secteur
 from tests.reponses_faites import reponse_conflit, reponse_refus
 
+DENTAIRE = charger_secteur("cabinet_dentaire")
+EXEMPLES = DENTAIRE.exemples
 APP = str(Path(__file__).resolve().parent.parent / "app" / "main.py")
 
 
@@ -149,9 +151,9 @@ def test_refus_dans_un_encadre_avec_ce_qui_a_ete_cherche(env):
 def test_onglets_evaluation_et_couts_lus_depuis_les_resultats(env):
     textes = _textes(_lancer())
     assert "Claude Sonnet 5.5" in textes
-    # relecture humaine : l'onglet suit l'état écrit dans evals/RESULTATS.md
+    # relecture humaine : l'onglet suit l'état écrit dans secteurs/cabinet_dentaire/RESULTATS.md
     from app.resultats import relecture_en_attente
-    attendu = "en attente" if relecture_en_attente() else "faite (voir"
+    attendu = "en attente" if relecture_en_attente(DENTAIRE.resultats_md) else "faite (voir"
     assert attendu in textes
     tableaux = " ".join(df.value.to_csv() for df in _lancer().dataframe)
     assert "Bon article retrouvé" in tableaux and "76 %" in tableaux

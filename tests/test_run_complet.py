@@ -5,7 +5,10 @@ from datetime import date
 
 from assistant_rh.modeles import Passage, Reponse
 from assistant_rh.recherche.hybride import PassageNote
+from assistant_rh.secteur import charger_secteur
 from evals import juge, run_complet
+
+DENTAIRE = charger_secteur("cabinet_dentaire")
 
 
 def _pn(id="CT:L3142-4", texte="Quatre jours pour un mariage.", note=0.9):
@@ -14,8 +17,8 @@ def _pn(id="CT:L3142-4", texte="Quatre jours pour un mariage.", note=0.9):
                        note=note, note_type="reclasseur")
 
 
-def _cle(notes):
-    return run_complet.cle_reponse("claude-sonnet-5-5", "low", "hybride_reclasse", "Pacs ?", notes)
+def _cle(notes, consigne=DENTAIRE.consigne):
+    return run_complet.cle_reponse("claude-sonnet-5-5", "low", "hybride_reclasse", "Pacs ?", notes, consigne)
 
 
 def test_cle_reponse_stable_pour_les_memes_passages():
@@ -36,10 +39,8 @@ def test_cle_reponse_ignore_la_note_du_reclasseur():
     assert _cle([_pn(note=0.9)]) == _cle([_pn(note=0.7)])  # seuls l'id et le texte sont envoyés à Claude
 
 
-def test_cle_reponse_change_si_la_consigne_change(monkeypatch):
-    avant = _cle([_pn()])
-    monkeypatch.setattr(run_complet, "CONSIGNE", run_complet.CONSIGNE + " Sois bref.")
-    assert _cle([_pn()]) != avant
+def test_cle_reponse_change_si_la_consigne_change():
+    assert _cle([_pn()], DENTAIRE.consigne + " Sois bref.") != _cle([_pn()])
 
 
 def _reponse():
@@ -51,11 +52,17 @@ class _Q:
     id, reponse_reference = "s01", "Quatre jours."
 
 
-def test_cle_jugement_change_si_la_consigne_du_juge_change(monkeypatch):
-    avant = run_complet.cle_jugement(_Q(), _reponse())
-    assert run_complet.cle_jugement(_Q(), _reponse()) == avant
-    monkeypatch.setattr(juge, "_CONSIGNE", juge._CONSIGNE + " Sois sévère.")
-    assert run_complet.cle_jugement(_Q(), _reponse()) != avant
+def test_cle_jugement_change_si_la_consigne_du_juge_change():
+    consigne = juge.consigne_juge(DENTAIRE)
+    avant = run_complet.cle_jugement(_Q(), _reponse(), consigne)
+    assert run_complet.cle_jugement(_Q(), _reponse(), consigne) == avant
+    assert run_complet.cle_jugement(_Q(), _reponse(), consigne + " Sois sévère.") != avant
+
+
+def test_budget_de_la_version_2():
+    # La version 2 compte sa dépense à part ; budget.json garde la dépense de la version 1.
+    assert run_complet.BUDGET_JSON.name == "budget_v2.json"
+    assert run_complet.BUDGET_JSON.parent.name == "resultats" and run_complet.BUDGET_JSON.parent.parent.name == "evals"
 
 
 def test_rapport_virgule_decimale():

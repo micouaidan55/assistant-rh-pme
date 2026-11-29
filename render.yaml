@@ -1,5 +1,5 @@
 # Démo en ligne de l'assistant RH : service web gratuit (Python, Streamlit).
-# Les index et les passages sont dans data/ (versionnés) : rien à construire au déploiement.
+# Les index et les passages sont dans secteurs/<nom>/ (versionnés) : rien à construire au déploiement.
 # Render demande à la création les deux clés marquées sync: false (jamais de valeur dans ce fichier).
 services:
   - type: web

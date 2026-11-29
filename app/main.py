@@ -17,20 +17,23 @@ import streamlit as st  # noqa: E402
 from app import resultats  # noqa: E402
 from app.affichage import (autres_passages, date_des_textes, etiquette, passage_html, raison_lisible,  # noqa: E402
                            reponse_html, sources_citees, titre_court)
-from app.exemples import EXEMPLES, charger_exemples, chemin_exemples  # noqa: E402
+from app.exemples import charger_exemples, chemin_exemples  # noqa: E402
 from app.plafond import Plafond, dossier_compteur, poser_question  # noqa: E402
-from assistant_rh.config import (AVERTISSEMENT, PASSAGES_JSONL, PLAFOND_QUESTIONS_JOUR,  # noqa: E402
-                                 QUESTION_MAX)
+from assistant_rh.config import (AVERTISSEMENT, PLAFOND_QUESTIONS_JOUR, QUESTION_MAX,  # noqa: E402
+                                 SECTEUR_DEFAUT)
 from assistant_rh.corpus.stockage import lire_passages  # noqa: E402
 from assistant_rh.modeles import Reponse  # noqa: E402
 from assistant_rh.pipeline import charger_assistant  # noqa: E402
+from assistant_rh.secteur import charger_secteur  # noqa: E402
 
 st.set_page_config(page_title="Assistant RH · cabinets dentaires", page_icon="⚖️", layout="wide")
+
+SECTEUR = charger_secteur(SECTEUR_DEFAUT)  # le choix du secteur viendra plus tard
 
 
 @st.cache_data
 def _dates() -> tuple[str, str]:
-    passages = lire_passages(PASSAGES_JSONL)
+    passages = lire_passages(SECTEUR.passages_jsonl)
     par_niveau = {}
     for p in passages:
         if not p.invente:
@@ -42,7 +45,7 @@ def _dates() -> tuple[str, str]:
 
 @st.cache_resource(show_spinner="Chargement des textes et de l'index…")
 def _assistant_reel():
-    return charger_assistant()
+    return charger_assistant(SECTEUR)
 
 
 def _assistant():
@@ -88,7 +91,7 @@ def _afficher_reponse(question: str, reponse: Reponse, exemple: bool) -> None:
             with st.expander(f"[{s.numero}] {titre_court(s.passage)}"):
                 st.markdown(etiquette(s.passage))
                 st.markdown(passage_html(s.passage.texte, s.extraits), unsafe_allow_html=True)
-        autres = autres_passages(reponse)
+        autres = autres_passages(reponse, SECTEUR.socle)
         if autres:
             titre = (f"Textes consultés ({len(autres)})" if reponse.refus
                      else f"Autres textes consultés ({len(autres)}), lus mais pas cités")
@@ -108,13 +111,13 @@ def onglet_question() -> None:
         "du « Cabinet dentaire des Tilleuls » (règlement intérieur, accord d'entreprise), puis répond en citant "
         "ses sources. S'il ne trouve pas la réponse dans ces textes, il le dit au lieu d'inventer.")
 
-    exemples = _exemples(str(chemin_exemples()))
+    exemples = _exemples(str(chemin_exemples(SECTEUR)))
     st.markdown("**Exemples** (réponses préparées à l'avance, instantanées) :")
-    for i, q in enumerate(EXEMPLES):
+    for i, q in enumerate(SECTEUR.exemples):
         if st.button(q, key=f"exemple-{i}", disabled=q not in exemples):
             st.session_state["affiche"] = {"question": q, "reponse": exemples[q], "exemple": True}
             st.session_state.pop("message", None)
-    if len(exemples) < len(EXEMPLES):
+    if len(exemples) < len(SECTEUR.exemples):
         st.caption("Exemples indisponibles : lancer `uv run python scripts/precalculer_exemples.py`.")
 
     plafond = Plafond(dossier_compteur() / "compteur.json", PLAFOND_QUESTIONS_JOUR)
@@ -147,9 +150,9 @@ def onglet_question() -> None:
 
 @st.cache_data
 def _evaluation():
-    m = resultats.mesures("test")
-    return (m, resultats.tableau_objectifs(m), resultats.pourquoi_retenu(m), resultats.couts_par_config(m),
-            {c: len(resultats.lignes(c)) for c in m})
+    m = resultats.mesures(SECTEUR, "test")
+    return (m, resultats.tableau_objectifs(m), resultats.pourquoi_retenu(SECTEUR, m), resultats.couts_par_config(m),
+            {c: len(resultats.lignes(SECTEUR, c)) for c in m})
 
 
 def onglet_evaluation() -> None:
@@ -165,18 +168,19 @@ def onglet_evaluation() -> None:
         "à la référence et vérifie chaque citation.")
     st.markdown(pourquoi)
     st.dataframe(tableau, hide_index=True)
-    retenue = resultats.config_retenue() or next(iter(m))
+    retenue = resultats.config_retenue(SECTEUR) or next(iter(m))
     n_test, n_comptees = m[retenue]["n_questions"], m[retenue]["n_reponse_correcte"]
     st.caption(f"✓ objectif tenu · ✗ objectif manqué. {n_test} questions de test ; sur les {n_comptees} qui ne "
                f"doivent pas être refusées, une question pèse {f'{100 / n_comptees:.1f}'.replace('.', ',')} points."
                if n_comptees else "✓ objectif tenu · ✗ objectif manqué.")
-    etat = "**en attente**" if resultats.relecture_en_attente() else "faite (voir `evals/RESULTATS.md`)"
+    etat = ("**en attente**" if resultats.relecture_en_attente(SECTEUR.resultats_md)
+            else f"faite (voir `secteurs/{SECTEUR.nom}/RESULTATS.md`)")
     st.markdown(f"**Relecture humaine** d'un échantillon de 10 réponses par Michael, pour vérifier le juge : {etat}.")
-    erreurs = resultats.section("Erreurs commentées : Sonnet")
+    erreurs = resultats.section("Erreurs commentées : Sonnet", SECTEUR.resultats_md)
     if erreurs:
         with st.expander("Les erreurs, une par une (modèle retenu, questions de test)"):
             st.markdown(erreurs)
-    sans_source = resultats.section(r"Les \d+ « affirmations sans source »")
+    sans_source = resultats.section(r"Les \d+ « affirmations sans source »", SECTEUR.resultats_md)
     if sans_source:
         with st.expander("Pourquoi des « affirmations sans source » ?"):
             st.markdown(sans_source)
@@ -191,7 +195,7 @@ def onglet_couts() -> None:
     st.markdown("Ce que coûte une question à Claude, et le temps d'attente, sur les questions de test "
                 "(les refus décidés avant d'appeler Claude ne coûtent rien et ne sont pas comptés).")
     st.dataframe(couts, hide_index=True)
-    retenue = resultats.config_retenue()
+    retenue = resultats.config_retenue(SECTEUR)
     if retenue:
         cout = m[retenue]["cout_moyen_usd"]
         st.markdown(f"Avec le modèle retenu ({resultats.nom_config(retenue)}) et la limite de "
@@ -201,7 +205,7 @@ def onglet_couts() -> None:
                     "serveur gratuit ; la dépense est bornée par la limite mensuelle de la clé API de la démo). "
                     "Les 5 exemples ne coûtent rien : leurs réponses sont calculées une fois pour toutes.")
         st.markdown("**Question par question (modèle retenu, jeu de test)**")
-        detail = resultats.couts_par_question(retenue)
+        detail = resultats.couts_par_question(SECTEUR, retenue)
         st.bar_chart({d["Question"]: d["Coût ($)"] for d in detail}, x_label="question", y_label="coût ($)")
         st.dataframe(detail, hide_index=True)
     st.caption("Non comptés : la recherche par le sens et le reclassement (Voyage AI), quelques centimes pour "

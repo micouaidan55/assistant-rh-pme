@@ -4,14 +4,15 @@ from pathlib import Path
 
 import pytest
 
-from assistant_rh.config import PASSAGES_JSONL, RACINE
 from assistant_rh.corpus.stockage import lire_passages
 from assistant_rh.modeles import Passage
+from assistant_rh.secteur import charger_secteur
 from evals.jeu import QuestionEval, charger_jeu
 
-QUESTIONS = RACINE / "evals" / "questions.yaml"
+_DENTAIRE = charger_secteur("cabinet_dentaire")
+QUESTIONS = _DENTAIRE.questions_yaml
 FIX = Path(__file__).parent / "fixtures" / "evals"
-PASSAGES = lire_passages(PASSAGES_JSONL)
+PASSAGES = lire_passages(_DENTAIRE.passages_jsonl)
 
 
 def _passage(id_):

@@ -1,4 +1,5 @@
-"""Import des documents d'entreprise inventés (règlement intérieur, accord d'entreprise).
+"""Import des documents d'entreprise inventés (règlement intérieur, accord d'entreprise, conditions générales,
+guide interne).
 
 Format attendu : un fichier Markdown où chaque article commence par `## Article N : titre`.
 Tout ce qui précède le premier article (titre, mention « Document inventé », préambule) est ignoré.
@@ -11,7 +12,8 @@ from pathlib import Path
 from assistant_rh.decoupage import decouper_article
 from assistant_rh.modeles import Niveau, Passage
 
-CODES_ENTREPRISE: dict[str, str] = {"accord_entreprise": "AE", "reglement_interieur": "RI"}
+CODES_ENTREPRISE: dict[str, str] = {"accord_entreprise": "AE", "reglement_interieur": "RI", "contrat": "CGV",
+                                    "document_interne": "GUIDE"}
 _ENTETE = re.compile(r"^##\s+Article\s+(\d+)\s*:\s*(.+?)\s*$", re.MULTILINE)
 
 

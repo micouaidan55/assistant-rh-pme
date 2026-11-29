@@ -5,7 +5,8 @@
    (la première fois : `uv run --with playwright python -m playwright install chromium`).
 
 Écrit `docs/demo.gif` et `docs/captures/{reponse_citee,conflit_tranche,refus}.jpg`. Seuls les boutons
-d'exemple sont cliqués : les réponses viennent de `data/exemples.json`, sans Claude ni Voyage.
+d'exemple sont cliqués : les réponses viennent de `secteurs/cabinet_dentaire/exemples.json`, sans Claude
+ni Voyage.
 """
 
 import argparse

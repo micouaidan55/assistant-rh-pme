@@ -192,7 +192,8 @@ def test_socle_ignore_les_articles_absents_du_corpus():
 
 def test_reglages_par_defaut_dans_config():
     from assistant_rh import config
-    assert config.SOCLE_HIERARCHIE == ["CT:L2253-1", "CT:L2253-2", "CT:L2253-3", "CT:L1321-3"]
+    from assistant_rh.secteur import charger_secteur
+    assert charger_secteur("cabinet_dentaire").socle == ["CT:L2253-1", "CT:L2253-2", "CT:L2253-3", "CT:L1321-3"]
     assert config.REGLE_SOCLE in ("jamais", "mixte", "toujours")
     assert config.SOURCE_CANDIDATS in ("hybride", "sens", "union")
 

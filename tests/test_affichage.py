@@ -57,7 +57,7 @@ def test_extrait_introuvable_montre_a_part():
 
 
 def test_autres_passages_hors_citations_et_socle_marque():
-    autres = autres_passages(reponse_conflit())
+    autres = autres_passages(reponse_conflit(), ["CT:L2253-1", "CT:L2253-2", "CT:L2253-3", "CT:L1321-3"])
     assert [(p.id, socle) for p, socle in autres] == [("IDCC1619:Art. 6.4", False), ("CT:L2253-1", True)]
 
 

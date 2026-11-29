@@ -7,8 +7,7 @@ import anthropic
 import voyageai.error
 from dotenv import load_dotenv
 
-from assistant_rh.config import (EFFORT_REPONSE, EFFORT_RETENU, INDEX_DIR, MODE_RECHERCHE, MODELE_RETENU,
-                                 PASSAGES_JSONL, QUESTION_MAX, SEUILS)
+from assistant_rh.config import EFFORT_REPONSE, EFFORT_RETENU, MODE_RECHERCHE, MODELE_RETENU, QUESTION_MAX
 from assistant_rh.corpus.stockage import lire_passages
 from assistant_rh.couts import cout_reponse
 from assistant_rh.modeles import Reponse
@@ -16,9 +15,9 @@ from assistant_rh.recherche.hybride import Mode, Recherche
 from assistant_rh.recherche.motscles import IndexMotsCles
 from assistant_rh.recherche.reclassement import ReclasseurVoyage
 from assistant_rh.recherche.vecteurs import IndexVecteurs, VectoriseurVoyage
-from assistant_rh.reponse.consigne import MESSAGE_REFUS
 from assistant_rh.reponse.controle import controle_apres_appel, refus_avant_appel
 from assistant_rh.reponse.generation import generer
+from assistant_rh.secteur import Secteur, verifier_secteur
 
 MESSAGE_QUESTION_VIDE = "Posez une question sur le droit du travail (congés, préavis, durée du travail…)."
 
@@ -32,9 +31,13 @@ class ServiceIndisponible(Exception):
 
 
 class Assistant:
+    """`consigne` et `message_refus` viennent du secteur (`Secteur.consigne`, `Secteur.message_refus`)."""
+
     def __init__(self, recherche: Recherche, client, modele: str, mode: Mode, seuils: dict[str, float],
-                 effort: str = EFFORT_REPONSE):
+                 effort: str = EFFORT_REPONSE, *, consigne: str, message_refus: str):
         self._recherche = recherche
+        self._consigne = consigne
+        self._message_refus = message_refus
         self._effort = effort
         self._client = client
         self._modele = modele
@@ -56,7 +59,8 @@ class Assistant:
             if raison:
                 return self._refus(raison, passages, 0.0, debut)
 
-            resultat = generer(question, notes, self._modele, self._client, effort=self._effort)
+            resultat = generer(question, notes, self._modele, self._client, consigne=self._consigne,
+                               effort=self._effort)
         except _PANNES as e:
             raise ServiceIndisponible(str(e) or type(e).__name__) from e
         except anthropic.APIStatusError as e:
@@ -76,25 +80,29 @@ class Assistant:
                        duree_s=time.perf_counter() - debut, modele=modele, appuis=resultat.appuis)
 
     def _refus(self, raison: str, passages, cout: float, debut: float, modele: str | None = None) -> Reponse:
-        return Reponse(texte=MESSAGE_REFUS, citations=[], refus=True, raison_refus=raison,
+        return Reponse(texte=self._message_refus, citations=[], refus=True, raison_refus=raison,
                        phrases_sans_source=[], passages=passages, cout_usd=cout,
                        duree_s=time.perf_counter() - debut, modele=modele or self._modele)
 
 
-def charger_assistant() -> Assistant:
-    """Assistant réel : lit `data/` et `config.py`, crée les clients Voyage et Anthropic."""
+def charger_assistant(secteur: Secteur) -> Assistant:
+    """Assistant réel du secteur : lit ses passages et son index (`secteurs/<nom>/`), sa fiche (socle, seuils,
+    consigne) et `config.py` (modèle, effort, mode), crée les clients Voyage et Anthropic."""
+    index_dir, passages_jsonl = secteur.index_dir, secteur.passages_jsonl
     for nom in ("vecteurs.npy", "ids.json", "bm25.pkl"):
-        if not (INDEX_DIR / nom).exists():
-            raise FileNotFoundError(f"Index absent : {INDEX_DIR / nom}. Construire les index avant de lancer l'assistant.")
-    if not PASSAGES_JSONL.exists():
-        raise FileNotFoundError(f"Passages absents : {PASSAGES_JSONL}. Lancer la collecte du corpus d'abord.")
+        if not (index_dir / nom).exists():
+            raise FileNotFoundError(f"Index absent : {index_dir / nom}. Construire les index avant de lancer l'assistant.")
+    if not passages_jsonl.exists():
+        raise FileNotFoundError(f"Passages absents : {passages_jsonl}. Lancer la collecte du corpus d'abord.")
 
     load_dotenv()
     for cle in ("VOYAGE_API_KEY", "ANTHROPIC_API_KEY"):
         if not os.environ.get(cle):
             raise ServiceIndisponible(f"{cle} absente : la mettre dans .env ou dans l'environnement.")
 
-    passages = lire_passages(PASSAGES_JSONL)
-    recherche = Recherche(passages, IndexMotsCles.charger(INDEX_DIR / "bm25.pkl"), IndexVecteurs.charger(INDEX_DIR),
-                          VectoriseurVoyage(), ReclasseurVoyage())
-    return Assistant(recherche, anthropic.Anthropic(), MODELE_RETENU, MODE_RECHERCHE, SEUILS, effort=EFFORT_RETENU)
+    passages = lire_passages(passages_jsonl)
+    verifier_secteur(secteur, passages)
+    recherche = Recherche(passages, IndexMotsCles.charger(index_dir / "bm25.pkl"), IndexVecteurs.charger(index_dir),
+                          VectoriseurVoyage(), ReclasseurVoyage(), socle_ids=secteur.socle)
+    return Assistant(recherche, anthropic.Anthropic(), MODELE_RETENU, MODE_RECHERCHE, dict(secteur.seuils),
+                     effort=EFFORT_RETENU, consigne=secteur.consigne, message_refus=secteur.message_refus)

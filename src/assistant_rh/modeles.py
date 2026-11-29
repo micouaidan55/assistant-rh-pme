@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-Niveau = Literal["loi", "convention", "accord_entreprise", "reglement_interieur"]
+Niveau = Literal["loi", "convention", "accord_entreprise", "reglement_interieur", "contrat", "document_interne"]
 
 
 class Passage(BaseModel):

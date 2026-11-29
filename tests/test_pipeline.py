@@ -8,11 +8,14 @@ from assistant_rh.pipeline import Assistant, ServiceIndisponible
 from assistant_rh.recherche.hybride import Recherche
 from assistant_rh.recherche.motscles import IndexMotsCles
 from assistant_rh.recherche.vecteurs import IndexVecteurs
-from assistant_rh.reponse.consigne import MESSAGE_REFUS
+from assistant_rh.secteur import charger_secteur
 from tests.faux import (FauxClientAnthropic, FauxReclasseur, FauxVectoriseur, _gros_corpus, citation_sr,
                         fausse_reponse)
 
 PASSAGES = _gros_corpus()
+DENTAIRE = charger_secteur("cabinet_dentaire")
+MESSAGE_REFUS = DENTAIRE.message_refus
+TEXTES = dict(consigne=DENTAIRE.consigne, message_refus=MESSAGE_REFUS)
 
 
 def _assistant(reponse=None, seuils=None, client=None, vectoriseur=None):
@@ -22,7 +25,7 @@ def _assistant(reponse=None, seuils=None, client=None, vectoriseur=None):
     if client is None:
         reponse = reponse or fausse_reponse([("Le congé dure 4 jours.", [citation_sr(0, "mariage")])])
         client = FauxClientAnthropic(reponse)
-    return Assistant(recherche, client, "claude-opus-5-5", "hybride_reclasse", seuils or {}), client, fv
+    return Assistant(recherche, client, "claude-opus-5-5", "hybride_reclasse", seuils or {}, **TEXTES), client, fv
 
 
 def test_question_vide_pas_d_appel():
@@ -119,10 +122,10 @@ def test_reponse_complete_porte_cout_duree_modele_et_passages():
     assert r.cout_usd > 0 and r.duree_s >= 0 and r.modele == "claude-opus-5-5" and len(r.passages) == 8
 
 
-def test_charger_assistant_sans_index_leve_une_erreur_claire(tmp_path, monkeypatch):
-    monkeypatch.setattr(pipeline, "INDEX_DIR", tmp_path)
+def test_charger_assistant_sans_index_leve_une_erreur_claire(tmp_path):
+    secteur = DENTAIRE.model_copy(update={"dossier": tmp_path})
     with pytest.raises(FileNotFoundError, match="vecteurs.npy"):
-        pipeline.charger_assistant()
+        pipeline.charger_assistant(secteur)
 
 
 # --- Tâche 11 ---
@@ -135,7 +138,8 @@ def test_effort_par_defaut_low_et_reglable():
     recherche = Recherche(PASSAGES, IndexMotsCles.construire(PASSAGES), IndexVecteurs.construire(PASSAGES, fv),
                           fv, FauxReclasseur())
     client2 = FauxClientAnthropic(fausse_reponse([("Le congé dure 4 jours.", [citation_sr(0, "mariage")])]))
-    Assistant(recherche, client2, "claude-opus-5-5", "hybride_reclasse", {}, effort="medium").repondre("mariage ?")
+    Assistant(recherche, client2, "claude-opus-5-5", "hybride_reclasse", {}, effort="medium",
+              **TEXTES).repondre("mariage ?")
     assert client2.appels[-1][1]["output_config"] == {"effort": "medium"}
 
 
@@ -152,10 +156,12 @@ def test_charger_assistant_prend_le_modele_retenu(monkeypatch):
     monkeypatch.setattr(pipeline, "load_dotenv", lambda *a, **k: None)
     monkeypatch.setattr(pipeline, "VectoriseurVoyage", lambda: FauxVectoriseur())
     monkeypatch.setattr(pipeline, "ReclasseurVoyage", lambda: FauxReclasseur())
-    if not (config.INDEX_DIR / "vecteurs.npy").exists():
+    if not (DENTAIRE.index_dir / "vecteurs.npy").exists():
         pytest.skip("index absent")
-    a = pipeline.charger_assistant()
-    assert a._modele == config.MODELE_RETENU and a._effort == config.EFFORT_RETENU and a._seuils == config.SEUILS
+    a = pipeline.charger_assistant(DENTAIRE)
+    assert a._modele == config.MODELE_RETENU and a._effort == config.EFFORT_RETENU and a._seuils == DENTAIRE.seuils
+    assert a._consigne == DENTAIRE.consigne and a._message_refus == DENTAIRE.message_refus
+    assert a._recherche._socle_ids == DENTAIRE.socle
 
 
 def test_repli_cout_et_modele_d_apres_le_modele_qui_a_repondu():

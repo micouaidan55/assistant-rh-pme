@@ -4,10 +4,18 @@ from anthropic.types.beta import BetaThinkingBlock
 
 from assistant_rh.modeles import Citation, Passage
 from assistant_rh.recherche.hybride import PassageNote
-from assistant_rh.reponse.consigne import CONSIGNE
 from assistant_rh.reponse.controle import controle_apres_appel
-from assistant_rh.reponse.generation import blocs_search_result, generer
+from assistant_rh.reponse.generation import blocs_search_result
+from assistant_rh.reponse.generation import generer as _generer
+from assistant_rh.secteur import charger_secteur
 from tests.faux import FauxClientAnthropic, citation_sr, fausse_reponse
+
+CONSIGNE = charger_secteur("cabinet_dentaire").consigne
+
+
+def generer(*args, consigne=CONSIGNE, effort="low", **kw):
+    """`generer` avec la consigne du dentaire et l'effort bas, sauf mention contraire."""
+    return _generer(*args, consigne=consigne, effort=effort, **kw)
 
 
 def PN(note=0.5, note_type="reclasseur", id="CT:L3142-4", article="L3142-4", titre="Code du travail",
@@ -248,3 +256,9 @@ def test_generation_modele_absent_de_la_reponse_garde_le_modele_demande():
     rep = fausse_reponse([("Quatre jours.", [])])
     object.__setattr__(rep, "model", None)
     assert generer("q", [PN_L3142_4], "claude-haiku-5-5", FauxClientAnthropic(rep)).modele == "claude-haiku-5-5"
+
+
+def test_consigne_du_secteur_envoyee_telle_quelle():
+    client = FauxClientAnthropic(REPONSE_2_CITATIONS)
+    _generer("q", [PN_L3142_4], "claude-opus-5-5", client, consigne="Consigne d'essai.", effort="low")
+    assert client.appels[0][1]["system"][0]["text"] == "Consigne d'essai."

@@ -1,11 +1,12 @@
 """Réponses toutes faites pour les tests de l'interface, sur de vrais passages du corpus."""
 
-from assistant_rh.config import PASSAGES_JSONL
 from assistant_rh.corpus.stockage import lire_passages
 from assistant_rh.modeles import Citation, Reponse
-from assistant_rh.reponse.consigne import MESSAGE_REFUS
+from assistant_rh.secteur import charger_secteur
 
-_PASSAGES = {p.id: p for p in lire_passages(PASSAGES_JSONL)}
+_DENTAIRE = charger_secteur("cabinet_dentaire")
+MESSAGE_REFUS = _DENTAIRE.message_refus
+_PASSAGES = {p.id: p for p in lire_passages(_DENTAIRE.passages_jsonl)}
 
 PHRASE_ACCORD = ("L'accord d'entreprise du cabinet prévoit 4 jours pour un mariage ou un Pacs, "
                  "quelle que soit l'ancienneté.")

@@ -6,7 +6,7 @@ import pytest
 from assistant_rh.corpus.entreprise import importer_document_entreprise
 
 FIX = Path(__file__).parent / "fixtures"
-ENTREPRISE = Path(__file__).parents[1] / "data" / "entreprise"
+ENTREPRISE = Path(__file__).parents[1] / "secteurs" / "cabinet_dentaire" / "documents"
 D = date(2026, 11, 27)
 
 
