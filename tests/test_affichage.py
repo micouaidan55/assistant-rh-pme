@@ -2,8 +2,19 @@ from datetime import date
 
 from app.affichage import (autres_passages, date_des_textes, etiquette, passage_html, raison_lisible, reponse_html,
                            sources_citees)
+from assistant_rh.modeles import Passage
+from assistant_rh.secteur import charger_secteur
 from tests.reponses_faites import (PHRASE_ACCORD, PHRASE_MINIMUM, PHRASE_REGLE, PHRASE_SANS_SOURCE, passage,
                                    reponse_conflit, reponse_refus)
+
+NIVEAUX = charger_secteur("cabinet_dentaire").niveaux
+
+
+def test_etiquette_niveaux_du_secteur_contrat_et_document_interne():
+    p = passage("CT:L3141-3").model_copy(update={"niveau": "contrat", "titre_texte": "CGV"})
+    assert "conditions générales" in etiquette(p, {"contrat": "conditions générales de vente"})
+    p2 = Passage.model_validate({**p.model_dump(), "niveau": "document_interne"})
+    assert "document_interne" in etiquette(p2, NIVEAUX)  # libellé absent : pas d'erreur
 
 
 def test_sources_citees_numerotees_dans_l_ordre_des_citations():
@@ -62,9 +73,9 @@ def test_autres_passages_hors_citations_et_socle_marque():
 
 
 def test_etiquette_document_invente_et_lien_legifrance():
-    assert "document inventé" in etiquette(passage("AE:Article 6"))
-    assert "legifrance.gouv.fr" not in etiquette(passage("AE:Article 6"))
-    e = etiquette(passage("CT:L3141-3"))
+    assert "document inventé" in etiquette(passage("AE:Article 6"), NIVEAUX)
+    assert "legifrance.gouv.fr" not in etiquette(passage("AE:Article 6"), NIVEAUX)
+    e = etiquette(passage("CT:L3141-3"), NIVEAUX)
     assert "Code du travail" in e and "L3141-3" in e and "20/11/2026" in e and "legifrance.gouv.fr" in e
 
 

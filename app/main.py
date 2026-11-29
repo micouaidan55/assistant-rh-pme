@@ -1,10 +1,13 @@
-"""Interface Streamlit de l'assistant RH : `uv run streamlit run app/main.py`.
+"""Interface Streamlit « Un RAG fiable, deux secteurs » : `uv run streamlit run app/main.py`.
 
-Trois onglets : poser une question (5 exemples précalculés + question libre sous plafond), évaluation, coûts.
-Pour les tests, un faux assistant peut être placé dans `st.session_state["assistant"]`.
+Un sélecteur de secteur (fiches de `secteurs/`, ou de `ASSISTANT_RH_SECTEURS` pour les tests), puis trois onglets :
+poser une question (5 exemples précalculés + question libre sous plafond, commun à tous les secteurs), évaluation,
+coûts. Sous chaque réponse, le volet « Sous le capot ». Pour les tests, un faux assistant peut être placé dans
+`st.session_state["assistant"]` : un objet (servi pour tous les secteurs) ou un dict {nom du secteur: assistant}.
 """
 
 import html
+import os
 import sys
 from pathlib import Path
 
@@ -19,37 +22,68 @@ from app.affichage import (autres_passages, date_des_textes, etiquette, passage_
                            reponse_html, sources_citees, titre_court)
 from app.exemples import charger_exemples, chemin_exemples  # noqa: E402
 from app.plafond import Plafond, dossier_compteur, poser_question  # noqa: E402
+from app.sous_le_capot import afficher_sous_le_capot  # noqa: E402
 from assistant_rh.config import (AVERTISSEMENT, PLAFOND_QUESTIONS_JOUR, QUESTION_MAX,  # noqa: E402
-                                 SECTEUR_DEFAUT)
+                                 SECTEUR_DEFAUT, SECTEURS_DIR)
 from assistant_rh.corpus.stockage import lire_passages  # noqa: E402
 from assistant_rh.modeles import Reponse  # noqa: E402
 from assistant_rh.pipeline import charger_assistant  # noqa: E402
-from assistant_rh.secteur import charger_secteur  # noqa: E402
+from assistant_rh.secteur import Secteur, charger_secteur, secteurs_disponibles  # noqa: E402
 
-st.set_page_config(page_title="Assistant RH · cabinets dentaires", page_icon="⚖️", layout="wide")
+st.set_page_config(page_title="Un RAG fiable, deux secteurs", page_icon="⚖️", layout="wide")
 
-SECTEUR = charger_secteur(SECTEUR_DEFAUT)  # le choix du secteur viendra plus tard
+TITRE_COURT = 40  # au-delà, le niveau est nommé par son libellé (« convention collective ») plutôt que son titre
+
+
+def _racine() -> str:
+    """`ASSISTANT_RH_SECTEURS` (tests) remplace le dossier `secteurs/` du projet."""
+    return os.environ.get("ASSISTANT_RH_SECTEURS") or str(SECTEURS_DIR)
+
+
+@st.cache_resource
+def _secteurs(racine: str) -> dict[str, Secteur]:
+    """Titre affiché → secteur, le secteur par défaut en premier puis l'ordre alphabétique des dossiers."""
+    noms = secteurs_disponibles(Path(racine))
+    noms.sort(key=lambda n: n != SECTEUR_DEFAUT)
+    secteurs = [charger_secteur(n, racine=Path(racine)) for n in noms]
+    return {s.titre: s for s in secteurs}
 
 
 @st.cache_data
-def _dates() -> tuple[str, str]:
-    passages = lire_passages(SECTEUR.passages_jsonl)
-    par_niveau = {}
+def _dates(racine: str, nom: str) -> tuple[str, str, str]:
+    """(date « à jour au », détail par niveau de texte officiel, libellés des documents inventés)."""
+    secteur = charger_secteur(nom, racine=Path(racine))
+    passages = lire_passages(secteur.passages_jsonl)
+    par_niveau, titres, inventes = {}, {}, []
     for p in passages:
-        if not p.invente:
-            par_niveau[p.niveau] = max(par_niveau.get(p.niveau, p.date_version), p.date_version)
-    detail = (f"Code du travail au {par_niveau['loi']:%d/%m/%Y}, convention collective au "
-              f"{par_niveau['convention']:%d/%m/%Y}.")
-    return f"{date_des_textes(passages):%d/%m/%Y}", detail
+        if p.invente:
+            libelle = secteur.niveaux.get(p.niveau, p.niveau)
+            if libelle not in inventes:
+                inventes.append(libelle)
+            continue
+        par_niveau[p.niveau] = max(par_niveau.get(p.niveau, p.date_version), p.date_version)
+        titres.setdefault(p.niveau, set()).add(p.titre_texte)
+    morceaux = []
+    for niveau, jour in par_niveau.items():
+        nom_texte = next(iter(titres[niveau])) if len(titres[niveau]) == 1 else ""
+        if not nom_texte or len(nom_texte) > TITRE_COURT:
+            nom_texte = secteur.niveaux.get(niveau, niveau)
+        morceaux.append(f"{nom_texte} au {jour:%d/%m/%Y}")
+    detail = ", ".join(morceaux)
+    detail = detail[:1].upper() + detail[1:] + "." if detail else ""
+    return f"{date_des_textes(passages):%d/%m/%Y}", detail, ", ".join(inventes)
 
 
 @st.cache_resource(show_spinner="Chargement des textes et de l'index…")
-def _assistant_reel():
-    return charger_assistant(SECTEUR)
+def _assistant_reel(racine: str, nom: str):
+    return charger_assistant(charger_secteur(nom, racine=Path(racine)))
 
 
 def _assistant():
-    return st.session_state.get("assistant") or _assistant_reel()
+    faux = st.session_state.get("assistant")
+    if isinstance(faux, dict):
+        faux = faux.get(SECTEUR.nom)
+    return faux or _assistant_reel(_racine(), SECTEUR.nom)
 
 
 @st.cache_data
@@ -57,8 +91,23 @@ def _exemples(chemin: str) -> dict[str, dict]:
     return {q: r.model_dump(mode="json") for q, r in charger_exemples(Path(chemin)).items()}
 
 
-DATE, DETAIL_DATES = _dates()
+SECTEURS = _secteurs(_racine())
+if not SECTEURS:
+    st.error("Aucun secteur trouvé (dossier `secteurs/`).")
+    st.stop()
+
+st.title("Un RAG fiable, deux secteurs")
+_titre = st.radio("Secteur", list(SECTEURS), key="secteur", horizontal=True, label_visibility="collapsed")
+SECTEUR = SECTEURS[_titre]
+if st.session_state.get("secteur_affiche") != SECTEUR.nom:
+    # changement de secteur : la réponse affichée et le message venaient de l'autre secteur
+    st.session_state["secteur_affiche"] = SECTEUR.nom
+    st.session_state.pop("affiche", None)
+    st.session_state.pop("message", None)
+
+DATE, DETAIL_DATES, INVENTES = _dates(_racine(), SECTEUR.nom)
 TEXTE_AVERTISSEMENT = "⚠️ " + AVERTISSEMENT.format(date=DATE)
+NOTE_INVENTES = f"Inventés pour la démo : {INVENTES}." if INVENTES else ""
 
 
 def _afficher_reponse(question: str, reponse: Reponse, exemple: bool) -> None:
@@ -80,6 +129,7 @@ def _afficher_reponse(question: str, reponse: Reponse, exemple: bool) -> None:
             st.caption(f"Coût de cette question : {reponse.cout_usd:.3f} $ · {reponse.duree_s:.1f} s · "
                        f"{resultats.nom_modele(reponse.modele)}".replace(".", ",", 2))
         st.caption(TEXTE_AVERTISSEMENT)
+        afficher_sous_le_capot(reponse)
     with droite:
         st.subheader("Sources")
         sources = sources_citees(reponse)
@@ -89,7 +139,7 @@ def _afficher_reponse(question: str, reponse: Reponse, exemple: bool) -> None:
             st.caption("Aucune source citée.")
         for s in sources:
             with st.expander(f"[{s.numero}] {titre_court(s.passage)}"):
-                st.markdown(etiquette(s.passage))
+                st.markdown(etiquette(s.passage, SECTEUR.niveaux))
                 st.markdown(passage_html(s.passage.texte, s.extraits), unsafe_allow_html=True)
         autres = autres_passages(reponse, SECTEUR.socle)
         if autres:
@@ -99,23 +149,22 @@ def _afficher_reponse(question: str, reponse: Reponse, exemple: bool) -> None:
                 for p, socle in autres:
                     role = (" · *règle qui dit quel texte l'emporte, toujours donnée quand plusieurs niveaux "
                             "de textes se croisent*") if socle else ""
-                    st.markdown(f"**{titre_court(p)}**{role}  \n{etiquette(p)}")
+                    st.markdown(f"**{titre_court(p)}**{role}  \n{etiquette(p, SECTEUR.niveaux)}")
                     st.markdown(passage_html(p.texte, []), unsafe_allow_html=True)
                     st.divider()
 
 
 def onglet_question() -> None:
     st.markdown(
-        "Posez une question de droit du travail sur un cabinet dentaire. L'assistant cherche dans le Code du "
-        "travail, la convention collective des cabinets dentaires (IDCC 1619) et deux documents **inventés** "
-        "du « Cabinet dentaire des Tilleuls » (règlement intérieur, accord d'entreprise), puis répond en citant "
+        f"**{SECTEUR.titre}.** {SECTEUR.description} L'assistant cherche dans ces textes, puis répond en citant "
         "ses sources. S'il ne trouve pas la réponse dans ces textes, il le dit au lieu d'inventer.")
 
     exemples = _exemples(str(chemin_exemples(SECTEUR)))
     st.markdown("**Exemples** (réponses préparées à l'avance, instantanées) :")
     for i, q in enumerate(SECTEUR.exemples):
         if st.button(q, key=f"exemple-{i}", disabled=q not in exemples):
-            st.session_state["affiche"] = {"question": q, "reponse": exemples[q], "exemple": True}
+            st.session_state["affiche"] = {"question": q, "reponse": exemples[q], "exemple": True,
+                                           "secteur": SECTEUR.nom}
             st.session_state.pop("message", None)
     if len(exemples) < len(SECTEUR.exemples):
         st.caption("Exemples indisponibles : lancer `uv run python scripts/precalculer_exemples.py`.")
@@ -128,7 +177,7 @@ def onglet_question() -> None:
             reponse, message = poser_question(question, _assistant, plafond)
         if reponse is not None:
             st.session_state["affiche"] = {"question": question.strip(), "reponse": reponse.model_dump(mode="json"),
-                                           "exemple": False}
+                                           "exemple": False, "secteur": SECTEUR.nom}
             st.session_state.pop("message", None)
         else:
             st.session_state["message"] = message
@@ -143,21 +192,29 @@ def onglet_question() -> None:
         else:
             st.warning(message)
     affiche = st.session_state.get("affiche")
-    if affiche:
+    if affiche and affiche.get("secteur") == SECTEUR.nom:
         st.divider()
         _afficher_reponse(affiche["question"], Reponse.model_validate(affiche["reponse"]), affiche["exemple"])
 
 
+MESURES_A_VENIR = ("Mesures à venir pour ce secteur : le jeu de questions et l'évaluation complète ne sont pas "
+                   "encore faits.")
+
+
 @st.cache_data
-def _evaluation():
-    m = resultats.mesures(SECTEUR, "test")
-    return (m, resultats.tableau_objectifs(m), resultats.pourquoi_retenu(SECTEUR, m), resultats.couts_par_config(m),
-            {c: len(resultats.lignes(SECTEUR, c)) for c in m})
+def _evaluation(racine: str, nom: str):
+    secteur = charger_secteur(nom, racine=Path(racine))
+    m = resultats.mesures(secteur, "test")
+    return (m, resultats.tableau_objectifs(m), resultats.pourquoi_retenu(secteur, m), resultats.couts_par_config(m),
+            {c: len(resultats.lignes(secteur, c)) for c in m})
 
 
 def onglet_evaluation() -> None:
+    if not resultats.disponibles(SECTEUR):
+        st.info(MESURES_A_VENIR)
+        return
     try:
-        m, tableau, pourquoi, _, nb = _evaluation()
+        m, tableau, pourquoi, _, nb = _evaluation(_racine(), SECTEUR.nom)
     except (FileNotFoundError, KeyError) as e:
         st.info(f"Résultats d'évaluation absents ({e}).")
         return
@@ -187,8 +244,11 @@ def onglet_evaluation() -> None:
 
 
 def onglet_couts() -> None:
+    if not resultats.disponibles(SECTEUR):
+        st.info(MESURES_A_VENIR)
+        return
     try:
-        m, _, _, couts, _ = _evaluation()
+        m, _, _, couts, _ = _evaluation(_racine(), SECTEUR.nom)
     except (FileNotFoundError, KeyError) as e:
         st.info(f"Résultats d'évaluation absents ({e}).")
         return
@@ -212,9 +272,8 @@ def onglet_couts() -> None:
                "toute l'évaluation, et le juge (environ 0,02 $ par réponse jugée), qui ne sert qu'à la mesure.")
 
 
-st.title("Assistant RH · Cabinets dentaires (IDCC 1619)")
 st.warning(TEXTE_AVERTISSEMENT)
-st.caption(f"{DETAIL_DATES} Le règlement intérieur et l'accord d'entreprise sont inventés pour la démo.")
+st.caption(f"{DETAIL_DATES} {NOTE_INVENTES}".strip())
 
 onglet1, onglet2, onglet3 = st.tabs(["Poser une question", "Évaluation", "Coûts"])
 with onglet1:
@@ -227,4 +286,4 @@ with onglet3:
 st.divider()
 st.caption("Source : DILA / Légifrance, Licence Ouverte / Open Licence 2.0 (Etalab), "
            "https://www.etalab.gouv.fr/licence-ouverte-open-licence/ ; textes redécoupés par article. "
-           "Le règlement intérieur et l'accord d'entreprise du cabinet sont inventés.")
+           "Les documents d'entreprise de chaque secteur sont inventés pour la démo.")

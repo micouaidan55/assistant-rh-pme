@@ -126,7 +126,7 @@ def test_reponse_numerotee_et_sources_a_droite(env):
     _bouton(at, EXEMPLES[0]).click().run()
     textes = _textes(at)
     assert "[1]" in textes and "[3]" in textes
-    labels = [e.label for e in at.expander]
+    labels = [e.label for e in at.expander if e.label != "Sous le capot"]  # le volet est à gauche
     assert labels[0].startswith("[1]") and labels[2].startswith("[3]")
     assert any(l.startswith("Autres textes consultés") for l in labels)
     assert "<mark>" in textes
@@ -171,3 +171,101 @@ def test_onglet_couts_ne_promet_pas_un_cout_borne(env):
     textes = _textes(_lancer())
     assert "au plus environ" not in textes
     assert "tant que le service ne redémarre pas" in textes
+
+
+# --- Deux secteurs de test (A et B) dans tmp_path, via ASSISTANT_RH_SECTEURS ---
+
+QUESTIONS_A = [f"Question A numéro {i} ?" for i in range(5)]
+QUESTIONS_B = [f"Question B numéro {i} ?" for i in range(5)]
+
+
+def _secteur_test(racine, nom, titre, questions):
+    import yaml
+    from assistant_rh.corpus.stockage import ecrire_passages
+    from tests.reponses_faites import passage
+    d = racine / nom
+    d.mkdir(parents=True)
+    fiche = {"titre": titre, "description": f"Secteur d'essai {nom}.",
+             "niveaux": {"loi": "loi", "accord_entreprise": "accord d'entreprise", "convention": "convention",
+                         "contrat": "contrat"},
+             "socle": [], "seuils": {}, "exemples": questions, "message_refus": "Je ne sais pas."}
+    (d / "secteur.yaml").write_text(yaml.safe_dump(fiche, allow_unicode=True), encoding="utf-8")
+    (d / "consigne.md").write_text("Réponds.\n", encoding="utf-8")
+    (d / "juge.md").write_text("Règles.\n", encoding="utf-8")
+    ecrire_passages([passage("CT:L3142-4"), passage("AE:Article 6")], d / "passages.jsonl")
+    (d / "exemples.json").write_text(json.dumps({"exemples": [
+        {"question": q, "reponse": reponse_conflit().model_dump(mode="json")} for q in questions]}), encoding="utf-8")
+
+
+@pytest.fixture
+def deux(tmp_path, monkeypatch):
+    racine = tmp_path / "secteurs"
+    _secteur_test(racine, "a_essai", "Secteur A · essai", QUESTIONS_A)
+    _secteur_test(racine, "b_essai", "Secteur B · essai", QUESTIONS_B)
+    monkeypatch.setenv("ASSISTANT_RH_SECTEURS", str(racine))
+    monkeypatch.delenv("ASSISTANT_RH_EXEMPLES", raising=False)
+    monkeypatch.setenv("ASSISTANT_RH_COMPTEUR_DIR", str(tmp_path / "compteur"))
+    return tmp_path
+
+
+def _boutons_exemples(at):
+    return [b.label for b in at.button if b.key and b.key.startswith("exemple-")]
+
+
+def test_titre_neutre(env):
+    at = _lancer()
+    assert at.title[0].value == "Un RAG fiable, deux secteurs"
+
+
+def test_selecteur_deux_secteurs(deux):
+    at = _lancer()
+    assert at.radio(key="secteur").options == ["Secteur A · essai", "Secteur B · essai"]
+
+
+def test_changer_de_secteur_change_les_exemples(deux):
+    at = _lancer()
+    assert _boutons_exemples(at) == QUESTIONS_A
+    _bouton(at, QUESTIONS_A[0]).click().run()
+    assert any(s.value == "Réponse" for s in at.subheader)
+    at.radio(key="secteur").set_value("Secteur B · essai").run()
+    assert not at.exception
+    assert _boutons_exemples(at) == QUESTIONS_B
+    assert not any(s.value == "Réponse" for s in at.subheader)
+    assert QUESTIONS_A[0] not in _textes(at)
+
+
+def test_evaluation_sans_resultats_mesures_a_venir(deux):
+    at = _lancer()
+    assert "mesures à venir" in _textes(at).lower()
+
+
+def test_exemple_sans_trace(env):
+    at = _lancer()
+    _bouton(at, EXEMPLES[0]).click().run()
+    assert not at.exception
+    assert any(e.label == "Sous le capot" for e in at.expander)
+    assert "détail non disponible pour cette réponse" in _textes(at)
+
+
+def test_reponse_avec_trace_montre_les_etapes(env):
+    from assistant_rh.modeles import Trace
+    r = reponse_conflit()
+    r.trace = Trace(seuil=0.5636, note_max=0.7, appel_modele=True, consigne="Réponds.", nb_candidats_reclassement=20)
+    at = _lancer(FauxAssistant(reponse=r))
+    at.text_area(key="question").input("Combien de jours pour un Pacs ?")
+    _bouton(at, "Demander").click().run()
+    assert not at.exception
+    textes = _textes(at)
+    assert "On cherche d'abord les mots exacts" in textes and "0.56" in textes
+
+
+def test_plafond_commun(deux):
+    _plafond_atteint(deux)
+    faux = FauxAssistant()
+    at = _lancer(faux)
+    for titre in ["Secteur A · essai", "Secteur B · essai"]:
+        at.radio(key="secteur").set_value(titre).run()
+        at.text_area(key="question").input("Combien de jours pour un Pacs ?")
+        _bouton(at, "Demander").click().run()
+        assert any("limite" in w.value.lower() for w in at.warning), titre
+    assert faux.questions == []

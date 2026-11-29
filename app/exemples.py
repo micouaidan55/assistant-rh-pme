@@ -14,7 +14,8 @@ from assistant_rh.secteur import Secteur
 
 
 def chemin_exemples(secteur: Secteur) -> Path:
-    """`ASSISTANT_RH_EXEMPLES` (tests) reste prioritaire sur le fichier du secteur."""
+    """`ASSISTANT_RH_EXEMPLES` (tests, un seul fichier pour tous les secteurs) reste prioritaire sur le fichier
+    du secteur ; sans elle, chaque secteur a ses propres exemples."""
     return Path(os.environ.get("ASSISTANT_RH_EXEMPLES") or secteur.exemples_json)
 
 

@@ -47,6 +47,11 @@ def fichiers(secteur: Secteur) -> dict[str, Path]:
     return {c: trouves[c] for c in sorted(trouves, key=lambda c: ORDRE.index(c) if c in ORDRE else 99)}
 
 
+def disponibles(secteur: Secteur) -> bool:
+    """Vrai si le secteur a au moins un fichier de résultats complet (sinon : « mesures à venir »)."""
+    return secteur.resultats_dir.is_dir() and bool(fichiers(secteur))
+
+
 def lignes(secteur: Secteur, config: str):
     _, ls = lire_resultats(secteur, fichiers(secteur)[config])
     return ls

@@ -16,8 +16,6 @@ from assistant_rh.reponse.generation import _decouper
 
 INFOBULLE_SANS_SOURCE = ("Phrase sans source : aucune citation ne l'appuie directement. C'est souvent une "
                          "conclusion tirée de la phrase précédente ; vérifiez-la dans les textes.")
-NIVEAUX = {"loi": "loi", "convention": "convention collective", "accord_entreprise": "accord d'entreprise",
-           "reglement_interieur": "règlement intérieur"}
 
 
 @dataclass
@@ -133,14 +131,14 @@ def passage_html(texte: str, extraits: list[str]) -> str:
     return rendu
 
 
-def etiquette(p: Passage) -> str:
-    """« Code du travail · L3141-3 · version du 20/11/2026 · Légifrance » (Markdown, avec lien), ou
-    « document inventé » pour le règlement intérieur et l'accord du cabinet fictif."""
+def etiquette(p: Passage, niveaux: dict[str, str]) -> str:
+    """« Code du travail · L3141-3 · loi, version du 20/11/2026 · Légifrance » (Markdown, avec lien), ou
+    « document inventé » pour les documents de l'entreprise fictive. `niveaux` : `Secteur.niveaux` (libellés)."""
     debut = f"{p.titre_texte} · {p.article}"
     if p.invente:
         return f"{debut} · document inventé pour la démo"
     lien = f" · [Légifrance]({p.url})" if p.url else ""
-    return f"{debut} · {NIVEAUX[p.niveau]}, version du {p.date_version:%d/%m/%Y}{lien}"
+    return f"{debut} · {niveaux.get(p.niveau, p.niveau)}, version du {p.date_version:%d/%m/%Y}{lien}"
 
 
 def titre_court(p: Passage) -> str:
