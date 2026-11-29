@@ -17,8 +17,11 @@ niveaux:
 #   L242-3  : est nulle toute clause par laquelle le consommateur abandonne son droit de rétractation ;
 #   L212-1  : définition de la clause abusive (déséquilibre significatif) ;
 #   L241-1  : les clauses abusives sont réputées non écrites (article d'ordre public) ;
-#   L217-21 : la garantie commerciale s'ajoute aux obligations légales de conformité, sans les remplacer.
-socle: ["CC:L221-29", "CC:L242-3", "CC:L212-1", "CC:L241-1", "CC:L217-21"]
+#   L217-21 : la garantie commerciale s'ajoute aux obligations légales de conformité, sans les remplacer ;
+#   L121-18 : la section du paiement supplémentaire sans consentement exprès (L121-17) est d'ordre public ;
+#   CGV:Article 1 : les CGV prévalent sur les consignes internes du service client (CGV avant le guide),
+#                   l'équivalent de L1321-3 pour le dentaire.
+socle: ["CC:L221-29", "CC:L242-3", "CC:L212-1", "CC:L241-1", "CC:L217-21", "CC:L121-18", "CGV:Article 1"]
 # Seuil provisoire : celui du dentaire, à recalibrer sur le jeu de dev de la boutique (tâche 10).
 seuils:
   reclasseur: 0.5636
@@ -66,10 +69,10 @@ sources:
   - type: document
     fichier: cgv.md
     niveau: contrat
-    titre: "Conditions générales de vente — Atelier Ombrelune (boutique inventée)"
+    titre: "Conditions générales de vente — Atelier Ombrelune (boutique inventée pour la démo)"
     date: 2026-11-29
   - type: document
     fichier: guide_service_client.md
     niveau: document_interne
-    titre: "Guide interne du service client — Atelier Ombrelune (boutique inventée)"
+    titre: "Guide interne du service client — Atelier Ombrelune (boutique inventée pour la démo)"
     date: 2026-11-29

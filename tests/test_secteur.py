@@ -97,6 +97,11 @@ def test_boutique_coherente_avec_ses_passages():
     lois = [p for p in passages if p.niveau == "loi"]
     assert all(p.url and p.url.startswith("https://www.legifrance.gouv.fr/") for p in lois)
     assert all(p.invente for p in passages if p.niveau != "loi")
+    assert all(p.titre_texte.endswith("(boutique inventée pour la démo)") for p in passages if p.invente)
+    # « les CGV engagent la boutique avant le guide » et l'ordre public de L121-17 sont aussi dans le socle
+    assert {"CGV:Article 1", "CC:L121-18"} <= set(s.socle)
+    cgv1 = next(p for p in passages if p.id == "CGV:Article 1")
+    assert "prévalent" in cgv1.texte and "consignes internes du service client" in cgv1.texte
     assert "consommation" in s.presentation_juge and "boutique inventée" in s.consigne
 
 

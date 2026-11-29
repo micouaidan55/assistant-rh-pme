@@ -16,9 +16,16 @@ Les numéros d'articles ont été relus dans le texte en vigueur, et deux pistes
 
 Thèmes retenus : information précontractuelle et prix, conditions générales, contrats à distance, rétractation (sauf les articles propres au contenu numérique), livraison et transfert des risques, garantie légale de conformité et mises à jour des biens connectés, garantie commerciale, clauses abusives, quelques pratiques commerciales (option cochée par défaut, numéro surtaxé, refus de vente), conservation du contrat, pièces détachées, médiation, sanctions. Résultat : 154 passages (118 de loi, 19 des CGV, 17 du guide).
 
-## 2026-11-29 : Socle de hiérarchie
+## 2026-11-29 : Socle de hiérarchie (complété plus bas, voir « Correctifs »)
 
 `CC:L221-29` (le chapitre des contrats à distance est d'ordre public), `CC:L242-3` (nullité de l'abandon du droit de rétractation), `CC:L212-1` (clause abusive), `CC:L241-1` (clause abusive réputée non écrite, article d'ordre public) et `CC:L217-21` (la garantie commerciale s'ajoute à la garantie légale). Ce sont les articles qui disent pourquoi la loi l'emporte sur une clause des CGV ou du guide dans les conflits de `documents/RECOUPEMENTS.md`. `CC:R212-1` (liste noire) n'est pas dans le socle : il est long et ne sert qu'à certains conflits, où la recherche doit le trouver. Les livraisons n'ont pas d'article d'ordre public propre (`L216-8` étend seulement le chapitre aux non-professionnels) : leurs conflits se tranchent par `L216-1`, `L216-2`, `L216-6` et les clauses abusives.
+
+## 2026-11-29 : Correctifs après relecture (socle, titres, L111-8)
+
+- **Socle complété** : `CGV:Article 1` (« Elles prévalent sur tout autre document de la boutique, notamment […] les consignes internes du service client ») porte la règle « les CGV engagent la boutique avant le guide », comme `L1321-3` pour le règlement intérieur dentaire ; il tranche les lignes 10, 18 et 24 de `documents/RECOUPEMENTS.md`. `CC:L121-18` (section du paiement supplémentaire sans consentement exprès d'ordre public) tranche la ligne 19 (option cochée par défaut, `L121-17`). Socle : 7 passages.
+- **Pas de socle pour les lignes 25, 26 et 27** (`L121-16` numéro surtaxé, `L612-4` médiation obligatoire, `L213-1` conservation) : chacun ne sert qu'à une question ; ils sont marqués « à poser en question simple (plusieurs textes), pas en conflit au sens du jeu » plutôt que d'alourdir chaque recherche.
+- **Titres des documents** : « Conditions générales de vente — Atelier Ombrelune (boutique inventée pour la démo) » et « Guide interne du service client — Atelier Ombrelune (boutique inventée pour la démo) ». Le titre entre dans le texte vectorisé : passages et index (BM25 et vecteurs) reconstruits, coût Voyage négligeable (≈ 0,002 $).
+- **`CC:L111-8` hors socle** : il rend d'ordre public le chapitre de l'obligation générale d'information (`L111-1` à `L111-7`). Pour une vente en ligne, la même information précontractuelle est due par `L221-5`, dont le chapitre est déjà d'ordre public par `CC:L221-29` (dans le socle) ; et le seul conflit d'information du tableau (délais « indicatifs », ligne 13) se tranche par `L216-1` et la clause présumée abusive `R212-2` 7°, réputée non écrite par `CC:L241-1` (dans le socle). `L111-8` ferait doublon ; il reste dans le corpus, trouvable par la recherche.
 
 ## 2026-11-29 : Seuil de refus
 
