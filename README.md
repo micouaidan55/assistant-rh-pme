@@ -6,7 +6,7 @@
 
 Le gérant d'une petite entreprise se pose chaque semaine des questions de droit du travail : combien de jours pour un Pacs, quel préavis pour une démission, une salariée peut-elle refuser une garde le dimanche ? La réponse est dans trois ou quatre textes qui ne disent pas la même chose, et une erreur peut finir aux prud'hommes. Cet assistant est un **RAG** (génération augmentée par recherche) : il cherche d'abord les passages utiles dans ses documents, puis demande à Claude de répondre **uniquement** à partir de ces passages, en les citant.
 
-**[Essayer la démo](LIEN_RENDER)** (5 exemples gratuits et instantanés, plus des questions libres dans la limite du jour)
+**[Essayer la démo](https://assistant-rh-pme.onrender.com)** (5 exemples gratuits et instantanés, plus des questions libres dans la limite du jour)
 
 ![Démo : réponse citée, conflit de textes tranché, refus hors sujet, onglet Évaluation](docs/demo.gif)
 
