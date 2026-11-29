@@ -167,7 +167,13 @@ def _questions(secteur: Secteur, jeu: str):
     return passages, [q for q in qs if jeu == "tous" or q.jeu == jeu]
 
 
-def passer(secteur: Secteur, config: str, jeu: str, limite: int | None, seuil: float, budget_usd: float) -> Path:
+def resoudre_seuil(secteur: Secteur, seuil: float | None) -> float:
+    """Seuil de refus de la passe : celui demandé, sinon celui de la fiche du secteur (0 = pas de refus)."""
+    return secteur.seuils.get(NOTE_TYPE, 0.0) if seuil is None else seuil
+
+
+def passer(secteur: Secteur, config: str, jeu: str, limite: int | None, seuil: float | None,
+           budget_usd: float) -> Path:
     load_dotenv(RACINE / ".env")
     modele, effort = CONFIGS[config]
     passages, questions = _questions(secteur, jeu)
@@ -183,6 +189,7 @@ def passer(secteur: Secteur, config: str, jeu: str, limite: int | None, seuil: f
                                                IndexVecteurs.charger(index_dir), vectoriseur, reclasseur,
                                                socle_ids=secteur.socle))
     client = anthropic.Anthropic()
+    seuil = resoudre_seuil(secteur, seuil)
     seuils = {NOTE_TYPE: seuil} if seuil > 0 else {}
     assistant = Assistant(recherche, client, modele, MODE_RECHERCHE, seuils, effort=effort,
                           consigne=secteur.consigne, message_refus=secteur.message_refus)
@@ -371,7 +378,8 @@ def main() -> None:
     p.add_argument("--config", choices=CONFIGS, required=True)
     p.add_argument("--jeu", choices=("dev", "test", "tous"), default="dev")
     p.add_argument("--limite", type=int)
-    p.add_argument("--seuil", type=float, default=0.0)
+    p.add_argument("--seuil", type=float, default=None,
+                   help="seuil de refus avant appel ; par défaut celui de la fiche du secteur (0 = aucun)")
     p.add_argument("--budget", type=float, default=BUDGET_USD)
     c = sous.add_parser("calibrer", parents=[commun])
     c.add_argument("--config", choices=CONFIGS, default="opus_low")

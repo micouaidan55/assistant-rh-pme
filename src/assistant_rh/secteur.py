@@ -4,6 +4,7 @@ qu'elle prévoit (titre, niveaux, socle de hiérarchie, seuils, exemples, textes
 """
 
 from pathlib import Path
+from typing import Any
 
 import yaml
 from pydantic import BaseModel, ConfigDict
@@ -28,6 +29,7 @@ class Secteur(BaseModel):
     seuils: dict[str, float]  # seuils de refus avant appel, par type de note ({"reclasseur": 0.5636})
     exemples: list[str]  # les questions d'exemple de la démo
     dossier: Path
+    sources: list[dict[str, Any]] = []  # d'où viennent les passages : {type: legi|kali|document, ...}
     consigne: str  # consigne.md, {BALISE_REFUS} remplacé
     message_refus: str
     consigne_juge: str  # juge.md : règles de priorité du secteur pour le juge
@@ -43,6 +45,10 @@ class Secteur(BaseModel):
     @property
     def documents_dir(self) -> Path:
         return self.dossier / "documents"
+
+    @property
+    def questions_brouillon_yaml(self) -> Path:
+        return self.dossier / "questions_brouillon.yaml"
 
     @property
     def exemples_json(self) -> Path:
@@ -72,16 +78,21 @@ def charger_secteur(nom: str, racine: Path = SECTEURS_DIR) -> Secteur:
     l'un manque, ValidationError si la fiche est mal formée (niveau inconnu, champ manquant ou en trop)."""
     dossier = Path(racine) / nom
     fiche = yaml.safe_load(_lire(dossier / FICHE)) or {}
+    interdits = sorted({"nom", "dossier"} & set(fiche))
+    if interdits:
+        raise ValueError(f"{dossier / FICHE} : {', '.join(interdits)} ne se met pas dans la fiche "
+                         "(le nom est celui du dossier)")
     consigne = _lire(dossier / CONSIGNE_MD).replace("{BALISE_REFUS}", BALISE_REFUS)
     return Secteur(nom=nom, dossier=dossier, consigne=consigne, consigne_juge=_lire(dossier / JUGE_MD), **fiche)
 
 
 def secteurs_disponibles(racine: Path = SECTEURS_DIR) -> list[str]:
-    """Noms des dossiers de `racine` qui ont une fiche `secteur.yaml`, triés."""
+    """Noms des dossiers de `racine` qui ont une fiche `secteur.yaml`, triés. Les dossiers commençant par « _ »
+    (le modèle `_modele`) sont ignorés."""
     racine = Path(racine)
     if not racine.is_dir():
         return []
-    return sorted(d.name for d in racine.iterdir() if (d / FICHE).is_file())
+    return sorted(d.name for d in racine.iterdir() if not d.name.startswith("_") and (d / FICHE).is_file())
 
 
 def verifier_secteur(s: Secteur, passages: list[Passage]) -> None:

@@ -1,9 +1,7 @@
-"""Construit `secteurs/<nom>/passages.jsonl` : Code du travail (legi-data) + IDCC 1619 (dump KALI de la DILA)
-+ documents inventés du Cabinet dentaire des Tilleuls (`secteurs/cabinet_dentaire/documents/`).
+"""Construit `secteurs/<nom>/passages.jsonl` d'après la clé `sources` de `secteur.yaml` : Code du travail
+(legi-data), convention collective (dump KALI de la DILA) et documents du secteur (`documents/`).
 
 Usage : uv run python scripts/construire_corpus.py [--secteur cabinet_dentaire]
-Les sources décrites ici sont celles du cabinet dentaire ; un autre secteur est refusé tant que ses sources ne
-sont pas décrites.
 
 Les sources sont des données non fiables : elles sont téléchargées dans data/brut/ (ignoré par git),
 lues avec json / xml.etree uniquement, jamais exécutées.
@@ -14,7 +12,6 @@ import logging
 import sys
 import urllib.request
 from collections import Counter
-from datetime import date
 from pathlib import Path
 
 from assistant_rh.config import DATA_DIR, SECTEUR_DEFAUT
@@ -22,19 +19,10 @@ from assistant_rh.corpus.dila import extraire_convention
 from assistant_rh.corpus.entreprise import importer_document_entreprise
 from assistant_rh.corpus.legifrance import importer_code_du_travail, importer_convention
 from assistant_rh.corpus.stockage import ecrire_passages
-from assistant_rh.secteur import charger_secteur, secteurs_disponibles, verifier_secteur
+from assistant_rh.modeles import Passage
+from assistant_rh.secteur import Secteur, charger_secteur, secteurs_disponibles, verifier_secteur
 
 BRUT = DATA_DIR / "brut"
-URL_LEGI = "https://raw.githubusercontent.com/SocialGouv/legi-data/master/data/LEGITEXT000006072050.json"
-URL_KALI = "https://echanges.dila.gouv.fr/OPENDATA/KALI/Freemium_kali_global_20261108-140000.tar.gz"
-DATE_CODE = date(2026, 11, 20)  # date de mise à jour du dépôt legi-data
-DATE_CONVENTION = date(2026, 11, 8)  # date du dump KALI complet (pas d'archives incrémentales)
-IDCC = "1619"
-DATE_DOCUMENTS_INVENTES = date(2026, 11, 26)  # date de rédaction
-DOCUMENTS_INVENTES = [
-    ("reglement_interieur.md", "reglement_interieur", "Règlement intérieur — Cabinet dentaire des Tilleuls"),
-    ("accord_entreprise.md", "accord_entreprise", "Accord d'entreprise — Cabinet dentaire des Tilleuls"),
-]
 
 
 def telecharger(url: str, dest: Path) -> None:
@@ -45,28 +33,48 @@ def telecharger(url: str, dest: Path) -> None:
     urllib.request.urlretrieve(url, dest)
 
 
+def _champs(source: dict, type_: str, *cles: str) -> list:
+    manquants = [c for c in cles if c not in source]
+    if manquants:
+        raise ValueError(f"source {type_} : champ(s) manquant(s) : {', '.join(manquants)}")
+    return [source[c] for c in cles]
+
+
+def construire(secteur: Secteur, brut: Path = BRUT) -> list[Passage]:
+    """Passages du secteur, dans l'ordre de ses `sources` ; télécharge dans `brut` ce qui n'y est pas déjà."""
+    if not secteur.sources:
+        raise ValueError(f"Secteur {secteur.nom} : la fiche n'a pas de `sources` (voir secteurs/_modele/secteur.yaml)")
+    passages: list[Passage] = []
+    for source in secteur.sources:
+        type_ = source.get("type")
+        if type_ == "legi":
+            url, jour = _champs(source, "legi", "url", "date")
+            code_json = brut / "legi" / url.rsplit("/", 1)[-1]
+            telecharger(url, code_json)
+            passages += importer_code_du_travail(code_json, jour)
+        elif type_ == "kali":
+            url, idcc, jour = _champs(source, "kali", "url", "idcc", "date")
+            archive = brut / "dila" / "kali_global.tar.gz"
+            extrait = brut / "dila" / f"extrait_{idcc}"
+            telecharger(url, archive)
+            if not extrait.exists():
+                print(f"{extraire_convention(archive, idcc, extrait)} fichiers extraits pour l'IDCC {idcc}")
+            passages += importer_convention(extrait, idcc, jour)
+        elif type_ == "document":
+            fichier, niveau, titre, jour = _champs(source, "document", "fichier", "niveau", "titre", "date")
+            passages += importer_document_entreprise(secteur.documents_dir / fichier, niveau, titre, jour)
+        else:
+            raise ValueError(f"Secteur {secteur.nom} : type de source inconnu : {type_!r} (legi, kali ou document)")
+    return passages
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--secteur", choices=secteurs_disponibles(), default=SECTEUR_DEFAUT)
     args = ap.parse_args()
-    if args.secteur != "cabinet_dentaire":
-        sys.exit(f"Arrêt : les sources du secteur {args.secteur} ne sont pas décrites dans ce script.")
     secteur = charger_secteur(args.secteur)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    code_json = BRUT / "legi" / "LEGITEXT000006072050.json"
-    archive = BRUT / "dila" / "kali_global.tar.gz"
-    extrait = BRUT / "dila" / f"extrait_{IDCC}"
-    telecharger(URL_LEGI, code_json)
-    telecharger(URL_KALI, archive)
-    if not extrait.exists():
-        print(f"{extraire_convention(archive, IDCC, extrait)} fichiers extraits pour l'IDCC {IDCC}")
-
-    passages = importer_code_du_travail(code_json, DATE_CODE) + importer_convention(
-        extrait, IDCC, DATE_CONVENTION
-    )
-    for fichier, niveau, titre in DOCUMENTS_INVENTES:
-        passages += importer_document_entreprise(secteur.documents_dir / fichier, niveau, titre,
-                                                 DATE_DOCUMENTS_INVENTES)
+    passages = construire(secteur)
     verifier_secteur(secteur, passages)
     ecrire_passages(passages, secteur.passages_jsonl)
 

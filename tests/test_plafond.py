@@ -132,7 +132,7 @@ def test_index_absent_au_chargement_traite_comme_une_panne(tmp_path):
     p = Plafond(tmp_path / "c.json", 1, _a_10h)
 
     def charger():
-        raise FileNotFoundError("Index absent : data/index/vecteurs.npy")
+        raise FileNotFoundError("Index absent : secteurs/cabinet_dentaire/index/vecteurs.npy")
 
     reponse, message = poser_question("Combien de jours ?", charger, p)
     assert reponse is None and "ne répond pas" in message

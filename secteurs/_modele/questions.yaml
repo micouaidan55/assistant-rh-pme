@@ -1,0 +1,16 @@
+# Jeu d'évaluation du secteur : questions validées à la main (la mesure refuse tout le reste).
+# Ne pas écrire à la main de zéro : lancer scripts/brouillon_questions.py --secteur <nom> (appel payant), qui écrit
+# questions_brouillon.yaml, relire chaque question, puis copier ici celles qu'on garde en passant
+# `valide_par_michael` à true. Format d'une question :
+#
+# - id: s01
+#   type: simple               # simple | conflit | hors_corpus | piege
+#   question: Combien de jours de congés payés par mois travaillé ?
+#   reponse_reference: 2,5 jours ouvrables par mois (L3141-3).
+#   articles_attendus:         # ids de passages de passages.jsonl (id exact, ou id de base sans « #n »)
+#   - CT:L3141-3
+#   doit_refuser: false        # vrai (et articles_attendus vide) pour hors_corpus
+#   incertain: false           # vrai si la référence n'est pas sûre
+#   jeu: dev                   # dev (réglages) | test (mesure finale, un tiers environ)
+#   valide_par_michael: false  # vrai seulement après relecture humaine
+[]

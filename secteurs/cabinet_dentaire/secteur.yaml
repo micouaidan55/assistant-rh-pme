@@ -31,3 +31,25 @@ exemples:
   # numéro d'article faux (proche de p03 et p06) : l'article existe mais parle des congés payés
   - "L'article L3141-3 du Code du travail fixe bien la durée de la période d'essai, non ?"
 message_refus: "Ce point n'est pas couvert par mes documents (Code du travail, convention des cabinets dentaires, documents du cabinet). Je préfère ne pas répondre plutôt que risquer une erreur."
+# D'où viennent les passages (lu par scripts/construire_corpus.py, dans cet ordre) :
+#   legi     : un code de legi-data (JSON)         -> url, date de mise à jour du dépôt
+#   kali     : une convention du dump KALI (DILA)  -> url, idcc, date du dump
+#   document : un fichier de documents/            -> fichier, niveau, titre, date de rédaction
+sources:
+  - type: legi
+    url: "https://raw.githubusercontent.com/SocialGouv/legi-data/master/data/LEGITEXT000006072050.json"
+    date: 2026-11-20
+  - type: kali
+    url: "https://echanges.dila.gouv.fr/OPENDATA/KALI/Freemium_kali_global_20261108-140000.tar.gz"
+    idcc: "1619"
+    date: 2026-11-08
+  - type: document
+    fichier: reglement_interieur.md
+    niveau: reglement_interieur
+    titre: "Règlement intérieur — Cabinet dentaire des Tilleuls"
+    date: 2026-11-26
+  - type: document
+    fichier: accord_entreprise.md
+    niveau: accord_entreprise
+    titre: "Accord d'entreprise — Cabinet dentaire des Tilleuls"
+    date: 2026-11-26

@@ -1,0 +1,53 @@
+# Fiche d'un nouveau secteur : copie de secteurs/_modele/ faite par scripts/nouveau_secteur.py.
+# Le nom du secteur est celui du dossier : ne pas mettre `nom:` ni `dossier:` ici. Tout ce qui est « À REMPLIR »
+# doit être remplacé avant de construire le corpus. Modèle de comparaison : secteurs/cabinet_dentaire/.
+
+# Titre affiché dans l'interface. À REMPLIR.
+titre: "Mon secteur · RH"
+# Une phrase pour l'interface : quels textes l'assistant connaît. À REMPLIR.
+description: >-
+  Droit du travail de mon secteur : Code du travail, convention collective (IDCC à préciser) et documents de
+  l'entreprise.
+
+# Niveaux de textes présents dans le corpus, et leur libellé affiché. Niveaux possibles : loi, convention,
+# accord_entreprise, reglement_interieur, contrat, document_interne. Chaque passage du corpus doit avoir un
+# niveau listé ici (contrôlé à la construction).
+niveaux:
+  loi: "loi"
+  convention: "convention collective"
+
+# Socle de hiérarchie des normes : ids de passages ajoutés à chaque recherche (par exemple les articles du
+# Code du travail qui disent quel texte prime). Chaque id doit exister dans le corpus. Vide : aucun socle.
+socle: ["CT:L2253-1", "CT:L2253-2", "CT:L2253-3"]
+
+# Seuil de refus avant appel, par type de note. Vide tant que rien n'est calibré ; après un premier passage sur
+# le jeu de dev : uv run python evals/run_complet.py calibrer --secteur <nom>, puis recopier le seuil ici.
+seuils: {}
+
+# Questions d'exemple de la démo (5 conseillées : une simple, un conflit, un hors sujet, du vocabulaire
+# familier, un faux numéro d'article). À REMPLIR.
+exemples:
+  - "Combien de jours de congés payés par mois travaillé ?"
+
+# Message affiché quand l'assistant refuse de répondre. À REMPLIR.
+message_refus: "Ce point n'est pas couvert par mes documents. Je préfère ne pas répondre plutôt que risquer une erreur."
+
+# D'où viennent les passages (lu par scripts/construire_corpus.py, dans cet ordre). À REMPLIR. Trois types :
+#   - type: legi       un code de legi-data (JSON)         : url, date (mise à jour du dépôt)
+#   - type: kali       une convention du dump KALI (DILA)  : url, idcc, date (du dump)
+#   - type: document   un fichier de documents/            : fichier, niveau, titre, date (de rédaction)
+# Exemple :
+#   sources:
+#     - type: legi
+#       url: "https://raw.githubusercontent.com/SocialGouv/legi-data/master/data/LEGITEXT000006072050.json"
+#       date: 2026-11-20
+#     - type: kali
+#       url: "https://echanges.dila.gouv.fr/OPENDATA/KALI/<archive>.tar.gz"
+#       idcc: "0000"
+#       date: 2026-11-08
+#     - type: document
+#       fichier: reglement_interieur.md
+#       niveau: reglement_interieur
+#       titre: "Règlement intérieur — Mon entreprise"
+#       date: 2026-11-26
+sources: []

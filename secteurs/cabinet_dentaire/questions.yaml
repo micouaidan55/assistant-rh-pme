@@ -1,7 +1,7 @@
 # Jeu d'évaluation de l'assistant RH (brouillon, à valider par Michael).
 # simple : 40, conflit : 15, hors_corpus : 15, piege : 10 ; environ un tiers en jeu « test ».
-# articles_attendus : ids de passages de data/passages.jsonl (id exact ou id de base sans « #n »).
-# Version lisible : evals/questions_a_valider.md (python evals/exporter_pour_validation.py).
+# articles_attendus : ids de passages de secteurs/cabinet_dentaire/passages.jsonl (id exact ou id de base sans « #n »).
+# Version lisible : questions_a_valider.md dans ce dossier.
 
 - id: s01
   type: simple

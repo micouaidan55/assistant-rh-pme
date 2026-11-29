@@ -39,7 +39,7 @@ def controle_apres_appel(r: ResultatGeneration) -> tuple[bool, list[str]]:
     """(refus forcé, phrases factuelles sans source).
 
     Refus forcé si le modèle a refusé ([REFUS] ou stop_reason refusal) ou si la réponse n'a aucune
-    citation. En cas de refus, la liste est vide : la réponse sera remplacée par MESSAGE_REFUS.
+    citation. En cas de refus, la liste est vide : la réponse sera remplacée par le message de refus du secteur (`Secteur.message_refus`).
     """
     if r.refus or not r.citations:
         return True, []
