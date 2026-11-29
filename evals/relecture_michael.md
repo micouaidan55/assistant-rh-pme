@@ -38,7 +38,7 @@ Pour chaque réponse : lire la question, la référence, la réponse et les cita
 
 > La réponse reprend exactement la référence : le directeur régional (DREETS) du lieu de l'employeur, 15 jours ouvrables d'instruction, silence valant homologation, rupture au plus tôt le lendemain de l'homologation. La précision sur les salariés protégés est exacte et bien sourcée. Toutes les citations sont fidèles.
 
-**Michael :** [ ] d'accord   [ ] pas d'accord   — commentaire : 
+**Michael :** [x] d'accord   [ ] pas d'accord   — commentaire : (relecture du 29/11/2026)
 
 
 ---
@@ -78,7 +78,7 @@ L'employeur n'est pas tenu de payer la période de préavis restant à courir.
 
 > La réponse est conforme à la référence : l'indemnité compensatrice est due sauf faute grave, la dispense doit être mentionnée dans la lettre de licenciement et le préavis non travaillé compte pour les congés payés. Les deux citations reflètent fidèlement leurs textes.
 
-**Michael :** [ ] d'accord   [ ] pas d'accord   — commentaire : 
+**Michael :** [x] d'accord   [ ] pas d'accord   — commentaire : (relecture du 29/11/2026)
 
 
 ---
@@ -134,7 +134,7 @@ Pour un congé pour événement familial ou une absence pour enfant malade, le s
 
 > La réponse reprend correctement les quatre critères de l'art. 6.2.1 de la convention et le renvoi du règlement intérieur (art. 7), mais omet le droit au congé simultané des conjoints ou partenaires de Pacs travaillant au cabinet (L3141-14), point secondaire. La citation 4 (D3141-6) ne contient que la communication un mois avant le départ ; l'interdiction de modifier les dates sauf force majeure qui lui est rattachée n'y figure pas.
 
-**Michael :** [ ] d'accord   [ ] pas d'accord   — commentaire : 
+**Michael :** [x] d'accord   [ ] pas d'accord   — commentaire : (relecture du 29/11/2026)
 
 
 ---
@@ -167,7 +167,7 @@ Pour un congé pour événement familial ou une absence pour enfant malade, le s
 
 > La réponse reprend fidèlement le mécanisme : application de L2232-21 et L2232-22 par renvoi de L2232-23 pour 11 à 20 salariés sans élu, projet proposé par l'employeur, consultation au moins 15 jours après sa communication et approbation à la majorité des deux tiers. Les citations sont exactes ; la citation 2 vise les moins de 11 salariés mais s'applique ici par le renvoi correctement exposé.
 
-**Michael :** [ ] d'accord   [ ] pas d'accord   — commentaire : 
+**Michael :** [x] d'accord   [ ] pas d'accord   — commentaire : (relecture du 29/11/2026)
 
 
 ---
@@ -213,7 +213,7 @@ Si l'assistant dentaire est amené à effectuer des travaux de secrétariat déc
 
 > La réponse conclut, comme la référence, que l'accord d'entreprise prime en vertu de L2253-3 et que l'assistante n'a pas droit à la prime avant 3 ans. Le « Oui, en principe » d'ouverture est maladroit et la réserve sur la qualification éventuelle en salaires minima hiérarchiques (L2253-1) n'est pas exprimée. Les citations sont fidèles.
 
-**Michael :** [ ] d'accord   [ ] pas d'accord   — commentaire : 
+**Michael :** [x] d'accord   [ ] pas d'accord   — commentaire : (relecture du 29/11/2026)
 
 
 ---
@@ -243,7 +243,7 @@ Si l'assistant dentaire est amené à effectuer des travaux de secrétariat déc
 
 > La réponse conclut correctement qu'une indemnité compensatrice est due même en cas de démission (L3141-28). Elle précise aussi le mode de calcul selon L3141-24 (dixième ou maintien de salaire). Les deux citations sont exactes.
 
-**Michael :** [ ] d'accord   [ ] pas d'accord   — commentaire : 
+**Michael :** [x] d'accord   [ ] pas d'accord   — commentaire : (relecture du 29/11/2026)
 
 
 ---
@@ -299,7 +299,7 @@ L'employeur en est informé au plus vite.
 
 > La réponse retient correctement 2 jours au titre de la convention (art. 6.4) via le renvoi de l'accord (art. 6), et note que la loi ne prévoit rien. Elle omet les jours supplémentaires en cas d'éloignement (>300 km / >600 km), omission secondaire qui ne change pas la conclusion. Les citations sont fidèles.
 
-**Michael :** [ ] d'accord   [ ] pas d'accord   — commentaire : 
+**Michael :** [x] d'accord   [ ] pas d'accord   — commentaire : (relecture du 29/11/2026)
 
 
 ---
@@ -355,7 +355,7 @@ Le non-respect des horaires du planning, des pauses ou des repos peut être sanc
 
 > La conclusion est juste : reprise au plus tôt à 8 h, grâce au repos quotidien de 12 heures prévu par la convention (art. 6.1.3) et repris par le règlement intérieur. La justification par L1321-3 est en revanche erronée : le règlement intérieur ne contredit rien, et les 12 heures s'appliquent simplement parce que la convention améliore le plancher légal de 11 heures. La remarque sur l'ouverture du cabinet à 8 h 30 est un ajout pratique exact.
 
-**Michael :** [ ] d'accord   [ ] pas d'accord   — commentaire : 
+**Michael :** [x] d'accord   [ ] pas d'accord   — commentaire : (relecture du 29/11/2026)
 
 
 ---
@@ -383,7 +383,7 @@ Le non-respect des horaires du planning, des pauses ou des repos peut être sanc
 
 > La conclusion « non » et la règle de l'art. 9.2 (durée inférieure à 24 h seulement à la demande du salarié) sont justes, et la citation est fidèle. Mais la réponse omet la règle centrale : le plancher de branche de 17 heures par semaine (art. 9.1 ; convention art. 6.1.2), hors personnel d'entretien. Elle laisse aussi entendre à tort que 10 heures seraient possibles à la demande de la salariée.
 
-**Michael :** [ ] d'accord   [ ] pas d'accord   — commentaire : 
+**Michael :** [x] d'accord   [ ] pas d'accord   — commentaire : (relecture du 29/11/2026)
 
 
 ---
@@ -435,4 +435,4 @@ Pendant leurs douze premiers mois de présence au cabinet, les aides dentaires s
 
 > La réponse conclut correctement que 12,10 € est illégal, applique L2253-1 (bloc 1, la branche prime) et retient le minimum de 12,56 €. Elle n'aborde pas la prime de stérilisation de l'accord (art. 7) ni L2253-2, mais la règle centrale est juste. Les citations sont fidèles.
 
-**Michael :** [ ] d'accord   [ ] pas d'accord   — commentaire : 
+**Michael :** [x] d'accord   [ ] pas d'accord   — commentaire : (relecture du 29/11/2026)

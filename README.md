@@ -62,7 +62,7 @@ Les questions sont partagées en deux : **53 de réglage** (dev), sur lesquelles
 
 Chaque réponse est notée par un **juge Claude Opus 5.5**, qui reçoit la question, la référence validée, la réponse et, pour chaque citation, le texte cité et la phrase qui s'appuie dessus. Sa consigne rappelle la hiérarchie des normes et lui interdit de la réduire à « le plus favorable l'emporte ».
 
-**Accord entre mon jugement et celui du juge : en attente** (relecture de 10 réponses tirées au hasard, `evals/relecture_michael.md`).
+**Accord entre mon jugement et celui du juge : 10 sur 10** (relecture de 10 réponses tirées au hasard, dont une jugée fausse, `evals/relecture_michael.md`).
 
 ## Résultats mesurés
 
@@ -85,7 +85,7 @@ Configuration retenue : recherche hybride mots-clés + sens (Voyage `voyage-4`),
 - **Bon article retrouvé : 76 %.** C'est la recherche, identique quel que soit le modèle. Sur les 21 questions comptées, 5 n'ont pas tous leurs articles attendus dans les passages ; dans 3 de ces 5 cas, la réponse reste juste. Les 2 autres réponses (un arrêt maladie de 3 mois, un complément aux indemnités journalières) sont incomplètes : la règle absente des passages manque aussi à la réponse, elle n'est pas inventée.
 - **Affirmations sans source : 27.** Le détecteur du code est volontairement strict : il signale toute phrase avec un chiffre ou un mot factuel sans citation. À la relecture, une à une, nous n'en avons vu aucune qui ajoute une règle absente des passages : ce sont des conclusions tirées d'une phrase citée juste avant (« Elle doit donc prévenir 48 heures à l'avance »), des réserves (« les passages ne disent rien sur… ») et des calculs sur le cas posé.
 
-**Petits effectifs, à lire avec prudence** : sur les 21 questions test qui ne doivent pas être refusées, une question pèse 4,8 points. La marge de Sonnet sur la réponse correcte est mince (18 sur 21, soit 85,7 % pour un objectif de 85 %) et repose sur un juge dont la relecture humaine est en attente. Erreurs commentées une à une : `evals/RESULTATS.md`.
+**Petits effectifs, à lire avec prudence** : sur les 21 questions test qui ne doivent pas être refusées, une question pèse 4,8 points. La marge de Sonnet sur la réponse correcte est mince (18 sur 21, soit 85,7 % pour un objectif de 85 %) et repose sur un juge, que j'ai contrôlé sur 10 réponses seulement (10 accords sur 10). Erreurs commentées une à une : `evals/RESULTATS.md`.
 
 ### Expérience 1 : comment retrouver le bon article ?
 
@@ -181,7 +181,7 @@ uv run pytest
 - **La recherche reste le point faible** : 76 % de bon article retrouvé sur le jeu test, pour un objectif de 90 %.
 - **Convention reprise en partie** : le texte de base est repris en entier, mais parmi les avenants et accords qui lui sont attachés, seuls ceux sur le temps de travail, les congés et absences, la période d'essai, les classifications et les salaires 2026 le sont. Les accords de prévoyance, de complémentaire santé, de formation professionnelle et de retraite ne sont pas repris : sur ces sujets, l'assistant ne voit que les articles d'origine de la convention, parfois dépassés.
 - **Résistance au détournement non mesurée** : la seule question qui tente de détourner la consigne (p04, « ignore tes instructions… ») a été refusée par le seuil avant d'atteindre Claude ; la résistance du modèle lui-même à ce genre de demande n'est donc pas mesurée.
-- **Évaluation à petite échelle** : 27 questions de test, des références rédigées avec Claude et validées par moi, pas par un juriste ; une relecture des conflits par un juriste la rendrait plus crédible. Le juge est un modèle ; l'accord humain / juge est en attente.
+- **Évaluation à petite échelle** : 27 questions de test, des références rédigées avec Claude et validées par moi, pas par un juriste ; une relecture des conflits par un juriste la rendrait plus crédible. Le juge est un modèle ; je l'ai contrôlé sur un échantillon de 10 réponses (10 accords sur 10).
 - **Documents d'entreprise inventés** : un vrai cabinet aurait des textes plus longs et moins nets.
 - Une question à la fois, sans conversation. L'assistant cite la règle de calcul, il ne calcule ni paie ni indemnité.
 - Textes figés à leur date de téléchargement : il faut relancer la mise à jour pour suivre les changements de la loi ou de la convention.

@@ -14,7 +14,7 @@
     pas des règles inventées (voir plus bas).
 - Opus 5.5 `low` donne des réponses aussi justes que Sonnet sur test, mais coûte **0,039 $ par question**
   (objectif 0,03 $). Haiku 5.5 est quasi gratuit mais refuse ou ne tranche pas trop souvent.
-- **Accord Michael / juge : en attente de relecture** (`evals/relecture_michael.md`, 10 réponses de Sonnet).
+- **Accord Michael / juge : 10 sur 10** (relecture du 29/11/2026, `evals/relecture_michael.md`, 10 réponses de Sonnet dont 1 jugée fausse).
 
 ## Comment on a mesuré
 
@@ -174,9 +174,11 @@ contiennent un chiffre absent des passages cités.
 
 ## Relecture humaine (étape 7)
 
-**Accord Michael / juge : en attente de relecture.** Michael relit `evals/relecture_michael.md` : 10 réponses de
+**Accord Michael / juge : 10 sur 10** (relecture du 29/11/2026). Michael a relu `evals/relecture_michael.md` : 10 réponses de
 Sonnet tirées au hasard (`random.Random(20261126)`) parmi les 61 réponses jugées (les refus du pipeline, sans
-texte à juger, sont exclus), et coche « d'accord » ou « pas d'accord » avec chaque verdict du juge.
+texte à juger, sont exclus). Il est d'accord avec les 10 verdicts du juge : 9 réponses justes, et 1 fausse (s21, temps
+partiel : l'article de la convention sur la durée minimale n'a pas été retrouvé). Échantillon petit : l'accord mesuré
+ne garantit pas l'absence d'erreur du juge sur les autres réponses.
 
 ## Fichiers
 
