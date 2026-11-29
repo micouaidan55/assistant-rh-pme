@@ -149,7 +149,10 @@ def test_refus_dans_un_encadre_avec_ce_qui_a_ete_cherche(env):
 def test_onglets_evaluation_et_couts_lus_depuis_les_resultats(env):
     textes = _textes(_lancer())
     assert "Claude Sonnet 5.5" in textes
-    assert "en attente" in textes  # relecture humaine
+    # relecture humaine : l'onglet suit l'état écrit dans evals/RESULTATS.md
+    from app.resultats import relecture_en_attente
+    attendu = "en attente" if relecture_en_attente() else "faite (voir"
+    assert attendu in textes
     tableaux = " ".join(df.value.to_csv() for df in _lancer().dataframe)
     assert "Bon article retrouvé" in tableaux and "76 %" in tableaux
     assert "0,0176 $" in tableaux
