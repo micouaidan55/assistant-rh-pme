@@ -13,9 +13,8 @@
   texte. Il dit « je ne peux pas trancher » (s07, c11), ou garde le chiffre des CGV (p05, 7 jours au lieu de 14).
 - Le jeu test fait nettement moins bien que dev (réponse correcte 100 % sur 31 questions de dev). Les petits
   effectifs n'expliquent pas tout : il y a 5 erreurs sur 17.
-- **Relecture humaine : en attente de relecture par Michael** (`secteurs/boutique_en_ligne/relecture_michael.md`,
-  10 réponses tirées au hasard dans ce passage test). L'accord Michael / juge n'est pas encore mesuré ; tant qu'il
-  ne l'est pas, les chiffres de justesse reposent sur le seul juge.
+- **Relecture humaine : faite. Accord Michael / juge : 10 sur 10** (relecture du 30/11/2026,
+  `secteurs/boutique_en_ligne/relecture_michael.md`, 10 réponses de Sonnet dont 5 jugées fausses).
 
 ## Comment on a mesuré
 
@@ -102,10 +101,23 @@ Le juge coûte environ 0,024 $ par réponse jugée. Les appels Voyage (vecteurs 
 
 ## Relecture humaine
 
-**Relecture humaine : en attente de relecture.** Michael relit `secteurs/boutique_en_ligne/relecture_michael.md` :
-10 réponses de Sonnet tirées au hasard (`random.Random(20261126)`) parmi les 17 réponses jugées du passage test
-(les 3 refus avant appel, sans texte à juger, sont exclus). Le tirage contient 5 réponses jugées fausses (p05, c08,
-c11, s12, s07) et 5 jugées justes. L'accord Michael / juge sera noté ici après sa relecture.
+**Accord Michael / juge : 10 sur 10** (relecture du 30/11/2026, 10 réponses de Sonnet dont 5 jugées fausses).
+Michael a relu `secteurs/boutique_en_ligne/relecture_michael.md` : 10 réponses de Sonnet tirées au hasard
+(`random.Random(20261126)`) parmi les 17 réponses jugées du passage test (les 3 refus avant appel, sans texte à
+juger, sont exclus). Il est d'accord avec les 10 verdicts du juge : 5 réponses justes (p02, s01, s03, s15, c14) et
+5 fausses (p05, c08, c11, s12, s07). Échantillon petit : l'accord mesuré ne garantit pas l'absence d'erreur du juge
+sur les 7 autres réponses.
+
+## Après la mesure
+
+La mesure test publiée reste celle du 30/11/2026 (3 objectifs sur 9). Ensuite, la tâche 10b a essayé sur dev
+seulement des « articles liés » : quand une clause des CGV ou du guide est retenue, ajouter l'article de loi qui la
+gouverne. Deux essais, une table large puis une table ciblée (au plus 4 passages liés par question). Dans les deux,
+la recherche progresse sur dev (bon article retrouvé 68 % → 74 % puis 77 %), mais les réponses reculent (réponse
+correcte 100 % → 94 %, 2 questions de moins, c10 et p04) : même avec le bon article sous les yeux, le modèle reste
+trop prudent pour écarter une clause des CGV. Les articles liés ne sont donc pas retenus (`articles_lies: {}`) et le
+test n'a pas été relancé. Piste : la consigne de la boutique, figée pour cette version. Détail, tableau et coût :
+`secteurs/boutique_en_ligne/DECISIONS.md` (30/11/2026, « Articles liés essayés, non retenus »).
 
 ## Fichiers
 

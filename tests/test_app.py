@@ -276,3 +276,15 @@ def test_plafond_commun(deux):
         _bouton(at, "Demander").click().run()
         assert any("limite" in w.value.lower() for w in at.warning), titre
     assert faux.questions == []
+
+
+def test_boutique_relecture_humaine_faite(env):
+    from app.resultats import relecture_en_attente
+    boutique = charger_secteur("boutique_en_ligne")
+    assert not relecture_en_attente(boutique.resultats_md)
+    at = _lancer()
+    at.radio(key="secteur").set_value(boutique.titre).run()
+    assert not at.exception
+    textes = _textes(at)
+    assert "faite (voir `secteurs/boutique_en_ligne/RESULTATS.md`)" in textes
+    assert "**en attente**" not in textes
