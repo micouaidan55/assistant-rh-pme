@@ -43,6 +43,8 @@ class DetailRecherche(BaseModel):
     reclasses: list[EtapeNotee] = []  # les passages retenus
     socle_ajoute: list[str] = []  # ids ajoutés, vide si aucun
     raison_socle: str | None = None
+    lies_ajoutes: list[str] = []  # articles liés ajoutés (clause interne -> loi qui la gouverne), vide si aucun
+    raison_lies: str | None = None  # « CGV:Article 9 → CC:L221-18, CC:L221-29 »
 
 
 class Trace(DetailRecherche):

@@ -323,3 +323,70 @@ def test_haiku_appele_seulement_si_le_mode_sert_de_la_reformulation(reformulatio
     Recherche(PASSAGES_TEST, IndexMotsCles.construire(PASSAGES_TEST), IndexVecteurs.construire(PASSAGES_TEST, fv), fv,
               FauxReclasseur(), reformulateur=compteur, reformulation=reformulation).rechercher("mariage", mode)
     assert compteur.appels == appels
+
+
+# --- Articles liés (tâche 10b) : clause interne -> article de loi qui la gouverne ---
+
+from assistant_rh.recherche.hybride import NOTES_AJOUTEES  # noqa: E402
+
+
+def _corpus_lies():
+    """corpus_niveaux + deux articles de loi sans « mariage » (jamais retenus), dont un découpé en deux morceaux."""
+    loi = [Passage(id=i, texte="ordre public délai", article=i.split(":")[1], titre_texte="Code",
+                   niveau="loi", date_version=date(2026, 11, 20), url=None, invente=False)
+           for i in ("LOI:A", "LOI:B#1", "LOI:B#2")]
+    return corpus_niveaux("convention") + loi
+
+
+def _lies(lies, socle="jamais"):
+    return _recherche_reglee(_corpus_lies(), socle=socle, articles_lies=lies)
+
+
+def test_articles_lies_ajoutes_quand_la_clause_est_retenue():
+    retenus = [p.passage.id for p in _lies({}).rechercher("mariage", "hybride_reclasse")]
+    cle = retenus[0]
+    r = _lies({cle: ["LOI:A", "LOI:B"]}).rechercher("mariage", "hybride_reclasse")
+    assert [p.passage.id for p in r[:NB_PASSAGES]] == retenus  # les retenus ne bougent pas
+    # LOI:B est un article découpé : ses deux morceaux viennent, dans l'ordre du corpus
+    assert [p.passage.id for p in r[NB_PASSAGES:]] == ["LOI:A", "LOI:B#1", "LOI:B#2"]
+    assert all(p.note_type == "lie" and p.note == 0.0 for p in r[NB_PASSAGES:])
+    assert "lie" in NOTES_AJOUTEES and "socle" in NOTES_AJOUTEES
+
+
+def test_articles_lies_rien_si_la_clause_n_est_pas_retenue():
+    retenus = {p.passage.id for p in _lies({}).rechercher("mariage", "hybride_reclasse")}
+    absent = next(f"X:{i}" for i in range(30) if f"X:{i}" not in retenus)
+    r = _lies({absent: ["LOI:A"]}).rechercher("mariage", "hybride_reclasse")
+    assert len(r) == NB_PASSAGES
+
+
+def test_articles_lies_sans_doublon():
+    retenus = [p.passage.id for p in _lies({}).rechercher("mariage", "hybride_reclasse")]
+    # deux clauses retenues liées au même article, et un lien vers un passage déjà retenu
+    r = _lies({retenus[0]: ["LOI:A", retenus[1]], retenus[2]: ["LOI:A"]}).rechercher("mariage", "hybride_reclasse")
+    ids = [p.passage.id for p in r]
+    assert len(ids) == len(set(ids)) and ids[NB_PASSAGES:] == ["LOI:A"]
+
+
+def test_articles_lies_pas_de_doublon_avec_le_socle():
+    retenus = [p.passage.id for p in _lies({}, socle="toujours").rechercher("mariage", "hybride_reclasse")
+               if not p.passage.id.startswith("CT:")]
+    r = _lies({retenus[0]: [SOCLE_TEST[0], "LOI:A"]}, socle="toujours").rechercher("mariage", "hybride_reclasse")
+    ids = [p.passage.id for p in r]
+    assert len(ids) == len(set(ids))
+    assert [p.passage.id for p in r if p.note_type == "lie"] == ["LOI:A"]
+    assert [p.passage.id for p in r if p.note_type == "socle"] == SOCLE_TEST
+
+
+def test_articles_lies_vides_ne_changent_rien():
+    q = "mariage congé"
+    sans = _recherche_reglee(_corpus_lies(), socle="mixte").rechercher_detaille(q, "hybride_reclasse")
+    vide = _recherche_reglee(_corpus_lies(), socle="mixte", articles_lies={}).rechercher_detaille(q, "hybride_reclasse")
+    assert sans == vide and sans[1].lies_ajoutes == [] and sans[1].raison_lies is None
+
+
+def test_articles_lies_dans_le_detail_avec_la_raison():
+    retenus = [p.passage.id for p in _lies({}).rechercher("mariage", "hybride_reclasse")]
+    _, detail = _lies({retenus[0]: ["LOI:A"]}).rechercher_detaille("mariage", "hybride_reclasse")
+    assert detail.lies_ajoutes == ["LOI:A"]
+    assert retenus[0] in detail.raison_lies and "LOI:A" in detail.raison_lies

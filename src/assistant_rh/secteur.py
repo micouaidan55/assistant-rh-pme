@@ -1,6 +1,6 @@
 """Un secteur = un dossier `secteurs/<nom>/` : fiche `secteur.yaml`, consigne de l'assistant, règles du juge,
 documents, passages, index, jeu d'évaluation et résultats. Le moteur est commun ; la fiche ne règle que ce
-qu'elle prévoit (titre, niveaux, socle de hiérarchie, seuils, exemples, textes).
+qu'elle prévoit (titre, niveaux, socle de hiérarchie, articles liés, seuils, exemples, textes).
 """
 
 from pathlib import Path
@@ -30,6 +30,9 @@ class Secteur(BaseModel):
     description: str  # une phrase pour l'interface
     niveaux: dict[Niveau, str]  # niveau -> libellé affiché
     socle: list[str]  # ids des passages du socle de hiérarchie
+    # Articles liés : id de base d'une clause interne (« CGV:Article 9 ») -> ids (de base) des articles de loi qui
+    # la gouvernent, ajoutés quand la clause est retenue. Vide : aucun effet.
+    articles_lies: dict[str, list[str]] = {}
     seuils: dict[str, float]  # seuils de refus avant appel, par type de note ({"reclasseur": 0.5636})
     exemples: list[str]  # les questions d'exemple de la démo
     dossier: Path
@@ -112,11 +115,17 @@ def secteurs_disponibles(racine: Path = SECTEURS_DIR) -> list[str]:
 
 
 def verifier_secteur(s: Secteur, passages: list[Passage]) -> None:
-    """ValueError si un id du socle manque dans les passages, ou si un passage a un niveau absent de la fiche."""
+    """ValueError si un id du socle ou des articles liés manque dans les passages, ou si un passage a un niveau
+    absent de la fiche. Un article lié peut être un id de base (« CC:L221-28 » pour « CC:L221-28#1 », « #2 »)."""
     ids = {p.id for p in passages}
     absents = [i for i in s.socle if i not in ids]
     if absents:
         raise ValueError(f"Secteur {s.nom} : socle absent des passages : {', '.join(absents)}")
+    bases = ids | {i.rsplit("#", 1)[0] for i in ids}
+    lies = list(s.articles_lies) + [i for liste in s.articles_lies.values() for i in liste]
+    absents = list(dict.fromkeys(i for i in lies if i not in bases))
+    if absents:
+        raise ValueError(f"Secteur {s.nom} : articles liés absents des passages : {', '.join(absents)}")
     inconnus = sorted({p.niveau for p in passages} - set(s.niveaux))
     if inconnus:
         raise ValueError(f"Secteur {s.nom} : niveaux des passages absents de la fiche : {', '.join(inconnus)}")

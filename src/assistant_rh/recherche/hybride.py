@@ -1,7 +1,9 @@
 """Recherche des passages : mots-clés, sens, hybride (RRF) et hybride + reclassement.
 
 Après les passages retenus, le socle de hiérarchie des normes (`socle_ids`, fiche du secteur) peut être ajouté
-(note_type « socle », sans note de pertinence) selon `REGLE_SOCLE`.
+(note_type « socle », sans note de pertinence) selon `REGLE_SOCLE`. Puis les articles liés (`articles_lies`,
+fiche du secteur) : quand une clause interne (CGV, guide…) est retenue, les articles de loi qui la gouvernent
+sont ajoutés (note_type « lie », sans note de pertinence). Fiche sans articles liés : aucun effet.
 """
 
 from typing import Literal
@@ -20,13 +22,15 @@ from assistant_rh.recherche.vecteurs import IndexVecteurs, Vectoriseur, texte_a_
 Mode = Literal["motscles", "sens", "hybride", "hybride_reclasse"]
 SourceCandidats = Literal["hybride", "sens", "union"]
 RegleSocle = Literal["jamais", "mixte", "toujours"]
+# Passages ajoutés après les retenus, sans note de pertinence : ignorés par les seuils de refus.
+NOTES_AJOUTEES = ("socle", "lie")
 Reformulation = Literal["aucune", "motscles", "reclasseur", "les_deux"]
 
 
 class PassageNote(BaseModel):
     passage: Passage
     note: float
-    note_type: Literal["bm25", "cosinus", "rrf", "reclasseur", "socle"]
+    note_type: Literal["bm25", "cosinus", "rrf", "reclasseur", "socle", "lie"]
 
 
 class Recherche:
@@ -38,7 +42,7 @@ class Recherche:
                  socle: RegleSocle = REGLE_SOCLE, socle_ids: tuple[str, ...] | list[str] = (),
                  contextes: dict[str, str] | None = None, reformulateur: Reformulateur | None = None,
                  reformulation: Reformulation = REFORMULATION, places_diversite: int = PLACES_DIVERSITE,
-                 fenetre_diversite: int = FENETRE_DIVERSITE):
+                 fenetre_diversite: int = FENETRE_DIVERSITE, articles_lies: dict[str, list[str]] | None = None):
         if reformulation != "aucune" and reformulateur is None:
             raise ValueError(f"Reformulation {reformulation!r} demandée sans reformulateur.")
         self._passages = {p.id: p for p in passages}
@@ -56,9 +60,12 @@ class Recherche:
         self._reformulation = reformulation
         self._places_diversite = places_diversite
         self._fenetre_diversite = fenetre_diversite
+        # id de base d'une clause -> ids des passages liés (un id de base « L221-28 » donne tous ses morceaux « #n »)
+        self._lies = {cle: [i for lie in lies for i in self._morceaux(lie)]
+                      for cle, lies in (articles_lies or {}).items()}
 
     def rechercher(self, question: str, mode: Mode, k: int = NB_PASSAGES) -> list[PassageNote]:
-        """Les `k` meilleurs passages, puis le socle de hiérarchie éventuel."""
+        """Les `k` meilleurs passages, puis le socle de hiérarchie et les articles liés éventuels."""
         return self.rechercher_detaille(question, mode, k)[0]
 
     def rechercher_detaille(self, question: str, mode: Mode,
@@ -67,12 +74,39 @@ class Recherche:
         etapes: dict = {}
         retenus = self._retenus(question, mode, k, etapes)
         avec_socle, socle_ajoute, raison = self._ajouter_socle(retenus)
+        avec_lies, lies_ajoutes, raison_lies = self._ajouter_lies(retenus, avec_socle)
         detail = DetailRecherche(
             motscles=etapes.get("motscles", []), sens=etapes.get("sens", []),
             nb_candidats_reclassement=etapes.get("nb_candidats", 0),
             reclasses=[self._etape(pn.passage.id, pn.note) for pn in retenus],
-            socle_ajoute=socle_ajoute, raison_socle=raison)
-        return avec_socle, detail
+            socle_ajoute=socle_ajoute, raison_socle=raison, lies_ajoutes=lies_ajoutes, raison_lies=raison_lies)
+        return avec_lies, detail
+
+    def _morceaux(self, ident: str) -> list[str]:
+        """L'id lui-même s'il est dans le corpus, sinon les morceaux « ident#n » d'un article découpé."""
+        if ident in self._passages:
+            return [ident]
+        return [i for i in self._passages if i.rsplit("#", 1)[0] == ident]
+
+    def _ajouter_lies(self, retenus: list[PassageNote],
+                      avant: list[PassageNote]) -> tuple[list[PassageNote], list[str], str | None]:
+        """Ajoute, après `avant`, les articles liés aux clauses retenues, sans doublon."""
+        if not self._lies:
+            return avant, [], None
+        deja = {pn.passage.id for pn in avant}
+        ajoutes: list[str] = []
+        raisons: list[str] = []
+        for pn in retenus:
+            cle = pn.passage.id.rsplit("#", 1)[0]
+            nouveaux = [i for i in self._lies.get(cle, []) if i not in deja]
+            if nouveaux:
+                deja.update(nouveaux)
+                ajoutes += nouveaux
+                raisons.append(f"{cle} → {', '.join(nouveaux)}")
+        if not ajoutes:
+            return avant, [], None
+        lies = [PassageNote(passage=self._passages[i], note=0.0, note_type="lie") for i in ajoutes]
+        return avant + lies, ajoutes, " ; ".join(raisons)
 
     def _etape(self, ident: str, note: float) -> EtapeNotee:
         return EtapeNotee(passage_id=ident, titre=titre_etape(self._passages[ident]), note=float(note))

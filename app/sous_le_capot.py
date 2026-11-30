@@ -63,8 +63,13 @@ def _reclassement(t: Trace) -> str:
 def _socle(t: Trace) -> str:
     if t.socle_ajoute:
         pourquoi = f" Pourquoi : {t.raison_socle}" if t.raison_socle else ""
-        return f"{PHRASES[3]}\n\nAjoutés : {', '.join(t.socle_ajoute)}.{pourquoi}"
-    return f"{PHRASES[3]}\n\nRien d'ajouté : les passages retenus ne mélangent pas plusieurs niveaux de textes."
+        chiffres = f"Ajoutés : {', '.join(t.socle_ajoute)}.{pourquoi}"
+    else:
+        chiffres = "Rien d'ajouté : les passages retenus ne mélangent pas plusieurs niveaux de textes."
+    if t.lies_ajoutes:
+        chiffres += (f" Articles de loi liés aux clauses retenues, ajoutés aussi : {', '.join(t.lies_ajoutes)}"
+                     f" (clause → loi qui la gouverne : {t.raison_lies}).")
+    return f"{PHRASES[3]}\n\n{chiffres}"
 
 
 def _envoye(t: Trace) -> str:

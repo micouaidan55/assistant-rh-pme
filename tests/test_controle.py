@@ -119,3 +119,12 @@ def test_passages_socle_ne_declenchent_pas_le_refus():
 
 def test_que_des_passages_socle_donne_un_refus():
     assert refus_avant_appel([PN(note=0.0, note_type="socle")], {}) == "Aucun passage trouvé."
+
+
+def test_passages_lies_ignores_par_le_seuil():
+    # Un article lié (ajouté sans note, comme le socle) n'empêche ni ne déclenche un refus.
+    assert refus_avant_appel([PN(note=0.1), PN(note=0.0, note_type="lie", id="CC:L221-18")],
+                             {"reclasseur": 0.3}) is not None
+    assert refus_avant_appel([PN(note=0.5), PN(note=0.0, note_type="lie", id="CC:L221-18")],
+                             {"reclasseur": 0.3, "lie": 1.0}) is None
+    assert refus_avant_appel([PN(note=0.0, note_type="lie")], {}) == "Aucun passage trouvé."

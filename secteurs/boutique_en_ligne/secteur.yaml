@@ -22,6 +22,41 @@ niveaux:
 #   CGV:Article 1 : les CGV prévalent sur les consignes internes du service client (CGV avant le guide),
 #                   l'équivalent de L1321-3 pour le dentaire.
 socle: ["CC:L221-29", "CC:L242-3", "CC:L212-1", "CC:L241-1", "CC:L217-21", "CC:L121-18", "CGV:Article 1"]
+# Articles liés (ajoutés le 30/11/2026, DECISIONS.md « Articles liés ») : quand une clause des CGV ou du guide est
+# retenue par la recherche, les articles du Code de la consommation qui la gouvernent sont ajoutés aux passages
+# (après le socle, sans doublon, hors seuil de refus). Pris dans documents/RECOUPEMENTS.md (colonnes « Loi » et
+# « Règle qui tranche ») et relus dans les textes ; un id de base (CC:L221-28) apporte tous ses morceaux (#1, #2).
+articles_lies:
+  "CGV:Article 2": ["CC:L121-16"]                                   # numéro surtaxé (n° 25)
+  "CGV:Article 3": ["CC:L121-17", "CC:L121-18", "CC:L216-2"]        # option cochée par défaut, casse (n° 18, 19)
+  "CGV:Article 4": ["CC:R212-1", "CC:L241-1"]                       # prix modifiable (n° 20)
+  "CGV:Article 6": ["CC:L216-1", "CC:L216-6", "CC:L221-15"]         # délais « indicatifs », retard (n° 13 à 15)
+  "CGV:Article 7": ["CC:L216-2", "CC:L216-3", "CC:L221-15"]         # transfert des risques (n° 16, 18)
+  "CGV:Article 8": ["CC:L216-2", "CC:L216-5", "CC:L221-15"]         # colis abîmé sans réserves (n° 17)
+  "CGV:Article 9": ["CC:L221-18", "CC:L221-19", "CC:L221-29"]       # 7 jours à compter de la commande (n° 1, 2, 11)
+  "CGV:Article 10": ["CC:L221-21", "CC:L221-23", "CC:D221-5", "CC:L221-29"]  # forme, emballage (n° 3, 4, 5)
+  "CGV:Article 11": ["CC:L221-24", "CC:L221-23", "CC:L221-29"]      # remboursement, avoir, frais (n° 5 à 8)
+  "CGV:Article 12": ["CC:L221-28", "CC:L217-1"]                     # sur mesure (n° 9, 10)
+  "CGV:Article 13": ["CC:L217-3", "CC:L217-21", "CC:L217-22"]       # garantie d'un an (n° 21)
+  "CGV:Article 14": ["CC:L217-7", "CC:L217-9", "CC:L217-12"]        # preuve du défaut, choix (n° 22, 23)
+  "CGV:Article 15": ["CC:L217-21"]                                  # garantie drivers 3 ans (n° 24)
+  "CGV:Article 16": ["CC:L217-19"]                                  # mises à jour (n° 28)
+  "CGV:Article 17": ["CC:L221-15"]                                  # responsabilité du transport (n° 15)
+  "CGV:Article 18": ["CC:L612-4"]                                   # médiation (n° 26)
+  "CGV:Article 19": ["CC:L213-1"]                                   # conservation (n° 27)
+  "GUIDE:Article 3": ["CC:L221-18"]                                 # retours des fêtes (n° 12)
+  "GUIDE:Article 4": ["CC:L221-23"]                                 # forfait de retour (n° 5)
+  "GUIDE:Article 5": ["CC:L221-24"]                                 # 30 jours, avoir d'abord (n° 6, 7)
+  "GUIDE:Article 6": ["CC:L216-2", "CC:L216-5", "CC:L221-15"]       # colis abîmé (n° 17)
+  "GUIDE:Article 7": ["CC:L216-6"]                                  # pas d'annulation en cas de retard (n° 14)
+  "GUIDE:Article 8": ["CC:L217-7"]                                  # rapport d'électricien (n° 22)
+  "GUIDE:Article 9": ["CC:L217-9", "CC:L217-12"]                    # réparation d'abord (n° 23)
+  "GUIDE:Article 10": ["CC:L217-21"]                                # drivers un an (n° 24)
+  "GUIDE:Article 11": ["CC:L217-1", "CC:L217-3"]                    # sur mesure défectueux (n° 10)
+  "GUIDE:Article 12": ["CC:L221-18", "CC:L221-28"]                  # soldes (n° 11)
+  "GUIDE:Article 13": ["CC:L221-21", "CC:D221-5"]                   # rétractation par courriel (n° 3)
+  "GUIDE:Article 16": ["CC:L612-4"]                                 # médiation obligatoire (n° 26)
+  "GUIDE:Article 17": ["CC:L216-2", "CC:L221-15"]                   # casse sans option (n° 18)
 # Seuil gardé comme filet de sécurité le 30/11/2026 (milieu entre h04 0,5697 et s14 0,6002) : aucun refus avant appel ne
 # gagne sur dev (le modèle refuse seul les 9 questions à refuser) ; DECISIONS.md, « Moteur figé ».
 seuils:

@@ -130,3 +130,28 @@ def test_chemins_du_secteur():
     s = charger_secteur("cabinet_dentaire")
     assert s.index_dir == s.dossier / "index" and s.exemples_json == s.dossier / "exemples.json"
     assert s.questions_yaml.exists() and s.resultats_md.exists() and s.resultats_dir.is_dir()
+
+
+def test_articles_lies_vides_par_defaut_pour_le_dentaire():
+    assert charger_secteur("cabinet_dentaire").articles_lies == {}
+
+
+def test_articles_lies_de_la_boutique_existent():
+    s = charger_secteur("boutique_en_ligne")
+    assert s.articles_lies and all(k.startswith(("CGV:", "GUIDE:")) for k in s.articles_lies)
+    verifier_secteur(s, lire_passages(s.passages_jsonl))  # ne lève rien
+
+
+def test_article_lie_inconnu_leve_une_erreur(tmp_path):
+    dentaire = charger_secteur("cabinet_dentaire")
+    niveaux = {"loi": "loi", "convention": "convention", "accord_entreprise": "accord",
+               "reglement_interieur": "règlement"}
+    passages = lire_passages(dentaire.passages_jsonl)
+    s = charger_secteur("essai", racine=_fiche(tmp_path / "essai", niveaux=niveaux,
+                                               articles_lies={"RI:Article 1": ["CT:L1321-3", "CT:INCONNU"]}).parent)
+    with pytest.raises(ValueError, match="CT:INCONNU"):
+        verifier_secteur(s, passages)
+    s = charger_secteur("essai", racine=_fiche(tmp_path / "essai", niveaux=niveaux,
+                                               articles_lies={"RI:PASLA": ["CT:L1321-3"]}).parent)
+    with pytest.raises(ValueError, match="RI:PASLA"):
+        verifier_secteur(s, passages)

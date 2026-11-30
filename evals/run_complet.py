@@ -39,7 +39,7 @@ from assistant_rh.corpus.contexte import lire_contextes  # noqa: E402
 from assistant_rh.corpus.stockage import lire_passages  # noqa: E402
 from assistant_rh.modeles import Reponse  # noqa: E402
 from assistant_rh.pipeline import Assistant  # noqa: E402
-from assistant_rh.recherche.hybride import PassageNote, Recherche  # noqa: E402
+from assistant_rh.recherche.hybride import NOTES_AJOUTEES, PassageNote, Recherche  # noqa: E402
 from assistant_rh.recherche.motscles import IndexMotsCles  # noqa: E402
 from assistant_rh.recherche.reclassement import ReclasseurVoyage  # noqa: E402
 from assistant_rh.recherche.vecteurs import IndexVecteurs, VectoriseurVoyage  # noqa: E402
@@ -158,7 +158,7 @@ class RechercheEnregistree:
 def _meilleures_notes(notes: list[PassageNote]) -> dict[str, float]:
     sortie: dict[str, float] = {}
     for pn in notes:
-        if pn.note_type != "socle":
+        if pn.note_type not in NOTES_AJOUTEES:
             sortie[pn.note_type] = max(sortie.get(pn.note_type, float("-inf")), pn.note)
     return sortie
 
@@ -194,7 +194,7 @@ def passer(secteur: Secteur, config: str, jeu: str, limite: int | None, seuil: f
     index_dir = secteur.index_dir
     recherche = RechercheEnregistree(Recherche(passages, IndexMotsCles.charger(index_dir / "bm25.pkl"),
                                                IndexVecteurs.charger(index_dir), vectoriseur, reclasseur,
-                                               socle_ids=secteur.socle,
+                                               socle_ids=secteur.socle, articles_lies=secteur.articles_lies,
                                                contextes=lire_contextes(index_dir / "contextes.json",
                                                                         CONTEXTE_PASSAGES)))
     client = anthropic.Anthropic()

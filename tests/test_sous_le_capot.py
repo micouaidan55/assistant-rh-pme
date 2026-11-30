@@ -56,3 +56,14 @@ def test_phrase_du_reclassement_donne_le_nombre_de_passages_retenus():
     from assistant_rh.config import NB_PASSAGES
     assert PHRASES[2] == (f"Un second modèle relit les candidats et garde les {NB_PASSAGES} plus utiles. Si même le "
                           "meilleur est trop loin de la question, on refuse sans appeler Claude.")
+
+
+def test_articles_lies_montres_a_l_etape_4():
+    etapes = textes_etapes(_trace(lies_ajoutes=["CC:L221-18", "CC:L221-29"],
+                                  raison_lies="CGV:Article 9 → CC:L221-18, CC:L221-29"))
+    assert "CC:L221-18" in etapes[3][1] and "CGV:Article 9 →" in etapes[3][1]
+    assert "CT:L2253-3" in etapes[3][1]  # le socle reste montré
+
+
+def test_sans_article_lie_rien_de_plus_a_l_etape_4():
+    assert "liés" not in textes_etapes(_trace())[3][1]

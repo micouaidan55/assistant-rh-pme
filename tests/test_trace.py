@@ -71,3 +71,20 @@ def test_reponse_v1_sans_trace():
     a, _, _ = _assistant(_gros_corpus())
     v1 = json.loads(a.repondre("mariage ?").model_dump_json(exclude={"trace"}))
     assert "trace" not in v1 and Reponse.model_validate(v1).trace is None
+
+
+def test_trace_articles_lies():
+    passages = corpus_niveaux("convention")
+    fv = FauxVectoriseur()
+    sans = Recherche(passages, IndexMotsCles.construire(passages), IndexVecteurs.construire(passages, fv), fv,
+                     FauxReclasseur(), socle="jamais")
+    cle = sans.rechercher("mariage ?", "hybride_reclasse")[0].passage.id
+    recherche = Recherche(passages, IndexMotsCles.construire(passages), IndexVecteurs.construire(passages, fv), fv,
+                          FauxReclasseur(), socle="jamais", articles_lies={cle: [SOCLE_TEST[0]]})
+    client = FauxClientAnthropic(fausse_reponse([("Le congé dure 4 jours.", [citation_sr(0, "mariage")])]))
+    a = Assistant(recherche, client, "claude-opus-5-5", "hybride_reclasse", {"reclasseur": 0.0},
+                  consigne=SECTEUR.consigne, message_refus=SECTEUR.message_refus)
+    r = a.repondre("mariage ?")
+    assert r.trace.lies_ajoutes == [SOCLE_TEST[0]] and cle in r.trace.raison_lies
+    assert len(r.trace.passages_envoyes) == NB_PASSAGES + 1
+    assert r.trace.note_max > 0  # la note la plus haute vient des retenus, pas de l'article lié

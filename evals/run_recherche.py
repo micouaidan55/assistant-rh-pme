@@ -103,6 +103,7 @@ def main() -> None:
                           vectoriseur, reclasseur, nb_candidats_reclasseur=args.candidats,
                           nb_candidats_motscles=args.motscles,
                           source_candidats=args.source, socle=args.socle, socle_ids=secteur.socle,
+                          articles_lies=secteur.articles_lies,
                           contextes=contextes, reformulateur=reformulateur, reformulation=args.reformulation,
                           places_diversite=args.diversite)
 
@@ -148,7 +149,7 @@ def main() -> None:
                    ensure_ascii=False, indent=1), encoding="utf-8")
     md = (f"# Recherche, essai « {args.essai} » ({secteur.titre}, jeu {args.jeu}, {jour})\n\n"
           f"Réglages : {reglages}.\n\n"
-          f"Passages comptés = passages donnés à Claude ({args.k} retenus + socle de hiérarchie éventuel) :\n"
+          f"Passages comptés = passages donnés à Claude ({args.k} retenus + socle de hiérarchie et articles liés éventuels) :\n"
           f"{taille}\n\n"
           f"Questions comptées : {len(comptees)} ({', '.join(f'{t} {n}' for t, n in nb_par_type.items())}) ; "
           f"hors corpus et questions sans article attendu exclues.\n\n"

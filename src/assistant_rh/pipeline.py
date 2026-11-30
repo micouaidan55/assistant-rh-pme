@@ -13,7 +13,7 @@ from assistant_rh.corpus.contexte import lire_contextes
 from assistant_rh.corpus.stockage import lire_passages
 from assistant_rh.couts import cout_reponse
 from assistant_rh.modeles import Reponse, Trace
-from assistant_rh.recherche.hybride import Mode, Recherche
+from assistant_rh.recherche.hybride import NOTES_AJOUTEES, Mode, Recherche
 from assistant_rh.recherche.motscles import IndexMotsCles
 from assistant_rh.recherche.reclassement import ReclasseurVoyage
 from assistant_rh.recherche.vecteurs import IndexVecteurs, VectoriseurVoyage
@@ -92,8 +92,8 @@ class Assistant:
                        duree_s=time.perf_counter() - debut, modele=modele, appuis=resultat.appuis, trace=trace)
 
     def _seuil_et_note_max(self, notes) -> tuple[float | None, float | None]:
-        """Meilleure note de pertinence (socle exclu) et seuil de son type de note (None s'il n'y en a pas)."""
-        notees = [pn for pn in notes if pn.note_type != "socle"]
+        """Meilleure note de pertinence (socle et articles liés exclus) et seuil de son type de note (None s'il n'y en a pas)."""
+        notees = [pn for pn in notes if pn.note_type not in NOTES_AJOUTEES]
         if not notees:
             return None, None
         meilleur = max(notees, key=lambda pn: pn.note)
@@ -107,7 +107,7 @@ class Assistant:
 
 
 def charger_assistant(secteur: Secteur) -> Assistant:
-    """Assistant réel du secteur : lit ses passages et son index (`secteurs/<nom>/`), sa fiche (socle, seuils,
+    """Assistant réel du secteur : lit ses passages et son index (`secteurs/<nom>/`), sa fiche (socle, articles liés, seuils,
     consigne) et `config.py` (modèle, effort, mode), crée les clients Voyage et Anthropic."""
     index_dir, passages_jsonl = secteur.index_dir, secteur.passages_jsonl
     for nom in ("vecteurs.npy", "ids.json", "bm25.pkl"):
@@ -125,6 +125,7 @@ def charger_assistant(secteur: Secteur) -> Assistant:
     verifier_secteur(secteur, passages)
     recherche = Recherche(passages, IndexMotsCles.charger(index_dir / "bm25.pkl"), IndexVecteurs.charger(index_dir),
                           VectoriseurVoyage(), ReclasseurVoyage(), socle_ids=secteur.socle,
+                          articles_lies=secteur.articles_lies,
                           contextes=lire_contextes(index_dir / "contextes.json", CONTEXTE_PASSAGES))
     return Assistant(recherche, anthropic.Anthropic(), MODELE_RETENU, MODE_RECHERCHE, dict(secteur.seuils),
                      effort=EFFORT_RETENU, consigne=secteur.consigne, message_refus=secteur.message_refus)

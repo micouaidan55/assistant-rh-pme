@@ -113,3 +113,9 @@ def test_dernier_distingue_le_jeu_test_de_tous(tmp_path):
         (tmp_path / nom).write_text("{}", encoding="utf-8")
     assert run_complet._dernier(_S, "sonnet_low", "test").name == "complet_sonnet_low_test_2026-11-30.json"
     assert run_complet._dernier(_S, "sonnet_low", "tous").name == "complet_sonnet_low_tous_2026-11-26.json"
+
+
+def test_meilleures_notes_ignorent_socle_et_articles_lies():
+    lie = _pn("CC:L221-18", note=0.0).model_copy(update={"note_type": "lie"})
+    socle = _pn("CT:L2253-3", note=0.0).model_copy(update={"note_type": "socle"})
+    assert run_complet._meilleures_notes([_pn(note=0.4), lie, socle]) == {"reclasseur": 0.4}
