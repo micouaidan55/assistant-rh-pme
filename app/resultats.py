@@ -57,6 +57,51 @@ def nb_questions(secteur: Secteur) -> int:
     return len(_questions(secteur, "tous")[1])
 
 
+# Date du moteur figé de la version 2 : un fichier de résultats daté de ce jour ou après mesure la version 2.
+DATE_VERSION_2 = "2026-11-30"
+
+
+def versions(secteur: Secteur) -> dict[str, tuple[int, str]]:
+    """(numéro de version du moteur, date JJ/MM/AAAA) de la mesure affichée, par configuration."""
+    sortie = {}
+    for c, f in fichiers(secteur).items():
+        iso = re.search(r"(\d{4}-\d{2}-\d{2})\.json$", f.name).group(1)
+        a, mo, j = iso.split("-")
+        sortie[c] = (2 if iso >= DATE_VERSION_2 else 1, f"{j}/{mo}/{a}")
+    return sortie
+
+
+def versions_melangees(secteur: Secteur) -> bool:
+    return len({v for v, _ in versions(secteur).values()}) > 1
+
+
+def _noms(configs: list[str]) -> str:
+    noms = [nom_config(c) for c in configs]
+    return noms[0] if len(noms) == 1 else ", ".join(noms[:-1]) + " et " + noms[-1]
+
+
+def legende_versions(secteur: Secteur) -> str:
+    """Vide si toutes les colonnes mesurent la même version du moteur ; sinon, quelle colonne mesure quoi."""
+    if not versions_melangees(secteur):
+        return ""
+    vs = versions(secteur)
+    groupes: dict[tuple[int, str], list[str]] = {}
+    for c, v in vs.items():
+        groupes.setdefault(v, []).append(c)
+    plus_recente = max(v for v, _ in vs.values())
+    morceaux = [f"{_noms(cs)} : version {v}, {d}{'' if v == plus_recente else ', non remesuré' + ('s' if len(cs) > 1 else '')}"
+                for (v, d), cs in sorted(groupes.items(), reverse=True)]
+    return ("Versions mesurées : " + " ; ".join(morceaux) + ". Les colonnes ne sont donc pas comparées à moteur "
+            "égal (la version 2 envoie 12 passages à Claude au lieu de 8).")
+
+
+def phrase_jeu_test(secteur: Secteur) -> str:
+    if versions_melangees(secteur):
+        return ("Un tiers (les questions de **test**) n'a servi à aucun réglage : il a servi à la mesure de la "
+                "version 1 puis à celle de la version 2, sans réglage dessus ; ce sont les chiffres ci-dessous.")
+    return "Un tiers (les questions de **test**) n'a servi qu'à la mesure finale : ce sont les chiffres ci-dessous."
+
+
 def disponibles(secteur: Secteur) -> bool:
     """Vrai si le secteur a au moins un fichier de résultats complet (sinon : « mesures à venir »)."""
     return secteur.resultats_dir.is_dir() and bool(fichiers(secteur))
@@ -84,13 +129,19 @@ def fmt(cle: str, v) -> str:
     return f"{100 * v:.0f} %"
 
 
-def tableau_objectifs(m: dict[str, dict]) -> list[dict]:
-    """Une ligne par mesure : objectif, puis le résultat de chaque configuration (✓ tenu, ✗ manqué)."""
+def _colonne(c: str, vs: dict[str, tuple[int, str]] | None) -> str:
+    """Nom de colonne d'une configuration ; avec `vs` (versions mélangées), suivi de sa version et de sa date."""
+    return f"{nom_config(c)} · version {vs[c][0]} ({vs[c][1]})" if vs else nom_config(c)
+
+
+def tableau_objectifs(m: dict[str, dict], vs: dict[str, tuple[int, str]] | None = None) -> list[dict]:
+    """Une ligne par mesure : objectif, puis le résultat de chaque configuration (✓ tenu, ✗ manqué).
+    `vs` : à donner quand les colonnes ne mesurent pas la même version du moteur."""
     rangs = []
     for cle, nom, objectif in OBJECTIFS:
         rang = {"Mesure": nom, "Objectif": objectif}
         for c, mc in m.items():
-            rang[nom_config(c)] = f"{fmt(cle, mc[cle])} {'✓' if tient(cle, mc[cle]) else '✗'}"
+            rang[_colonne(c, vs)] = f"{fmt(cle, mc[cle])} {'✓' if tient(cle, mc[cle]) else '✗'}"
         rang["Ce que ça veut dire"] = EXPLICATIONS[cle]
         rangs.append(rang)
     return rangs
@@ -110,11 +161,18 @@ def pourquoi_retenu(secteur: Secteur, m: dict[str, dict]) -> str:
     if c is None or c not in m:
         return f"Modèle retenu : {nom_modele(MODELE_RETENU)}."
     tenus = {k: objectifs_tenus(v) for k, v in m.items()}
+    vs = versions(secteur)
     autres = ", ".join(f"{nom_config(k)} : {n}" for k, n in tenus.items() if k != c)
+    if autres and any(vs[k][0] != vs[c][0] for k in tenus if k != c):
+        autres = (f"les autres, mesurés avec la version {min(v for v, _ in vs.values())} du moteur et non remesurés, "
+                  f"donc pas à moteur égal : {autres}")
+    elif autres:
+        autres = f"les autres : {autres}"
     return (f"**Modèle retenu : {nom_config(c)}.** Règle : le moins cher qui tient tous les objectifs, sinon "
             f"celui qui en tient le plus. Il en tient **{tenus[c]} sur {len(OBJECTIFS)}** sur les questions de test"
-            f"{f' (les autres : {autres})' if autres else ''}, pour "
-            f"**{fmt('cout_moyen_usd', m[c]['cout_moyen_usd'])}** par question.")
+            f"{f' ({autres})' if autres else ''}, pour "
+            f"**{fmt('cout_moyen_usd', m[c]['cout_moyen_usd'])}** par question"
+            f"{f' (version {vs[c][0]} du moteur, mesure du {vs[c][1]})' if len({v for v, _ in vs.values()}) > 1 else ''}.")
 
 
 def relecture_en_attente(chemin: Path) -> bool:
@@ -140,8 +198,8 @@ def section(motif_titre: str, chemin: Path) -> str:
     return suite[:fin.start() if fin else None].strip()
 
 
-def couts_par_config(m: dict[str, dict]) -> list[dict]:
-    return [{"Configuration": nom_config(c), "Coût moyen par question": fmt("cout_moyen_usd", mc["cout_moyen_usd"]),
+def couts_par_config(m: dict[str, dict], vs: dict[str, tuple[int, str]] | None = None) -> list[dict]:
+    return [{"Configuration": _colonne(c, vs), "Coût moyen par question": fmt("cout_moyen_usd", mc["cout_moyen_usd"]),
              "Temps moyen": fmt("temps_moyen_s", mc["temps_moyen_s"]), "Questions envoyées à Claude": mc["n_appels"]}
             for c, mc in m.items()]
 

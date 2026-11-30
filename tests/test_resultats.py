@@ -48,3 +48,20 @@ def test_fichiers_lit_un_secteur_qui_n_a_que_le_jeu_test(tmp_path):
     (tmp_path / "complet_sonnet_low_test_2026-11-30.json").write_text("{}", encoding="utf-8")
     (tmp_path / "complet_sonnet_low_dev_sans_seuil_2026-11-30.json").write_text("{}", encoding="utf-8")
     assert [f.name for f in fichiers(_S).values()] == ["complet_sonnet_low_test_2026-11-30.json"]
+
+
+def test_legende_des_versions_seulement_si_melangees(tmp_path):
+    from app.resultats import legende_versions, phrase_jeu_test, versions
+
+    class _S:
+        resultats_dir = tmp_path
+    (tmp_path / "complet_sonnet_low_test_2026-11-30.json").write_text("{}", encoding="utf-8")
+    assert legende_versions(_S) == ""  # un seul secteur mesuré en version 2 (la boutique)
+    assert "n'a servi qu'à la mesure finale" in phrase_jeu_test(_S)
+    for nom in ("complet_opus_low_tous_2026-11-26.json", "complet_haiku_tous_2026-11-26.json"):
+        (tmp_path / nom).write_text("{}", encoding="utf-8")
+    assert versions(_S)["sonnet_low"] == (2, "30/11/2026") and versions(_S)["opus_low"] == (1, "26/11/2026")
+    assert legende_versions(_S).startswith(
+        "Versions mesurées : Claude Sonnet 5.5 (effort bas) : version 2, 30/11/2026 ; Claude Opus 5.5 (effort bas) "
+        "et Claude Haiku 5.5 (effort bas) : version 1, 26/11/2026, non remesurés.")
+    assert "puis à celle de la version 2" in phrase_jeu_test(_S)

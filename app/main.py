@@ -205,8 +205,10 @@ MESURES_A_VENIR = ("Mesures à venir pour ce secteur : le jeu de questions et l'
 def _evaluation(racine: str, nom: str):
     secteur = charger_secteur(nom, racine=Path(racine))
     m = resultats.mesures(secteur, "test")
-    return (m, resultats.tableau_objectifs(m), resultats.pourquoi_retenu(secteur, m), resultats.couts_par_config(m),
-            resultats.nb_questions(secteur))
+    vs = resultats.versions(secteur) if resultats.versions_melangees(secteur) else None
+    return (m, resultats.tableau_objectifs(m, vs), resultats.pourquoi_retenu(secteur, m),
+            resultats.couts_par_config(m, vs), resultats.nb_questions(secteur), resultats.legende_versions(secteur),
+            resultats.phrase_jeu_test(secteur))
 
 
 def onglet_evaluation() -> None:
@@ -214,16 +216,17 @@ def onglet_evaluation() -> None:
         st.info(MESURES_A_VENIR)
         return
     try:
-        m, tableau, pourquoi, _, nb = _evaluation(_racine(), SECTEUR.nom)
+        m, tableau, pourquoi, _, nb, legende, phrase_test = _evaluation(_racine(), SECTEUR.nom)
     except (FileNotFoundError, KeyError) as e:
         st.info(f"Résultats d'évaluation absents ({e}).")
         return
     st.markdown(
         f"Avant tout réglage, {nb} questions ont été écrites avec leur réponse de référence, "
-        "puis validées par Michael. Un tiers (les questions de **test**) n'a servi qu'à la mesure finale : "
-        "ce sont les chiffres ci-dessous. Chaque réponse est notée par un juge (Claude Opus 5.5) qui la compare "
-        "à la référence et vérifie chaque citation.")
+        f"puis validées par Michael. {phrase_test} Chaque réponse est notée par un juge (Claude Opus 5.5) qui la "
+        "compare à la référence et vérifie chaque citation.")
     st.markdown(pourquoi)
+    if legende:
+        st.info(legende)
     st.dataframe(tableau, hide_index=True)
     retenue = resultats.config_retenue(SECTEUR) or next(iter(m))
     n_test, n_comptees = m[retenue]["n_questions"], m[retenue]["n_reponse_correcte"]
@@ -248,12 +251,14 @@ def onglet_couts() -> None:
         st.info(MESURES_A_VENIR)
         return
     try:
-        m, _, _, couts, _ = _evaluation(_racine(), SECTEUR.nom)
+        m, _, _, couts, _, legende, _ = _evaluation(_racine(), SECTEUR.nom)
     except (FileNotFoundError, KeyError) as e:
         st.info(f"Résultats d'évaluation absents ({e}).")
         return
     st.markdown("Ce que coûte une question à Claude, et le temps d'attente, sur les questions de test "
                 "(les refus décidés avant d'appeler Claude ne coûtent rien et ne sont pas comptés).")
+    if legende:
+        st.info(legende)
     st.dataframe(couts, hide_index=True)
     retenue = resultats.config_retenue(SECTEUR)
     if retenue:

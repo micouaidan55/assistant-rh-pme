@@ -156,9 +156,15 @@ def test_onglets_evaluation_et_couts_lus_depuis_les_resultats(env):
     attendu = "en attente" if relecture_en_attente(DENTAIRE.resultats_md) else "faite (voir"
     assert attendu in textes
     tableaux = " ".join(df.value.to_csv() for df in _lancer().dataframe)
-    # Sonnet : mesure finale v2 sur test (30/11) ; Opus et Haiku : passages v1 sur toutes les questions (26/11)
-    assert "Bon article retrouvé" in tableaux and "81 %" in tableaux and "76 %" in tableaux
-    assert "0,0220 $" in tableaux
+    assert "Bon article retrouvé" in tableaux
+    # Sonnet mesuré en version 2 (30/11), Opus et Haiku en version 1 (26/11) : l'onglet le dit, colonnes comprises
+    assert ("Versions mesurées : Claude Sonnet 5.5 (effort bas) : version 2, 30/11/2026 ; Claude Opus 5.5 (effort bas) "
+            "et Claude Haiku 5.5 (effort bas) : version 1, 26/11/2026, non remesurés.") in textes
+    assert "pas à moteur égal" in textes
+    assert "Claude Sonnet 5.5 (effort bas) · version 2 (30/11/2026)" in tableaux
+    assert "Claude Opus 5.5 (effort bas) · version 1 (26/11/2026)" in tableaux
+    assert "puis à celle de la version 2, sans réglage dessus" in textes
+    assert "n'a servi qu'à la mesure finale" not in textes
 
 
 def test_pied_de_page_source_et_licence(env):
