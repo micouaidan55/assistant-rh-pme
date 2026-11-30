@@ -2,6 +2,7 @@
 
 Usage : `uv run python scripts/precalculer_exemples.py [--secteur cabinet_dentaire] [--seul N]` (N de 1 à 5 : ne
 recalcule que cet exemple, les autres réponses du fichier sont gardées)
+La dépense est ajoutée au poste « exemples » de `evals/resultats/budget_v2.json`.
 Utilise l'assistant réel (`charger_assistant(secteur)` : modèle et réglages retenus, `config.py` et fiche du secteur). Coût visé : moins
 de 0,20 $ en tout ; le script s'arrête avant de dépasser ce budget. Les clés sont lues dans `.env` et ne sont
 jamais affichées.
@@ -23,6 +24,8 @@ from app.plafond import PARIS  # noqa: E402
 from assistant_rh.config import SECTEUR_DEFAUT  # noqa: E402
 from assistant_rh.pipeline import charger_assistant  # noqa: E402
 from assistant_rh.secteur import charger_secteur, secteurs_disponibles  # noqa: E402
+from evals.run_complet import BUDGET_USD as PLAFOND_MESURES  # noqa: E402
+from evals.run_complet import Budget  # noqa: E402
 
 BUDGET_USD = 0.20
 COUT_MAX_UNE_QUESTION = 0.05  # marge : une question coûte environ 0,02 $ avec Sonnet 5.5
@@ -42,6 +45,7 @@ def main() -> int:
     chemin = chemin_exemples(secteur)
     gardes = charger_exemples(chemin) if args.seul else {}
     sortie, total = [], 0.0
+    budget = Budget(PLAFOND_MESURES)
     for i, q in enumerate(exemples, 1):
         if args.seul and i != args.seul and q in gardes:
             sortie.append({"question": q, "reponse": gardes[q].model_dump(mode="json")})
@@ -51,6 +55,7 @@ def main() -> int:
             return 1
         r = assistant.repondre(q)
         total += r.cout_usd
+        budget.ajouter("exemples", r.cout_usd)
         etat = f"REFUS ({r.raison_refus})" if r.refus else (f"{len(r.citations)} citations, "
                                                            f"{len(r.phrases_sans_source)} sans source")
         print(f"- {q}\n  {etat} · {r.cout_usd:.4f} $ · {r.duree_s:.1f} s\n  {r.texte}\n")
