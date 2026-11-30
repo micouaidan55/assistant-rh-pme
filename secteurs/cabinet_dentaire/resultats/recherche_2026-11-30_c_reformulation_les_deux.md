@@ -1,0 +1,31 @@
+# Recherche, essai « c_reformulation_les_deux » (Cabinet dentaire · RH, jeu dev, 2026-11-30)
+
+Réglages : {'candidats_reclasseur': 100, 'source_candidats': 'union', 'candidats_motscles_en_plus': 10, 'socle': 'mixte', 'contexte_reclasseur': 0, 'reformulation': 'les_deux', 'index': 'secteurs/cabinet_dentaire/index'}.
+
+Passages comptés = passages donnés à Claude (8 retenus + socle de hiérarchie éventuel) :
+- motscles : 12 à 12 passages, moyenne 12.0
+- sens : 8 à 12 passages, moyenne 11.4
+- hybride : 8 à 12 passages, moyenne 11.6
+- hybride_reclasse : 8 à 12 passages, moyenne 11.5
+
+Questions comptées : 41 (simple 26, conflit 10, piege 5) ; hors corpus et questions sans article attendu exclues.
+
+## Critère officiel : tous les articles attendus présents
+
+| Mode | simple | conflit | piege | global |
+|---|---|---|---|---|
+| motscles | 42 % (11/26) | 60 % (6/10) | 40 % (2/5) | 46 % (19/41) |
+| sens | 65 % (17/26) | 50 % (5/10) | 60 % (3/5) | 61 % (25/41) |
+| hybride | 50 % (13/26) | 70 % (7/10) | 60 % (3/5) | 56 % (23/41) |
+| hybride_reclasse | 85 % (22/26) | 80 % (8/10) | 80 % (4/5) | 83 % (34/41) |
+
+## Indicateur secondaire : au moins un article attendu présent
+
+| Mode | simple | conflit | piege | global |
+|---|---|---|---|---|
+| motscles | 77 % (20/26) | 100 % (10/10) | 80 % (4/5) | 83 % (34/41) |
+| sens | 96 % (25/26) | 100 % (10/10) | 100 % (5/5) | 98 % (40/41) |
+| hybride | 88 % (23/26) | 100 % (10/10) | 100 % (5/5) | 93 % (38/41) |
+| hybride_reclasse | 100 % (26/26) | 100 % (10/10) | 100 % (5/5) | 100 % (41/41) |
+
+Jetons du reclasseur payés pendant cet essai (hors cache) : 16491 (≈ 0.0008 $ au tarif public).

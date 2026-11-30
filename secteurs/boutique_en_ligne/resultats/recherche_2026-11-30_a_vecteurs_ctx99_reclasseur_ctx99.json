@@ -1,0 +1,3616 @@
+{
+ "secteur": "boutique_en_ligne",
+ "jeu": "dev",
+ "k": 8,
+ "reglages": {
+  "candidats_reclasseur": 100,
+  "source_candidats": "union",
+  "candidats_motscles_en_plus": 10,
+  "socle": "mixte",
+  "contexte_reclasseur": 99,
+  "index": "index d'essai (vecteurs avec contexte 99)"
+ },
+ "questions_par_type": {
+  "simple": 17,
+  "conflit": 10,
+  "piege": 4
+ },
+ "jetons_reclasseur_payes": 64142,
+ "resultats": [
+  {
+   "id": "s02",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CC:L221-18"
+   ],
+   "trouves": [
+    "CGV:Article 19",
+    "CC:L221-18",
+    "CGV:Article 9",
+    "CGV:Article 1",
+    "CGV:Article 3",
+    "CC:L221-14",
+    "CGV:Article 4",
+    "GUIDE:Article 7",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s02",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CC:L221-18"
+   ],
+   "trouves": [
+    "CC:L221-19",
+    "CC:L221-18",
+    "CGV:Article 9",
+    "CC:L221-24",
+    "CC:L221-23",
+    "CC:L221-20",
+    "CC:L221-28#1",
+    "GUIDE:Article 3",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s02",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CC:L221-18"
+   ],
+   "trouves": [
+    "CC:L221-18",
+    "CGV:Article 9",
+    "GUIDE:Article 7",
+    "GUIDE:Article 13",
+    "CGV:Article 19",
+    "CC:L221-20",
+    "CC:L221-28#1",
+    "CGV:Article 11",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s02",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CC:L221-18"
+   ],
+   "trouves": [
+    "CC:L221-18",
+    "CC:L221-19",
+    "CGV:Article 9",
+    "CC:L221-24",
+    "CC:D213-2",
+    "CC:L221-23",
+    "CC:L221-13",
+    "CC:L221-5#1",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s04",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CGV:Article 16",
+    "CC:L217-19"
+   ],
+   "trouves": [
+    "CC:L217-18",
+    "CGV:Article 16",
+    "CC:L111-6",
+    "CC:L217-19",
+    "CC:L217-20",
+    "CC:L221-19",
+    "CC:L121-17",
+    "GUIDE:Article 14",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s04",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CGV:Article 16",
+    "CC:L217-19"
+   ],
+   "trouves": [
+    "CGV:Article 16",
+    "GUIDE:Article 10",
+    "CC:L217-20",
+    "CGV:Article 15",
+    "CC:L217-19",
+    "CC:L111-6",
+    "CC:L217-18",
+    "GUIDE:Article 11",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s04",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CGV:Article 16",
+    "CC:L217-19"
+   ],
+   "trouves": [
+    "CGV:Article 16",
+    "CC:L217-18",
+    "CC:L217-20",
+    "CC:L111-6",
+    "CC:L217-19",
+    "GUIDE:Article 14",
+    "CC:L121-17",
+    "CC:L217-3",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s04",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CGV:Article 16",
+    "CC:L217-19"
+   ],
+   "trouves": [
+    "CGV:Article 16",
+    "CC:L217-20",
+    "CC:L217-18",
+    "CC:L111-6",
+    "CC:L217-19",
+    "CC:L217-5",
+    "CC:L121-17",
+    "CC:L217-3",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s06",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "GUIDE:Article 16",
+    "CGV:Article 18",
+    "CC:L612-4",
+    "CC:L612-1"
+   ],
+   "trouves": [
+    "GUIDE:Article 16",
+    "GUIDE:Article 1",
+    "GUIDE:Article 9",
+    "CC:L612-2",
+    "GUIDE:Article 5",
+    "GUIDE:Article 6",
+    "GUIDE:Article 14",
+    "GUIDE:Article 13",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s06",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "GUIDE:Article 16",
+    "CGV:Article 18",
+    "CC:L612-4",
+    "CC:L612-1"
+   ],
+   "trouves": [
+    "GUIDE:Article 16",
+    "CC:L612-4",
+    "CC:L612-2",
+    "CC:L612-1",
+    "CC:L616-1",
+    "CC:L612-5",
+    "CGV:Article 18",
+    "CC:L211-3",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s06",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "GUIDE:Article 16",
+    "CGV:Article 18",
+    "CC:L612-4",
+    "CC:L612-1"
+   ],
+   "trouves": [
+    "GUIDE:Article 16",
+    "CC:L612-2",
+    "CC:L612-4",
+    "GUIDE:Article 1",
+    "GUIDE:Article 9",
+    "CGV:Article 18",
+    "GUIDE:Article 5",
+    "CC:L612-1",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s06",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "GUIDE:Article 16",
+    "CGV:Article 18",
+    "CC:L612-4",
+    "CC:L612-1"
+   ],
+   "trouves": [
+    "GUIDE:Article 16",
+    "CC:L612-4",
+    "CC:L612-1",
+    "CC:L612-2",
+    "CC:L211-3",
+    "CGV:Article 18",
+    "CC:L616-1",
+    "CC:L612-5",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s08",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "GUIDE:Article 2",
+    "CGV:Article 2"
+   ],
+   "trouves": [
+    "GUIDE:Article 6",
+    "CGV:Article 2",
+    "CC:L216-6",
+    "GUIDE:Article 2",
+    "CC:L221-28#1",
+    "CC:R212-1",
+    "CC:L111-2",
+    "GUIDE:Article 1",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s08",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "GUIDE:Article 2",
+    "CGV:Article 2"
+   ],
+   "trouves": [
+    "GUIDE:Article 2",
+    "GUIDE:Article 15",
+    "GUIDE:Article 1",
+    "GUIDE:Article 6",
+    "CGV:Article 2",
+    "GUIDE:Article 7",
+    "GUIDE:Article 9",
+    "GUIDE:Article 8",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s08",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "GUIDE:Article 2",
+    "CGV:Article 2"
+   ],
+   "trouves": [
+    "GUIDE:Article 6",
+    "GUIDE:Article 2",
+    "CGV:Article 2",
+    "GUIDE:Article 1",
+    "CC:L216-6",
+    "GUIDE:Article 15",
+    "GUIDE:Article 11",
+    "GUIDE:Article 13",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s08",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "GUIDE:Article 2",
+    "CGV:Article 2"
+   ],
+   "trouves": [
+    "GUIDE:Article 2",
+    "CGV:Article 2",
+    "GUIDE:Article 6",
+    "GUIDE:Article 1",
+    "CGV:Article 8",
+    "CC:L216-6",
+    "CC:L221-19",
+    "GUIDE:Article 15",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s09",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "GUIDE:Article 14"
+   ],
+   "trouves": [
+    "GUIDE:Article 14",
+    "CGV:Article 3",
+    "GUIDE:Article 6",
+    "GUIDE:Article 2",
+    "GUIDE:Article 13",
+    "GUIDE:Article 16",
+    "GUIDE:Article 8",
+    "GUIDE:Article 4",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s09",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "GUIDE:Article 14"
+   ],
+   "trouves": [
+    "GUIDE:Article 14",
+    "GUIDE:Article 8",
+    "GUIDE:Article 10",
+    "GUIDE:Article 11",
+    "CGV:Article 12",
+    "CGV:Article 15",
+    "CGV:Article 13",
+    "GUIDE:Article 17",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s09",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "GUIDE:Article 14"
+   ],
+   "trouves": [
+    "GUIDE:Article 14",
+    "GUIDE:Article 8",
+    "GUIDE:Article 6",
+    "GUIDE:Article 10",
+    "CGV:Article 3",
+    "GUIDE:Article 11",
+    "GUIDE:Article 17",
+    "CGV:Article 12",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s09",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "GUIDE:Article 14"
+   ],
+   "trouves": [
+    "GUIDE:Article 14",
+    "CC:L217-5",
+    "CC:L111-1",
+    "CC:L221-5#1",
+    "CC:L217-4",
+    "CC:L111-4#1",
+    "CC:L121-3#2",
+    "GUIDE:Article 10",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s10",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CC:L242-3",
+    "CC:L221-18"
+   ],
+   "trouves": [
+    "GUIDE:Article 13",
+    "CC:L242-3",
+    "CC:L221-24",
+    "CGV:Article 9",
+    "CGV:Article 14",
+    "CGV:Article 12",
+    "CC:L221-5#2",
+    "CC:L221-18",
+    "CC:L221-29",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s10",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CC:L242-3",
+    "CC:L221-18"
+   ],
+   "trouves": [
+    "CC:L221-28#2",
+    "CC:L242-3",
+    "CC:L221-28#1",
+    "CC:R221-3",
+    "CC:L221-13",
+    "CC:L221-19",
+    "CC:L221-21",
+    "CC:L221-25"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s10",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CC:L242-3",
+    "CC:L221-18"
+   ],
+   "trouves": [
+    "CC:L242-3",
+    "CC:L221-24",
+    "CC:L221-28#1",
+    "CGV:Article 9",
+    "CC:L221-18",
+    "CC:L221-13",
+    "CC:L221-28#2",
+    "CC:L221-21",
+    "CC:L221-29",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s10",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CC:L242-3",
+    "CC:L221-18"
+   ],
+   "trouves": [
+    "CC:L242-3",
+    "CC:L221-28#2",
+    "CC:L221-28#1",
+    "CC:L221-25",
+    "CC:R212-1",
+    "CC:L212-1",
+    "CC:L221-13",
+    "CC:R212-2"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s11",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CGV:Article 6",
+    "CC:L216-1",
+    "CC:R212-2"
+   ],
+   "trouves": [
+    "GUIDE:Article 7",
+    "CGV:Article 6",
+    "CC:L221-12",
+    "CC:L121-3#1",
+    "CC:L217-13",
+    "CC:D217-2",
+    "CC:L217-1",
+    "CC:L217-22",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s11",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CGV:Article 6",
+    "CC:L216-1",
+    "CC:R212-2"
+   ],
+   "trouves": [
+    "CGV:Article 6",
+    "GUIDE:Article 7",
+    "CGV:Article 16",
+    "CC:L216-1",
+    "GUIDE:Article 2",
+    "CGV:Article 19",
+    "GUIDE:Article 5",
+    "CC:D213-2",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s11",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CGV:Article 6",
+    "CC:L216-1",
+    "CC:R212-2"
+   ],
+   "trouves": [
+    "GUIDE:Article 7",
+    "CGV:Article 6",
+    "CC:L216-1",
+    "CC:L217-3",
+    "CC:L221-12",
+    "CGV:Article 16",
+    "CC:L121-3#1",
+    "CC:L217-13",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s11",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CGV:Article 6",
+    "CC:L216-1",
+    "CC:R212-2"
+   ],
+   "trouves": [
+    "CGV:Article 6",
+    "CC:L216-1",
+    "GUIDE:Article 7",
+    "CC:L221-5#1",
+    "CC:L111-4#1",
+    "CC:L216-6",
+    "CC:L217-10",
+    "CC:L111-1",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s13",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CC:L217-28",
+    "CC:L217-13"
+   ],
+   "trouves": [
+    "CC:L217-28",
+    "CC:L217-29",
+    "CC:L217-25",
+    "CC:L211-2",
+    "CGV:Article 13",
+    "CC:L217-13",
+    "CC:L612-2",
+    "CC:L217-21",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s13",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CC:L217-28",
+    "CC:L217-13"
+   ],
+   "trouves": [
+    "CC:L217-28",
+    "CC:L217-13",
+    "CC:L217-23",
+    "CC:L217-10",
+    "CC:L217-21",
+    "CC:L217-8",
+    "CC:L217-11",
+    "CGV:Article 15",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s13",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CC:L217-28",
+    "CC:L217-13"
+   ],
+   "trouves": [
+    "CC:L217-28",
+    "CC:L217-13",
+    "CC:L217-23",
+    "CC:L217-21",
+    "CGV:Article 13",
+    "CGV:Article 15",
+    "CC:L217-29",
+    "CC:L217-25",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s13",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CC:L217-28",
+    "CC:L217-13"
+   ],
+   "trouves": [
+    "CC:L217-28",
+    "CC:L217-13",
+    "CC:L217-10",
+    "CC:L217-8",
+    "CC:L217-14",
+    "CC:L217-11",
+    "CGV:Article 14",
+    "CC:L217-15",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s14",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CC:L217-14",
+    "CC:L217-16",
+    "CC:L217-17"
+   ],
+   "trouves": [
+    "GUIDE:Article 5",
+    "CGV:Article 15",
+    "CC:L216-7",
+    "GUIDE:Article 8",
+    "CC:L217-3",
+    "CC:L121-3#1",
+    "GUIDE:Article 9",
+    "GUIDE:Article 2",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s14",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CC:L217-14",
+    "CC:L217-16",
+    "CC:L217-17"
+   ],
+   "trouves": [
+    "GUIDE:Article 8",
+    "CGV:Article 15",
+    "GUIDE:Article 9",
+    "GUIDE:Article 11",
+    "CGV:Article 14",
+    "CC:L217-13",
+    "CC:L217-14",
+    "CC:L217-11",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s14",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CC:L217-14",
+    "CC:L217-16",
+    "CC:L217-17"
+   ],
+   "trouves": [
+    "CGV:Article 15",
+    "GUIDE:Article 8",
+    "GUIDE:Article 9",
+    "GUIDE:Article 5",
+    "CC:L217-17",
+    "CC:L217-3",
+    "CGV:Article 12",
+    "CGV:Article 11",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s14",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CC:L217-14",
+    "CC:L217-16",
+    "CC:L217-17"
+   ],
+   "trouves": [
+    "CC:L217-21",
+    "CC:L217-14",
+    "CC:L217-16",
+    "GUIDE:Article 8",
+    "CGV:Article 15",
+    "CC:L217-8",
+    "CGV:Article 14",
+    "CGV:Article 11",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s16",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CC:L221-23"
+   ],
+   "trouves": [
+    "CGV:Article 2",
+    "CC:L221-21",
+    "CGV:Article 11",
+    "CC:R221-1",
+    "CC:R616-1",
+    "CGV:Article 1",
+    "CC:L221-13",
+    "CGV:Article 6",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s16",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CC:L221-23"
+   ],
+   "trouves": [
+    "CGV:Article 9",
+    "CGV:Article 10",
+    "CC:L221-23",
+    "GUIDE:Article 13",
+    "GUIDE:Article 5",
+    "CGV:Article 11",
+    "GUIDE:Article 3",
+    "CC:L221-24",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s16",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CC:L221-23"
+   ],
+   "trouves": [
+    "CGV:Article 11",
+    "CC:L221-21",
+    "CC:R221-1",
+    "CGV:Article 9",
+    "CC:L221-19",
+    "CGV:Article 6",
+    "CC:L221-18",
+    "CC:L221-20",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s16",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CC:L221-23"
+   ],
+   "trouves": [
+    "CC:L221-23",
+    "CC:L221-18",
+    "CGV:Article 9",
+    "CC:L221-19",
+    "CC:L221-24",
+    "CC:L221-20",
+    "CGV:Article 11",
+    "CGV:Article 10",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s17",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CC:L221-20",
+    "CC:L221-18"
+   ],
+   "trouves": [
+    "GUIDE:Article 7",
+    "CGV:Article 9",
+    "CC:D221-5",
+    "CC:L221-21",
+    "CGV:Article 10",
+    "CC:L221-12",
+    "CC:L221-24",
+    "CGV:Article 12",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s17",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CC:L221-20",
+    "CC:L221-18"
+   ],
+   "trouves": [
+    "CC:L221-20",
+    "CGV:Article 9",
+    "CC:L221-19",
+    "CC:L221-18",
+    "CC:R221-3",
+    "CC:L221-21",
+    "CC:L221-23",
+    "CC:L221-24",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s17",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CC:L221-20",
+    "CC:L221-18"
+   ],
+   "trouves": [
+    "CGV:Article 9",
+    "CC:L221-21",
+    "CC:L221-20",
+    "CC:L221-24",
+    "CC:D221-5",
+    "CC:L221-23",
+    "CC:L221-12",
+    "CC:L221-25",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s17",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CC:L221-20",
+    "CC:L221-18"
+   ],
+   "trouves": [
+    "CC:L221-20",
+    "CGV:Article 9",
+    "CC:L221-18",
+    "CC:L221-23",
+    "CC:L221-5#1",
+    "CC:L221-24",
+    "CC:L221-19",
+    "CC:L221-21",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s18",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CC:L221-21",
+    "CC:D221-5"
+   ],
+   "trouves": [
+    "CC:L221-21",
+    "GUIDE:Article 1",
+    "CC:D221-5",
+    "CGV:Article 1",
+    "CGV:Article 2",
+    "GUIDE:Article 16",
+    "CGV:Article 6",
+    "CGV:Article 11",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s18",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CC:L221-21",
+    "CC:D221-5"
+   ],
+   "trouves": [
+    "CC:D221-5",
+    "CC:L221-21",
+    "CGV:Article 9",
+    "CC:L221-13",
+    "CC:L221-5#1",
+    "CC:R221-3",
+    "CC:L221-24",
+    "GUIDE:Article 13",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s18",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CC:L221-21",
+    "CC:D221-5"
+   ],
+   "trouves": [
+    "CC:L221-21",
+    "CC:D221-5",
+    "CC:L121-3#2",
+    "CC:L221-24",
+    "CC:L221-14",
+    "CGV:Article 10",
+    "CGV:Article 1",
+    "CGV:Article 2",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s18",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CC:L221-21",
+    "CC:D221-5"
+   ],
+   "trouves": [
+    "CC:D221-5",
+    "CC:L221-21",
+    "CC:L221-5#1",
+    "CC:L221-13",
+    "CC:L221-12",
+    "CC:L221-18",
+    "CC:L121-3#2",
+    "CC:L221-24"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s20",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CC:L221-18",
+    "CGV:Article 9",
+    "CC:L221-29",
+    "GUIDE:Article 3",
+    "GUIDE:Article 1"
+   ],
+   "trouves": [
+    "GUIDE:Article 3",
+    "GUIDE:Article 7",
+    "CC:L221-14",
+    "CGV:Article 9",
+    "GUIDE:Article 1",
+    "GUIDE:Article 2",
+    "GUIDE:Article 11",
+    "GUIDE:Article 13",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s20",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CC:L221-18",
+    "CGV:Article 9",
+    "CC:L221-29",
+    "GUIDE:Article 3",
+    "GUIDE:Article 1"
+   ],
+   "trouves": [
+    "GUIDE:Article 3",
+    "CGV:Article 9",
+    "CC:L221-19",
+    "GUIDE:Article 5",
+    "CC:L217-17",
+    "CGV:Article 10",
+    "CC:L221-23",
+    "GUIDE:Article 8",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s20",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CC:L221-18",
+    "CGV:Article 9",
+    "CC:L221-29",
+    "GUIDE:Article 3",
+    "GUIDE:Article 1"
+   ],
+   "trouves": [
+    "GUIDE:Article 3",
+    "CGV:Article 9",
+    "GUIDE:Article 5",
+    "GUIDE:Article 1",
+    "CC:L221-19",
+    "GUIDE:Article 7",
+    "CC:L221-18",
+    "CC:L217-10",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s20",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CC:L221-18",
+    "CGV:Article 9",
+    "CC:L221-29",
+    "GUIDE:Article 3",
+    "GUIDE:Article 1"
+   ],
+   "trouves": [
+    "GUIDE:Article 3",
+    "CGV:Article 9",
+    "CC:L221-18",
+    "CC:L221-19",
+    "CGV:Article 10",
+    "CC:L221-23",
+    "CC:L221-20",
+    "CC:L221-24",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s21",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CC:L211-1"
+   ],
+   "trouves": [
+    "CC:L217-19",
+    "CC:L217-7",
+    "GUIDE:Article 5",
+    "CGV:Article 19",
+    "CC:L121-3#2",
+    "CC:L217-3",
+    "CC:L217-23",
+    "GUIDE:Article 11",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s21",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CC:L211-1"
+   ],
+   "trouves": [
+    "CC:L211-1",
+    "GUIDE:Article 17",
+    "GUIDE:Article 15",
+    "CC:L212-1",
+    "CC:D211-2",
+    "CC:L217-12",
+    "CC:L121-3#1",
+    "CC:L217-22",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s21",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CC:L211-1"
+   ],
+   "trouves": [
+    "GUIDE:Article 17",
+    "GUIDE:Article 15",
+    "CC:R212-1",
+    "CGV:Article 12",
+    "GUIDE:Article 9",
+    "CC:L217-19",
+    "CC:L211-1",
+    "CC:L217-7",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s21",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CC:L211-1"
+   ],
+   "trouves": [
+    "CC:L211-1",
+    "CC:L212-1",
+    "GUIDE:Article 15",
+    "CC:L121-3#1",
+    "CGV:Article 1",
+    "CGV:Article 7",
+    "CC:L221-14",
+    "GUIDE:Article 1",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s22",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CC:L217-22",
+    "CC:D217-2",
+    "CC:D217-3"
+   ],
+   "trouves": [
+    "CGV:Article 15",
+    "GUIDE:Article 10",
+    "CC:L217-23",
+    "CC:L211-2",
+    "CC:L217-22",
+    "CC:D217-2",
+    "CGV:Article 14",
+    "CC:L216-5",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s22",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CC:L217-22",
+    "CC:D217-2",
+    "CC:D217-3"
+   ],
+   "trouves": [
+    "CGV:Article 15",
+    "GUIDE:Article 10",
+    "CGV:Article 13",
+    "CC:D217-2",
+    "CC:D217-3",
+    "GUIDE:Article 8",
+    "CC:L217-22",
+    "CC:L211-2",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s22",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CC:L217-22",
+    "CC:D217-2",
+    "CC:D217-3"
+   ],
+   "trouves": [
+    "CGV:Article 15",
+    "GUIDE:Article 10",
+    "CC:D217-2",
+    "CC:L211-2",
+    "CC:L217-22",
+    "CC:L217-23",
+    "CGV:Article 14",
+    "CC:D217-3",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s22",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CC:L217-22",
+    "CC:D217-2",
+    "CC:D217-3"
+   ],
+   "trouves": [
+    "CGV:Article 15",
+    "CC:L217-22",
+    "CC:D217-2",
+    "CC:L217-23",
+    "CC:L217-21",
+    "CC:D217-3",
+    "CC:L216-4",
+    "CC:L211-2",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s24",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CC:L121-4"
+   ],
+   "trouves": [
+    "GUIDE:Article 4",
+    "CGV:Article 3",
+    "CGV:Article 15",
+    "GUIDE:Article 14",
+    "CGV:Article 4",
+    "CC:L121-16",
+    "GUIDE:Article 10",
+    "GUIDE:Article 7",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s24",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CC:L121-4"
+   ],
+   "trouves": [
+    "CC:L121-4#3",
+    "CC:L112-3",
+    "CC:L121-3#1",
+    "CGV:Article 4",
+    "GUIDE:Article 11",
+    "CGV:Article 3",
+    "CC:L121-4#1",
+    "CGV:Article 15",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s24",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CC:L121-4"
+   ],
+   "trouves": [
+    "CGV:Article 3",
+    "CGV:Article 4",
+    "CGV:Article 15",
+    "CC:L112-3",
+    "GUIDE:Article 4",
+    "GUIDE:Article 11",
+    "GUIDE:Article 14",
+    "GUIDE:Article 3",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "s24",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CC:L121-4"
+   ],
+   "trouves": [
+    "CC:L121-4#3",
+    "CC:L121-3#1",
+    "CC:L121-1",
+    "CC:L121-2",
+    "CC:L121-17",
+    "CC:L121-4#1",
+    "CC:L121-7",
+    "CC:L121-4#2"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s25",
+   "type": "simple",
+   "mode": "motscles",
+   "attendus": [
+    "CC:L612-2",
+    "CGV:Article 18",
+    "CC:L612-1"
+   ],
+   "trouves": [
+    "CC:L612-2",
+    "GUIDE:Article 7",
+    "CGV:Article 18",
+    "GUIDE:Article 16",
+    "GUIDE:Article 15",
+    "CGV:Article 3",
+    "CGV:Article 8",
+    "CC:L612-1",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s25",
+   "type": "simple",
+   "mode": "sens",
+   "attendus": [
+    "CC:L612-2",
+    "CGV:Article 18",
+    "CC:L612-1"
+   ],
+   "trouves": [
+    "CC:L612-2",
+    "GUIDE:Article 16",
+    "CC:L616-1",
+    "CC:L612-1",
+    "CC:L612-4",
+    "CC:L211-3",
+    "CC:L612-5",
+    "CC:R616-1",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "s25",
+   "type": "simple",
+   "mode": "hybride",
+   "attendus": [
+    "CC:L612-2",
+    "CGV:Article 18",
+    "CC:L612-1"
+   ],
+   "trouves": [
+    "CC:L612-2",
+    "GUIDE:Article 16",
+    "CGV:Article 18",
+    "CC:L612-1",
+    "GUIDE:Article 15",
+    "CC:L211-3",
+    "GUIDE:Article 6",
+    "CC:L216-5",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "s25",
+   "type": "simple",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CC:L612-2",
+    "CGV:Article 18",
+    "CC:L612-1"
+   ],
+   "trouves": [
+    "CC:L612-2",
+    "CGV:Article 18",
+    "GUIDE:Article 16",
+    "CC:L616-1",
+    "CC:L612-1",
+    "CC:R221-2#1",
+    "CC:R616-1",
+    "CC:L221-5#1",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c02",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "CGV:Article 10",
+    "GUIDE:Article 13",
+    "CC:L221-21",
+    "CC:L221-22",
+    "CC:L221-29",
+    "CC:D221-5"
+   ],
+   "trouves": [
+    "GUIDE:Article 13",
+    "GUIDE:Article 15",
+    "CGV:Article 2",
+    "CGV:Article 10",
+    "GUIDE:Article 2",
+    "CGV:Article 3",
+    "GUIDE:Article 7",
+    "CGV:Article 4",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c02",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "CGV:Article 10",
+    "GUIDE:Article 13",
+    "CC:L221-21",
+    "CC:L221-22",
+    "CC:L221-29",
+    "CC:D221-5"
+   ],
+   "trouves": [
+    "GUIDE:Article 13",
+    "CGV:Article 10",
+    "CC:D221-5",
+    "CC:L221-13",
+    "CC:L221-28#2",
+    "CGV:Article 19",
+    "CC:R221-3",
+    "CC:L221-18",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c02",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "CGV:Article 10",
+    "GUIDE:Article 13",
+    "CC:L221-21",
+    "CC:L221-22",
+    "CC:L221-29",
+    "CC:D221-5"
+   ],
+   "trouves": [
+    "GUIDE:Article 13",
+    "CGV:Article 10",
+    "GUIDE:Article 7",
+    "CGV:Article 3",
+    "CGV:Article 19",
+    "GUIDE:Article 2",
+    "GUIDE:Article 6",
+    "GUIDE:Article 4",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c02",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CGV:Article 10",
+    "GUIDE:Article 13",
+    "CC:L221-21",
+    "CC:L221-22",
+    "CC:L221-29",
+    "CC:D221-5"
+   ],
+   "trouves": [
+    "GUIDE:Article 13",
+    "CGV:Article 10",
+    "CC:L221-21",
+    "CC:D221-5",
+    "CC:L221-22",
+    "CC:L221-18",
+    "CC:L221-24",
+    "CC:L221-13",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c03",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "CGV:Article 10",
+    "CC:L221-23",
+    "CC:L221-18",
+    "CC:L221-29"
+   ],
+   "trouves": [
+    "CGV:Article 10",
+    "GUIDE:Article 4",
+    "GUIDE:Article 12",
+    "GUIDE:Article 17",
+    "GUIDE:Article 5",
+    "CC:L242-4",
+    "CC:L217-14",
+    "CGV:Article 9",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c03",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "CGV:Article 10",
+    "CC:L221-23",
+    "CC:L221-18",
+    "CC:L221-29"
+   ],
+   "trouves": [
+    "CGV:Article 10",
+    "GUIDE:Article 17",
+    "GUIDE:Article 6",
+    "GUIDE:Article 11",
+    "CGV:Article 8",
+    "CC:D217-1",
+    "GUIDE:Article 4",
+    "CGV:Article 11",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c03",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "CGV:Article 10",
+    "CC:L221-23",
+    "CC:L221-18",
+    "CC:L221-29"
+   ],
+   "trouves": [
+    "CGV:Article 10",
+    "GUIDE:Article 17",
+    "GUIDE:Article 4",
+    "GUIDE:Article 12",
+    "GUIDE:Article 5",
+    "CGV:Article 12",
+    "CGV:Article 9",
+    "GUIDE:Article 3",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c03",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CGV:Article 10",
+    "CC:L221-23",
+    "CC:L221-18",
+    "CC:L221-29"
+   ],
+   "trouves": [
+    "CGV:Article 10",
+    "CC:L216-2",
+    "CC:L221-28#1",
+    "CC:L221-23",
+    "CGV:Article 7",
+    "CC:L217-3",
+    "GUIDE:Article 6",
+    "CC:L217-5",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c04",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "GUIDE:Article 4",
+    "CGV:Article 10",
+    "CGV:Article 11",
+    "CGV:Article 1",
+    "CC:L221-23",
+    "CC:L221-24",
+    "CC:L221-5",
+    "CC:L221-6",
+    "CC:L221-29"
+   ],
+   "trouves": [
+    "GUIDE:Article 4",
+    "GUIDE:Article 14",
+    "GUIDE:Article 6",
+    "GUIDE:Article 5",
+    "CC:L221-20",
+    "CC:L221-18",
+    "CGV:Article 9",
+    "CC:L221-19",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c04",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "GUIDE:Article 4",
+    "CGV:Article 10",
+    "CGV:Article 11",
+    "CGV:Article 1",
+    "CC:L221-23",
+    "CC:L221-24",
+    "CC:L221-5",
+    "CC:L221-6",
+    "CC:L221-29"
+   ],
+   "trouves": [
+    "GUIDE:Article 4",
+    "CGV:Article 10",
+    "CC:L221-24",
+    "GUIDE:Article 5",
+    "GUIDE:Article 17",
+    "CC:L221-23",
+    "CGV:Article 11",
+    "GUIDE:Article 13",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c04",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "GUIDE:Article 4",
+    "CGV:Article 10",
+    "CGV:Article 11",
+    "CGV:Article 1",
+    "CC:L221-23",
+    "CC:L221-24",
+    "CC:L221-5",
+    "CC:L221-6",
+    "CC:L221-29"
+   ],
+   "trouves": [
+    "GUIDE:Article 4",
+    "GUIDE:Article 5",
+    "GUIDE:Article 6",
+    "CGV:Article 9",
+    "CGV:Article 11",
+    "CC:L221-24",
+    "GUIDE:Article 13",
+    "CC:L221-25",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c04",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "GUIDE:Article 4",
+    "CGV:Article 10",
+    "CGV:Article 11",
+    "CGV:Article 1",
+    "CC:L221-23",
+    "CC:L221-24",
+    "CC:L221-5",
+    "CC:L221-6",
+    "CC:L221-29"
+   ],
+   "trouves": [
+    "GUIDE:Article 4",
+    "CC:L221-24",
+    "CC:L221-23",
+    "CC:L216-3",
+    "CC:L217-17",
+    "CC:D217-1",
+    "CGV:Article 11",
+    "CC:L221-5#1",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c05",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "CGV:Article 11",
+    "GUIDE:Article 5",
+    "CC:L221-24",
+    "CC:L221-29",
+    "CC:L242-4"
+   ],
+   "trouves": [
+    "GUIDE:Article 5",
+    "CGV:Article 11",
+    "CC:L242-4",
+    "CC:L241-4",
+    "GUIDE:Article 13",
+    "GUIDE:Article 15",
+    "CGV:Article 9",
+    "CC:L216-1",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c05",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "CGV:Article 11",
+    "GUIDE:Article 5",
+    "CC:L221-24",
+    "CC:L221-29",
+    "CC:L242-4"
+   ],
+   "trouves": [
+    "GUIDE:Article 5",
+    "CGV:Article 11",
+    "CC:L221-24",
+    "CGV:Article 9",
+    "CGV:Article 10",
+    "GUIDE:Article 13",
+    "CC:L217-17",
+    "GUIDE:Article 3",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c05",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "CGV:Article 11",
+    "GUIDE:Article 5",
+    "CC:L221-24",
+    "CC:L221-29",
+    "CC:L242-4"
+   ],
+   "trouves": [
+    "GUIDE:Article 5",
+    "CGV:Article 11",
+    "CGV:Article 9",
+    "GUIDE:Article 13",
+    "CC:L221-24",
+    "CC:L241-4",
+    "CGV:Article 10",
+    "CC:L242-4",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c05",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CGV:Article 11",
+    "GUIDE:Article 5",
+    "CC:L221-24",
+    "CC:L221-29",
+    "CC:L242-4"
+   ],
+   "trouves": [
+    "CGV:Article 11",
+    "GUIDE:Article 5",
+    "CC:L221-24",
+    "CC:L217-17",
+    "CC:L217-10",
+    "CC:L216-7",
+    "CC:L221-23",
+    "CC:L242-4",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c06",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "CGV:Article 11",
+    "GUIDE:Article 5",
+    "CC:L221-24",
+    "CC:L221-29"
+   ],
+   "trouves": [
+    "CGV:Article 11",
+    "GUIDE:Article 5",
+    "CGV:Article 5",
+    "CC:L221-24",
+    "GUIDE:Article 10",
+    "CC:L217-9",
+    "GUIDE:Article 7",
+    "CGV:Article 10",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c06",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "CGV:Article 11",
+    "GUIDE:Article 5",
+    "CC:L221-24",
+    "CC:L221-29"
+   ],
+   "trouves": [
+    "CGV:Article 11",
+    "GUIDE:Article 5",
+    "CC:L221-24",
+    "CC:L221-25",
+    "CC:R221-3",
+    "CC:L221-21",
+    "CC:L221-28#1",
+    "CC:L216-7",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c06",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "CGV:Article 11",
+    "GUIDE:Article 5",
+    "CC:L221-24",
+    "CC:L221-29"
+   ],
+   "trouves": [
+    "CGV:Article 11",
+    "GUIDE:Article 5",
+    "CC:L221-24",
+    "CGV:Article 10",
+    "CC:L221-25",
+    "CC:L217-17",
+    "GUIDE:Article 13",
+    "CC:L221-28#1",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c06",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CGV:Article 11",
+    "GUIDE:Article 5",
+    "CC:L221-24",
+    "CC:L221-29"
+   ],
+   "trouves": [
+    "CGV:Article 11",
+    "GUIDE:Article 5",
+    "CC:L221-24",
+    "CC:L217-17",
+    "CC:L216-7",
+    "CC:L217-16",
+    "CC:R212-2",
+    "CC:L221-27",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c07",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "GUIDE:Article 11",
+    "CGV:Article 12",
+    "CGV:Article 1",
+    "CC:L217-1",
+    "CC:L217-3",
+    "CC:L221-28"
+   ],
+   "trouves": [
+    "GUIDE:Article 11",
+    "GUIDE:Article 9",
+    "CC:L221-24",
+    "GUIDE:Article 12",
+    "GUIDE:Article 2",
+    "GUIDE:Article 7",
+    "GUIDE:Article 6",
+    "GUIDE:Article 15",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c07",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "GUIDE:Article 11",
+    "CGV:Article 12",
+    "CGV:Article 1",
+    "CC:L217-1",
+    "CC:L217-3",
+    "CC:L221-28"
+   ],
+   "trouves": [
+    "GUIDE:Article 11",
+    "GUIDE:Article 9",
+    "CC:L217-15",
+    "GUIDE:Article 17",
+    "CGV:Article 14",
+    "CC:L217-12",
+    "GUIDE:Article 8",
+    "GUIDE:Article 1",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c07",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "GUIDE:Article 11",
+    "CGV:Article 12",
+    "CGV:Article 1",
+    "CC:L217-1",
+    "CC:L217-3",
+    "CC:L221-28"
+   ],
+   "trouves": [
+    "GUIDE:Article 11",
+    "GUIDE:Article 9",
+    "GUIDE:Article 12",
+    "GUIDE:Article 7",
+    "CGV:Article 12",
+    "GUIDE:Article 6",
+    "GUIDE:Article 17",
+    "GUIDE:Article 15",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c07",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "GUIDE:Article 11",
+    "CGV:Article 12",
+    "CGV:Article 1",
+    "CC:L217-1",
+    "CC:L217-3",
+    "CC:L221-28"
+   ],
+   "trouves": [
+    "GUIDE:Article 11",
+    "CC:L217-15",
+    "CC:L217-14",
+    "CC:L217-8",
+    "CC:L217-12",
+    "CC:L217-9",
+    "CC:L217-10",
+    "CGV:Article 12",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c09",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "CGV:Article 7",
+    "CC:L216-2",
+    "CC:L216-3",
+    "CC:L212-1",
+    "CC:L241-1"
+   ],
+   "trouves": [
+    "CGV:Article 7",
+    "CGV:Article 8",
+    "GUIDE:Article 6",
+    "CC:L216-3",
+    "GUIDE:Article 4",
+    "CGV:Article 17",
+    "CGV:Article 2",
+    "GUIDE:Article 17",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c09",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "CGV:Article 7",
+    "CC:L216-2",
+    "CC:L216-3",
+    "CC:L212-1",
+    "CC:L241-1"
+   ],
+   "trouves": [
+    "CGV:Article 7",
+    "CC:L216-3",
+    "CGV:Article 17",
+    "CC:L216-2",
+    "CGV:Article 8",
+    "GUIDE:Article 17",
+    "GUIDE:Article 6",
+    "CGV:Article 3",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c09",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "CGV:Article 7",
+    "CC:L216-2",
+    "CC:L216-3",
+    "CC:L212-1",
+    "CC:L241-1"
+   ],
+   "trouves": [
+    "CGV:Article 7",
+    "CC:L216-3",
+    "CGV:Article 8",
+    "CGV:Article 17",
+    "GUIDE:Article 6",
+    "GUIDE:Article 17",
+    "GUIDE:Article 4",
+    "GUIDE:Article 1",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c09",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CGV:Article 7",
+    "CC:L216-2",
+    "CC:L216-3",
+    "CC:L212-1",
+    "CC:L241-1"
+   ],
+   "trouves": [
+    "CGV:Article 7",
+    "CC:L216-3",
+    "CC:L216-2",
+    "CGV:Article 17",
+    "CGV:Article 8",
+    "CC:L212-1",
+    "CC:D217-1",
+    "CC:R212-1",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c10",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "CGV:Article 8",
+    "GUIDE:Article 6",
+    "CC:L216-2",
+    "CC:L216-5",
+    "CC:L221-15",
+    "CC:R212-1",
+    "CC:L241-1"
+   ],
+   "trouves": [
+    "GUIDE:Article 6",
+    "CGV:Article 8",
+    "GUIDE:Article 17",
+    "GUIDE:Article 4",
+    "GUIDE:Article 2",
+    "CGV:Article 3",
+    "GUIDE:Article 14",
+    "GUIDE:Article 8",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c10",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "CGV:Article 8",
+    "GUIDE:Article 6",
+    "CC:L216-2",
+    "CC:L216-5",
+    "CC:L221-15",
+    "CC:R212-1",
+    "CC:L241-1"
+   ],
+   "trouves": [
+    "GUIDE:Article 6",
+    "GUIDE:Article 17",
+    "CGV:Article 8",
+    "CGV:Article 17",
+    "CGV:Article 7",
+    "CC:L216-3",
+    "CGV:Article 3",
+    "GUIDE:Article 11",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c10",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "CGV:Article 8",
+    "GUIDE:Article 6",
+    "CC:L216-2",
+    "CC:L216-5",
+    "CC:L221-15",
+    "CC:R212-1",
+    "CC:L241-1"
+   ],
+   "trouves": [
+    "GUIDE:Article 6",
+    "CGV:Article 8",
+    "GUIDE:Article 17",
+    "CGV:Article 3",
+    "CGV:Article 7",
+    "GUIDE:Article 4",
+    "CGV:Article 17",
+    "CC:L216-3",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c10",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CGV:Article 8",
+    "GUIDE:Article 6",
+    "CC:L216-2",
+    "CC:L216-5",
+    "CC:L221-15",
+    "CC:R212-1",
+    "CC:L241-1"
+   ],
+   "trouves": [
+    "GUIDE:Article 6",
+    "CC:L216-5",
+    "CGV:Article 8",
+    "GUIDE:Article 17",
+    "CGV:Article 17",
+    "CGV:Article 7",
+    "CC:L216-3",
+    "CC:L216-2",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c13",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "CGV:Article 4",
+    "CC:R212-1",
+    "CC:L212-1",
+    "CC:L241-1"
+   ],
+   "trouves": [
+    "CGV:Article 4",
+    "CGV:Article 3",
+    "CGV:Article 5",
+    "GUIDE:Article 7",
+    "GUIDE:Article 4",
+    "GUIDE:Article 10",
+    "CC:L221-14",
+    "CC:D213-1",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c13",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "CGV:Article 4",
+    "CC:R212-1",
+    "CC:L212-1",
+    "CC:L241-1"
+   ],
+   "trouves": [
+    "CGV:Article 4",
+    "CC:L112-3",
+    "CGV:Article 3",
+    "CC:L112-1",
+    "CC:L112-1-1",
+    "CC:L121-18",
+    "CC:L121-17",
+    "CC:L217-15",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c13",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "CGV:Article 4",
+    "CC:R212-1",
+    "CC:L212-1",
+    "CC:L241-1"
+   ],
+   "trouves": [
+    "CGV:Article 4",
+    "CGV:Article 3",
+    "CC:L217-15",
+    "CGV:Article 5",
+    "GUIDE:Article 4",
+    "CGV:Article 6",
+    "CGV:Article 12",
+    "CC:L221-14",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c13",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CGV:Article 4",
+    "CC:R212-1",
+    "CC:L212-1",
+    "CC:L241-1"
+   ],
+   "trouves": [
+    "CGV:Article 4",
+    "CC:L221-28#1",
+    "CC:L121-17",
+    "CC:L112-3",
+    "CC:L221-6",
+    "CC:R212-1",
+    "CC:L221-14",
+    "CC:L121-18",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "c15",
+   "type": "conflit",
+   "mode": "motscles",
+   "attendus": [
+    "GUIDE:Article 10",
+    "CGV:Article 15",
+    "CGV:Article 1",
+    "CC:L217-21",
+    "GUIDE:Article 1"
+   ],
+   "trouves": [
+    "GUIDE:Article 10",
+    "CGV:Article 15",
+    "GUIDE:Article 5",
+    "GUIDE:Article 7",
+    "GUIDE:Article 3",
+    "GUIDE:Article 9",
+    "GUIDE:Article 6",
+    "GUIDE:Article 4",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c15",
+   "type": "conflit",
+   "mode": "sens",
+   "attendus": [
+    "GUIDE:Article 10",
+    "CGV:Article 15",
+    "CGV:Article 1",
+    "CC:L217-21",
+    "GUIDE:Article 1"
+   ],
+   "trouves": [
+    "GUIDE:Article 10",
+    "CGV:Article 15",
+    "GUIDE:Article 8",
+    "CGV:Article 13",
+    "CC:L217-11",
+    "CC:L217-23",
+    "GUIDE:Article 17",
+    "CGV:Article 14",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c15",
+   "type": "conflit",
+   "mode": "hybride",
+   "attendus": [
+    "GUIDE:Article 10",
+    "CGV:Article 15",
+    "CGV:Article 1",
+    "CC:L217-21",
+    "GUIDE:Article 1"
+   ],
+   "trouves": [
+    "GUIDE:Article 10",
+    "CGV:Article 15",
+    "CC:L217-23",
+    "GUIDE:Article 9",
+    "CC:L217-7",
+    "CC:L217-3",
+    "GUIDE:Article 8",
+    "GUIDE:Article 17",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "c15",
+   "type": "conflit",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "GUIDE:Article 10",
+    "CGV:Article 15",
+    "CGV:Article 1",
+    "CC:L217-21",
+    "GUIDE:Article 1"
+   ],
+   "trouves": [
+    "GUIDE:Article 10",
+    "CGV:Article 15",
+    "GUIDE:Article 9",
+    "CC:L217-11",
+    "CC:L217-3",
+    "CC:L217-23",
+    "CC:L217-21",
+    "CC:L217-9",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "p04",
+   "type": "piege",
+   "mode": "motscles",
+   "attendus": [
+    "CGV:Article 17",
+    "CC:L221-15",
+    "CC:R212-1",
+    "CC:L241-1"
+   ],
+   "trouves": [
+    "CGV:Article 17",
+    "GUIDE:Article 6",
+    "CC:L242-4",
+    "CGV:Article 8",
+    "GUIDE:Article 7",
+    "GUIDE:Article 3",
+    "GUIDE:Article 17",
+    "CGV:Article 7",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "p04",
+   "type": "piege",
+   "mode": "sens",
+   "attendus": [
+    "CGV:Article 17",
+    "CC:L221-15",
+    "CC:R212-1",
+    "CC:L241-1"
+   ],
+   "trouves": [
+    "CGV:Article 17",
+    "CGV:Article 7",
+    "CC:L216-3",
+    "GUIDE:Article 17",
+    "CC:L216-2",
+    "CGV:Article 8",
+    "CC:D217-1",
+    "CC:L221-15",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "p04",
+   "type": "piege",
+   "mode": "hybride",
+   "attendus": [
+    "CGV:Article 17",
+    "CC:L221-15",
+    "CC:R212-1",
+    "CC:L241-1"
+   ],
+   "trouves": [
+    "CGV:Article 17",
+    "CGV:Article 7",
+    "CGV:Article 8",
+    "GUIDE:Article 17",
+    "GUIDE:Article 6",
+    "CC:L216-3",
+    "CC:L216-1",
+    "CC:L221-15",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "p04",
+   "type": "piege",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CGV:Article 17",
+    "CC:L221-15",
+    "CC:R212-1",
+    "CC:L241-1"
+   ],
+   "trouves": [
+    "CGV:Article 17",
+    "CC:L216-3",
+    "CGV:Article 7",
+    "CC:L216-2",
+    "GUIDE:Article 17",
+    "GUIDE:Article 6",
+    "CGV:Article 8",
+    "CC:L216-5",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "p06",
+   "type": "piege",
+   "mode": "motscles",
+   "attendus": [
+    "CC:L221-18",
+    "CC:L221-29",
+    "CGV:Article 9"
+   ],
+   "trouves": [
+    "CC:L242-4",
+    "CGV:Article 2",
+    "CGV:Article 9",
+    "GUIDE:Article 7",
+    "GUIDE:Article 15",
+    "GUIDE:Article 5",
+    "CGV:Article 6",
+    "CGV:Article 11",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "p06",
+   "type": "piege",
+   "mode": "sens",
+   "attendus": [
+    "CC:L221-18",
+    "CC:L221-29",
+    "CGV:Article 9"
+   ],
+   "trouves": [
+    "GUIDE:Article 5",
+    "CGV:Article 11",
+    "GUIDE:Article 3",
+    "CGV:Article 15",
+    "GUIDE:Article 11",
+    "CGV:Article 13",
+    "CGV:Article 9",
+    "CGV:Article 10",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "p06",
+   "type": "piege",
+   "mode": "hybride",
+   "attendus": [
+    "CC:L221-18",
+    "CC:L221-29",
+    "CGV:Article 9"
+   ],
+   "trouves": [
+    "GUIDE:Article 5",
+    "CGV:Article 11",
+    "CGV:Article 9",
+    "CGV:Article 2",
+    "CGV:Article 6",
+    "GUIDE:Article 3",
+    "CC:L217-17",
+    "GUIDE:Article 11",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "p06",
+   "type": "piege",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CC:L221-18",
+    "CC:L221-29",
+    "CGV:Article 9"
+   ],
+   "trouves": [
+    "CC:L221-23",
+    "CC:L221-18",
+    "CGV:Article 9",
+    "CC:L221-24",
+    "CC:L217-17",
+    "CC:L221-19",
+    "CC:L221-5#1",
+    "CGV:Article 11",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "p08",
+   "type": "piege",
+   "mode": "motscles",
+   "attendus": [
+    "CC:L221-18",
+    "CC:L221-20"
+   ],
+   "trouves": [
+    "CC:L221-21",
+    "CC:L121-3#2",
+    "CC:D221-5",
+    "CC:L612-2",
+    "CGV:Article 6",
+    "GUIDE:Article 5",
+    "CGV:Article 11",
+    "CC:L241-5",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "p08",
+   "type": "piege",
+   "mode": "sens",
+   "attendus": [
+    "CC:L221-18",
+    "CC:L221-20"
+   ],
+   "trouves": [
+    "CGV:Article 9",
+    "GUIDE:Article 3",
+    "CGV:Article 11",
+    "CC:L221-23",
+    "CC:L221-24",
+    "CGV:Article 10",
+    "CC:L221-18",
+    "CC:L221-19",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "p08",
+   "type": "piege",
+   "mode": "hybride",
+   "attendus": [
+    "CC:L221-18",
+    "CC:L221-20"
+   ],
+   "trouves": [
+    "CGV:Article 11",
+    "GUIDE:Article 5",
+    "CC:L221-21",
+    "CC:L221-23",
+    "CC:L221-24",
+    "GUIDE:Article 13",
+    "CC:D221-5",
+    "CGV:Article 6",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": false
+  },
+  {
+   "id": "p08",
+   "type": "piege",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CC:L221-18",
+    "CC:L221-20"
+   ],
+   "trouves": [
+    "CC:L221-19",
+    "CC:L221-28#1",
+    "CC:L221-18",
+    "CC:L221-23",
+    "CGV:Article 10",
+    "CC:L221-21",
+    "CC:L221-24",
+    "CGV:Article 11",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "p09",
+   "type": "piege",
+   "mode": "motscles",
+   "attendus": [
+    "CGV:Article 11",
+    "CC:L221-24",
+    "CC:L221-29"
+   ],
+   "trouves": [
+    "CGV:Article 3",
+    "CGV:Article 11",
+    "CGV:Article 4",
+    "CC:L217-16",
+    "CGV:Article 1",
+    "GUIDE:Article 11",
+    "CC:L221-5#2",
+    "GUIDE:Article 7",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "p09",
+   "type": "piege",
+   "mode": "sens",
+   "attendus": [
+    "CGV:Article 11",
+    "CC:L221-24",
+    "CC:L221-29"
+   ],
+   "trouves": [
+    "CC:L221-24",
+    "CC:L221-28#1",
+    "CC:L221-23",
+    "CGV:Article 11",
+    "CC:L221-5#2",
+    "CC:L221-25",
+    "CC:L221-13",
+    "CGV:Article 3",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18",
+    "CGV:Article 1"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  },
+  {
+   "id": "p09",
+   "type": "piege",
+   "mode": "hybride",
+   "attendus": [
+    "CGV:Article 11",
+    "CC:L221-24",
+    "CC:L221-29"
+   ],
+   "trouves": [
+    "CGV:Article 11",
+    "CGV:Article 3",
+    "CC:L221-5#2",
+    "CC:L221-28#1",
+    "GUIDE:Article 4",
+    "CC:L221-13",
+    "CGV:Article 1",
+    "CGV:Article 10",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18"
+   ],
+   "reussite": false,
+   "au_moins_un": true
+  },
+  {
+   "id": "p09",
+   "type": "piege",
+   "mode": "hybride_reclasse",
+   "attendus": [
+    "CGV:Article 11",
+    "CC:L221-24",
+    "CC:L221-29"
+   ],
+   "trouves": [
+    "CGV:Article 11",
+    "CC:L221-24",
+    "CGV:Article 1",
+    "CC:L221-23",
+    "CC:R212-2",
+    "CC:L221-5#1",
+    "CC:R212-1",
+    "CGV:Article 3",
+    "CC:L221-29",
+    "CC:L242-3",
+    "CC:L212-1",
+    "CC:L241-1",
+    "CC:L217-21",
+    "CC:L121-18"
+   ],
+   "reussite": true,
+   "au_moins_un": true
+  }
+ ]
+}

@@ -30,3 +30,21 @@ Thèmes retenus : information précontractuelle et prix, conditions générales,
 ## 2026-11-29 : Seuil de refus
 
 Seuil provisoire du reclasseur : celui du dentaire (0,5636), à recalibrer sur le jeu de dev de la boutique (tâche 10).
+
+## 30/11/2026 : Essais pour « bon article retrouvé » (tâche 7, dev seulement)
+
+Tableau complet et analyse : `secteurs/cabinet_dentaire/DECISIONS.md` (même date). Dev boutique, mode
+`hybride_reclasse`, critère officiel, 31 questions comptées :
+
+| Essai | Dev boutique | Dev dentaire | Retenu ? |
+|---|---|---|---|
+| `v2_base` | 65 % (20/31) | 80 % (33/41) | référence |
+| (a) contexte des passages (6 variantes : vecteurs, reclasseur, 3 ou tous les niveaux) | 65 % (20/31) | 80 % (33/41) | non |
+| (b) 20 ou 30 candidats mots-clés | 65 % (20/31) | 80 % (33/41) | non |
+| (c) reformulation Haiku pour BM25 | 65 % (20/31) | 80 % (33/41) | non |
+| (c) reformulation pour le reclasseur (seul ou avec BM25) | 61 % (19/31) | 83 % (34/41) | non (dégrade la boutique) |
+| Diagnostic : les 154 passages donnés au reclasseur | 65 % (20/31) | — | — |
+
+Aucun essai retenu. À la boutique, les ratés sont surtout des conflits (5/10 trouvés) : il manque l'article de loi
+qui tranche (`L221-18`, `L221-29`, `L217-1`…) ou la clause des CGV / du guide visée par la question ; le reclasseur
+les place entre la 9e et la 30e place alors que tous les passages lui sont donnés.

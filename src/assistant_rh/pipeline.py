@@ -7,7 +7,9 @@ import anthropic
 import voyageai.error
 from dotenv import load_dotenv
 
-from assistant_rh.config import EFFORT_REPONSE, EFFORT_RETENU, MODE_RECHERCHE, MODELE_RETENU, QUESTION_MAX
+from assistant_rh.config import (CONTEXTE_PASSAGES, EFFORT_REPONSE, EFFORT_RETENU, MODE_RECHERCHE, MODELE_RETENU,
+                                 QUESTION_MAX)
+from assistant_rh.corpus.contexte import lire_contextes
 from assistant_rh.corpus.stockage import lire_passages
 from assistant_rh.couts import cout_reponse
 from assistant_rh.modeles import Reponse, Trace
@@ -122,6 +124,7 @@ def charger_assistant(secteur: Secteur) -> Assistant:
     passages = lire_passages(passages_jsonl)
     verifier_secteur(secteur, passages)
     recherche = Recherche(passages, IndexMotsCles.charger(index_dir / "bm25.pkl"), IndexVecteurs.charger(index_dir),
-                          VectoriseurVoyage(), ReclasseurVoyage(), socle_ids=secteur.socle)
+                          VectoriseurVoyage(), ReclasseurVoyage(), socle_ids=secteur.socle,
+                          contextes=lire_contextes(index_dir / "contextes.json", CONTEXTE_PASSAGES))
     return Assistant(recherche, anthropic.Anthropic(), MODELE_RETENU, MODE_RECHERCHE, dict(secteur.seuils),
                      effort=EFFORT_RETENU, consigne=secteur.consigne, message_refus=secteur.message_refus)

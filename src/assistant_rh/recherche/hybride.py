@@ -8,17 +8,19 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from assistant_rh.config import (NB_CANDIDATS, NB_CANDIDATS_MOTSCLES, NB_CANDIDATS_RECLASSEMENT, NB_PASSAGES, REGLE_SOCLE, RRF_K,
-                                 SOURCE_CANDIDATS)
+from assistant_rh.config import (NB_CANDIDATS, NB_CANDIDATS_MOTSCLES, NB_CANDIDATS_RECLASSEMENT, NB_PASSAGES,
+                                 REFORMULATION, REGLE_SOCLE, RRF_K, SOURCE_CANDIDATS)
 from assistant_rh.modeles import DetailRecherche, EtapeNotee, Passage, titre_etape
 from assistant_rh.recherche.fusion import fusion_rrf
 from assistant_rh.recherche.motscles import IndexMotsCles
 from assistant_rh.recherche.reclassement import Reclasseur
+from assistant_rh.recherche.reformulation import Reformulateur
 from assistant_rh.recherche.vecteurs import IndexVecteurs, Vectoriseur, texte_a_vectoriser
 
 Mode = Literal["motscles", "sens", "hybride", "hybride_reclasse"]
 SourceCandidats = Literal["hybride", "sens", "union"]
 RegleSocle = Literal["jamais", "mixte", "toujours"]
+Reformulation = Literal["aucune", "motscles", "reclasseur", "les_deux"]
 
 
 class PassageNote(BaseModel):
@@ -33,7 +35,11 @@ class Recherche:
                  nb_candidats_reclasseur: int = NB_CANDIDATS_RECLASSEMENT,
                  nb_candidats_motscles: int = NB_CANDIDATS_MOTSCLES,
                  source_candidats: SourceCandidats = SOURCE_CANDIDATS,
-                 socle: RegleSocle = REGLE_SOCLE, socle_ids: tuple[str, ...] | list[str] = ()):
+                 socle: RegleSocle = REGLE_SOCLE, socle_ids: tuple[str, ...] | list[str] = (),
+                 contextes: dict[str, str] | None = None, reformulateur: Reformulateur | None = None,
+                 reformulation: Reformulation = REFORMULATION):
+        if reformulation != "aucune" and reformulateur is None:
+            raise ValueError(f"Reformulation {reformulation!r} demandée sans reformulateur.")
         self._passages = {p.id: p for p in passages}
         self._index_mc = index_mc
         self._index_vec = index_vec
@@ -44,6 +50,9 @@ class Recherche:
         self._source_candidats = source_candidats
         self._socle = socle
         self._socle_ids = [i for i in socle_ids if i in self._passages]
+        self._contextes = contextes or {}  # passage -> contexte ajouté au texte donné au reclasseur
+        self._reformulateur = reformulateur
+        self._reformulation = reformulation
 
     def rechercher(self, question: str, mode: Mode, k: int = NB_PASSAGES) -> list[PassageNote]:
         """Les `k` meilleurs passages, puis le socle de hiérarchie éventuel."""
@@ -89,11 +98,20 @@ class Recherche:
                   for i, n in resultats if i in self._passages]
         return sortie[:k]
 
+    def _questions(self, question: str) -> tuple[str, str]:
+        """Question donnée à BM25 et question donnée au reclasseur (reformulée ou non selon `reformulation`)."""
+        if self._reformulation == "aucune":
+            return question, question
+        reformulee = self._reformulateur.reformuler(question)
+        return ((reformulee if self._reformulation in ("motscles", "les_deux") else question),
+                (reformulee if self._reformulation in ("reclasseur", "les_deux") else question))
+
     def _retenus(self, question: str, mode: Mode, k: int, etapes: dict) -> list[PassageNote]:
         if mode == "hybride_reclasse" and self._reclasseur is None:
             raise ValueError("Le mode hybride_reclasse demande un reclasseur : aucun n'a été fourni.")
+        q_mc, q_rk = self._questions(question) if mode != "sens" else (question, question)
         if mode == "motscles":
-            resultat = self._index_mc.chercher(question, k)
+            resultat = self._index_mc.chercher(q_mc, k)
             etapes["motscles"] = self._etapes(resultat, self._nb_candidats_motscles)
             return self._noter(resultat, "bm25", k)
         if mode == "sens":
@@ -108,7 +126,7 @@ class Recherche:
         cosinus = dict(self._index_vec.chercher(question, len(self._index_vec.ids), self._vectoriseur))
         par_sens = [i for i, _ in sorted(cosinus.items(), key=lambda x: -x[1]) if i in self._passages]
         etapes["sens"] = self._etapes([(i, cosinus[i]) for i in par_sens], 10)
-        etapes["motscles"] = self._etapes(self._index_mc.chercher(question, self._nb_candidats_motscles),
+        etapes["motscles"] = self._etapes(self._index_mc.chercher(q_mc, self._nb_candidats_motscles),
                                           self._nb_candidats_motscles)
 
         if mode == "hybride_reclasse" and self._source_candidats in ("sens", "union"):
@@ -116,13 +134,13 @@ class Recherche:
             if self._source_candidats == "union":
                 # Les meilleurs de BM25 en plus (numéro d'article, mot exact), sans doublon.
                 vus = set(ids)
-                ids += [i for i, _ in self._index_mc.chercher(question, self._nb_candidats_motscles)
+                ids += [i for i, _ in self._index_mc.chercher(q_mc, self._nb_candidats_motscles)
                         if i in self._passages and i not in vus]
         else:
             # Hybride seul : NB_CANDIDATS par source. Avant reclassement : moitié des candidats par source,
             # la fusion en donne au plus `nb_candidats_reclasseur` sans doublon.
             n = NB_CANDIDATS if mode == "hybride" else -(-self._nb_candidats_reclasseur // 2)
-            mc = self._index_mc.chercher(question, n)
+            mc = self._index_mc.chercher(q_mc, n)
             vec = [(i, cosinus[i]) for i in par_sens[:n]]
             fusion = [(i, s) for i, s in fusion_rrf([mc, vec], RRF_K) if i in self._passages]
             if mode == "hybride":
@@ -131,7 +149,7 @@ class Recherche:
             ids = [i for i, _ in fusion][: self._nb_candidats_reclasseur]  # déjà sans doublon
 
         etapes["nb_candidats"] = len(ids)
-        textes = [texte_a_vectoriser(self._passages[i]) for i in ids]
-        classes = self._reclasseur.reclasser(question, textes, k)
+        textes = [texte_a_vectoriser(self._passages[i], self._contextes.get(i, "")) for i in ids]
+        classes = self._reclasseur.reclasser(q_rk, textes, k)
         return [PassageNote(passage=self._passages[ids[j]], note=n, note_type="reclasseur")
                 for j, n in classes[:k]]

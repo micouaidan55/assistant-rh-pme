@@ -60,3 +60,22 @@ def test_voyage_lots_de_128_et_normalisation(monkeypatch):
     assert all(a[2] == "document" for a in appels)
     assert v.shape == (300, 2)
     assert np.allclose(np.linalg.norm(v, axis=1), 1.0)
+
+
+def test_texte_a_vectoriser_avec_contexte():
+    from assistant_rh.recherche.vecteurs import texte_a_vectoriser
+    p = PASSAGES_TEST[0]
+    assert texte_a_vectoriser(p) == "Code du travail L3142-4 " + p.texte
+    assert texte_a_vectoriser(p, "Chapitre II : Congés") == "Code du travail (Chapitre II : Congés) L3142-4 " + p.texte
+
+
+def test_index_vecteurs_construit_avec_les_contextes():
+    class Espion(FauxVectoriseur):
+        def vectoriser(self, textes, type_entree):
+            self.textes = textes
+            return super().vectoriser(textes, type_entree)
+
+    e = Espion()
+    IndexVecteurs.construire(PASSAGES_TEST, e, {"CT:L1221-19": "Période d'essai"})
+    assert e.textes[1].startswith("Code du travail (Période d'essai) L1221-19")
+    assert e.textes[0].startswith("Code du travail L3142-4")  # sans contexte : texte inchangé

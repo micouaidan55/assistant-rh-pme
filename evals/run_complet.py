@@ -34,6 +34,8 @@ from dotenv import load_dotenv  # noqa: E402
 
 from assistant_rh.config import (MODE_RECHERCHE, MODELE_BASE, MODELE_HAIKU, MODELE_JUGE,  # noqa: E402
                                  MODELE_SONNET, RACINE, SECTEUR_DEFAUT)
+from assistant_rh.config import CONTEXTE_PASSAGES  # noqa: E402
+from assistant_rh.corpus.contexte import lire_contextes  # noqa: E402
 from assistant_rh.corpus.stockage import lire_passages  # noqa: E402
 from assistant_rh.modeles import Reponse  # noqa: E402
 from assistant_rh.pipeline import Assistant  # noqa: E402
@@ -187,7 +189,9 @@ def passer(secteur: Secteur, config: str, jeu: str, limite: int | None, seuil: f
     index_dir = secteur.index_dir
     recherche = RechercheEnregistree(Recherche(passages, IndexMotsCles.charger(index_dir / "bm25.pkl"),
                                                IndexVecteurs.charger(index_dir), vectoriseur, reclasseur,
-                                               socle_ids=secteur.socle))
+                                               socle_ids=secteur.socle,
+                                               contextes=lire_contextes(index_dir / "contextes.json",
+                                                                        CONTEXTE_PASSAGES)))
     client = anthropic.Anthropic()
     seuil = resoudre_seuil(secteur, seuil)
     seuils = {NOTE_TYPE: seuil} if seuil > 0 else {}

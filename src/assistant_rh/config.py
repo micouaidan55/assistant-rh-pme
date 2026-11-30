@@ -25,6 +25,14 @@ RRF_K = 60
 NB_CANDIDATS_RECLASSEMENT = 100
 NB_CANDIDATS_MOTSCLES = 10
 SOURCE_CANDIDATS = "union"
+# Contexte d'un passage (intitulés des parties qui le contiennent, `index/contextes.json`) ajouté à son texte pour
+# les vecteurs (à la construction de l'index) et pour le reclasseur : nombre d'intitulés gardés, du plus précis
+# (« Section 6 : Droit de rétractation… ») au plus général ; 0 = pas de contexte. Essais de la tâche 7 de la
+# version 2 : secteurs/cabinet_dentaire/DECISIONS.md.
+CONTEXTE_PASSAGES = 0
+# Question reformulée par Haiku (question + termes juridiques, recherche/reformulation.py) : étapes où elle sert,
+# « aucune », « motscles » (BM25), « reclasseur » ou « les_deux ». Essai (c) de la tâche 7 de la version 2.
+REFORMULATION = "aucune"
 
 # Socle de hiérarchie des normes : ses ids sont dans la fiche du secteur (`secteurs/<nom>/secteur.yaml`).
 # Ajouté après les NB_PASSAGES passages, note_type « socle » (hors seuils de refus), selon REGLE_SOCLE :

@@ -45,8 +45,11 @@ class VectoriseurVoyage:
         return _normaliser(np.array(blocs, dtype=np.float32))
 
 
-def texte_a_vectoriser(p: Passage) -> str:
-    """Même texte que l'index mots-clés : titre du texte + article + texte."""
+def texte_a_vectoriser(p: Passage, contexte: str = "") -> str:
+    """Titre du texte + article + texte (le texte de l'index mots-clés), avec le contexte éventuel du passage
+    (intitulés des parties qui le contiennent) entre parenthèses après le titre du texte."""
+    if contexte:
+        return f"{p.titre_texte} ({contexte}) {p.article} {p.texte}"
     return f"{p.titre_texte} {p.article} {p.texte}"
 
 
@@ -56,8 +59,11 @@ class IndexVecteurs:
         self.vecteurs = vecteurs
 
     @classmethod
-    def construire(cls, passages: list[Passage], vectoriseur: Vectoriseur) -> "IndexVecteurs":
-        v = vectoriseur.vectoriser([texte_a_vectoriser(p) for p in passages], "document")
+    def construire(cls, passages: list[Passage], vectoriseur: Vectoriseur,
+                   contextes: dict[str, str] | None = None) -> "IndexVecteurs":
+        """`contextes` : passage -> contexte ajouté à son texte (voir `texte_a_vectoriser`)."""
+        contextes = contextes or {}
+        v = vectoriseur.vectoriser([texte_a_vectoriser(p, contextes.get(p.id, "")) for p in passages], "document")
         return cls([p.id for p in passages], v)
 
     def chercher(self, question: str, k: int, vectoriseur: Vectoriseur) -> list[tuple[str, float]]:

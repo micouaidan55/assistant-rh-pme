@@ -62,3 +62,22 @@ class VectoriseurEnCache:
 
     def sauver(self) -> None:
         _ecrire(self._chemin, self._vecteurs)
+
+
+class ReformulateurEnCache:
+    """Chaque question n'est reformulée (et payée) qu'une fois, pour un modèle et une consigne donnés."""
+
+    def __init__(self, reformulateur, chemin: Path, *empreinte: str):
+        self._reformulateur = reformulateur
+        self._chemin = Path(chemin)
+        self._empreinte = empreinte
+        self._textes: dict[str, str] = _lire(self._chemin)
+
+    def reformuler(self, question: str) -> str:
+        cle = _cle(*self._empreinte, question)
+        if cle not in self._textes:
+            self._textes[cle] = self._reformulateur.reformuler(question)
+        return self._textes[cle]
+
+    def sauver(self) -> None:
+        _ecrire(self._chemin, self._textes)

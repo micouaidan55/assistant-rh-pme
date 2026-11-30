@@ -140,3 +140,53 @@ disciplinaire inchangé). `data/passages.jsonl` (ce seul passage) et les index o
 n'ont pas été refaites** : les résultats de `evals/resultats/` ont été obtenus avec l'ancienne phrase. Deux
 questions attendent `RI:Article 11` : s36 (dev, durée de la mise à pied) et p01 (test, amendes interdites) ;
 aucune ne porte sur la mutation ou la rétrogradation, la correction ne change pas leur référence.
+
+## 30/11/2026 : Essais pour « bon article retrouvé » (version 2, tâche 7, dev seulement)
+
+Mesure : `evals/run_recherche.py --jeu dev`, mode `hybride_reclasse`, critère officiel (tous les articles attendus
+parmi les 8 passages + socle). Dev dentaire : 41 questions comptées ; dev boutique : 31. Règle : on ne garde qu'un
+essai qui gagne sur dev **dans les deux secteurs** sans en dégrader aucun. Le jeu test n'a pas été lancé. Résultats :
+`secteurs/<nom>/resultats/recherche_2026-11-30_<essai>.md`.
+
+| Essai | Dev dentaire | Dev boutique | Retenu ? |
+|---|---|---|---|
+| `v2_base` : réglage actuel (union 100 sens + 10 mots-clés, socle mixte) | 80 % (33/41) | 65 % (20/31) | référence |
+| (a) contexte (intitulés des parties) pour le reclasseur seul, tous les niveaux (`a_reclasseur_ctx99`) | 80 % (33/41) | 65 % (20/31) | non (aucun gain) |
+| (a) idem, 3 niveaux les plus précis (`a_reclasseur_ctx3`) | 80 % (33/41) | 65 % (20/31) | non |
+| (a) contexte dans les vecteurs seuls, tous les niveaux (`a_vecteurs_ctx99_reclasseur_ctx0`) | 80 % (33/41) | 65 % (20/31) | non |
+| (a) vecteurs + reclasseur, tous les niveaux (`a_vecteurs_ctx99_reclasseur_ctx99`) | 80 % (33/41) | 65 % (20/31) | non |
+| (a) vecteurs seuls, 3 niveaux (`a_vecteurs_ctx3_reclasseur_ctx0`) | 80 % (33/41) | 65 % (20/31) | non |
+| (a) vecteurs + reclasseur, 3 niveaux (`a_vecteurs_ctx3_reclasseur_ctx3`) | 80 % (33/41) | 65 % (20/31) | non |
+| (b) 20 candidats mots-clés au lieu de 10 (`b_motscles20`) | 80 % (33/41) | 65 % (20/31) | non |
+| (b) 30 candidats mots-clés (`b_motscles30`) | 80 % (33/41) | 65 % (20/31) | non |
+| (c) question reformulée par Haiku pour BM25 (`c_reformulation_motscles`) | 80 % (33/41) | 65 % (20/31) | non |
+| (c) question reformulée pour le reclasseur (`c_reformulation_reclasseur`) | **83 % (34/41)** | 61 % (19/31) | non (dégrade la boutique) |
+| (c) reformulée pour BM25 et le reclasseur (`c_reformulation_les_deux`) | **83 % (34/41)** | 61 % (19/31) | non (dégrade la boutique) |
+| Diagnostic : 200 candidats au reclasseur / tous les 154 passages (`borne_*`) | 80 % (33/41) | 65 % (20/31) | — |
+| Diagnostic : 10 passages au lieu de 8 (`diag_k10`) | 80 % (33/41) | 65 % (20/31) | — |
+| Diagnostic : 12 passages au lieu de 8 (`diag_k12`) | 83 % (34/41) | 68 % (21/31) | — |
+
+**Aucun essai retenu** : la recherche reste celle de la version 1 (`CONTEXTE_PASSAGES = 0`,
+`REFORMULATION = "aucune"`, `NB_CANDIDATS_MOTSCLES = 10`). L'objectif de 90 % n'est pas atteint par la recherche.
+
+Ce que disent les essais :
+
+- **Le goulot est le classement du reclasseur, pas les candidats.** Donner au reclasseur tous les passages de la
+  boutique (154) ou 200 candidats au dentaire ne change rien ; les articles manquants sont presque tous déjà parmi
+  les candidats, classés entre la 9e et la 30e place. Élargir les candidats (b) ou reformuler pour BM25 (c) ne peut
+  donc pas aider ; le mode « mots-clés » seul gagne bien 7 points avec la reformulation (39 → 46 % au dentaire,
+  29 → 42 % à la boutique), mais ces passages étaient déjà candidats.
+- **Le contexte (a) ne déplace aucune question au dentaire**, ni à la boutique sauf une permutation quand le
+  reclasseur reçoit 3 niveaux (s14 trouvée, c05 perdue). Les intitulés de section viennent de Légifrance
+  (`scripts/construire_contextes.py`, `index/contextes.json`) ; `passages.jsonl` et les index n'ont pas changé.
+- **La reformulation pour le reclasseur** gagne s02 et p09 au dentaire (« c koi le max dheure sup » → « contingent
+  annuel d'heures supplémentaires ») mais y perd s08, et perd le conflit c05 à la boutique : non gardée, selon la
+  règle.
+- **Les questions ratées demandent plusieurs articles** (règle générale + texte qui tranche) : même avec 12
+  passages, on ne gagne qu'une question par secteur. La piste restante serait de chercher séparément chaque
+  texte visé par la question (un passage de chaque niveau), à décider avec Michael.
+
+Les options (a) et (c) restent des réglages de `config.py`, désactivés, et des options de
+`evals/run_recherche.py` (`--contexte`, `--index`, `--reformulation`, plus `--k` pour le diagnostic), pour la page
+des briques. Coût de la tâche : ≈ 0,42 $ de reclasseur Voyage (8,4 M jetons), ≈ 0,02 $ de vecteurs (4 index
+d'essai), 0,0105 $ de Haiku (compté dans `evals/resultats/budget_v2.json`, poste `reformulation_recherche`).

@@ -232,3 +232,47 @@ def test_candidats_union_sens_puis_motscles_sans_doublon():
     par_texte = {texte_a_vectoriser(p): p.id for p in passages}
     assert [par_texte[t] for t in e.textes] == sens + [i for i in mc if i not in sens]
     assert "CT:L37" in [par_texte[t] for t in e.textes]  # numéro exact retrouvé par BM25
+
+
+class _EspionReclasseur(FauxReclasseur):
+    def reclasser(self, question, textes, top_k):
+        self.question, self.textes = question, textes
+        return super().reclasser(question, textes, top_k)
+
+
+def test_reclasseur_recoit_le_contexte_des_passages():
+    e = _EspionReclasseur()
+    fv = FauxVectoriseur()
+    Recherche(PASSAGES_TEST, IndexMotsCles.construire(PASSAGES_TEST), IndexVecteurs.construire(PASSAGES_TEST, fv),
+              fv, e, contextes={"CT:L3142-4": "Congés pour événements familiaux"}).rechercher("mariage", "hybride_reclasse")
+    assert any(t.startswith("Code du travail (Congés pour événements familiaux) L3142-4 Le salarié") for t in e.textes)
+
+
+class _FauxReformulateur:
+    def reformuler(self, question):
+        return question + " essai"
+
+
+class _EspionMotsCles(IndexMotsCles):
+    def chercher(self, question, k):
+        self.questions = getattr(self, "questions", []) + [question]
+        return super().chercher(question, k)
+
+
+@pytest.mark.parametrize("reformulation, bm25_reformule, reclasseur_reformule", [
+    ("aucune", False, False), ("motscles", True, False), ("reclasseur", False, True), ("les_deux", True, True)])
+def test_reformulation_selon_l_etape(reformulation, bm25_reformule, reclasseur_reformule):
+    e, fv = _EspionReclasseur(), FauxVectoriseur()
+    mc = _EspionMotsCles.construire(PASSAGES_TEST)
+    Recherche(PASSAGES_TEST, mc, IndexVecteurs.construire(PASSAGES_TEST, fv), fv, e,
+              reformulateur=_FauxReformulateur(), reformulation=reformulation).rechercher("mariage", "hybride_reclasse")
+    assert all(q == ("mariage essai" if bm25_reformule else "mariage") for q in mc.questions)
+    assert e.question == ("mariage essai" if reclasseur_reformule else "mariage")
+    assert fv.derniere_question == "mariage"  # les vecteurs gardent la question d'origine
+
+
+def test_reformulation_sans_reformulateur_refusee():
+    fv = FauxVectoriseur()
+    with pytest.raises(ValueError, match="reformulateur"):
+        Recherche(PASSAGES_TEST, IndexMotsCles.construire(PASSAGES_TEST), IndexVecteurs.construire(PASSAGES_TEST, fv),
+                  fv, FauxReclasseur(), reformulation="motscles")

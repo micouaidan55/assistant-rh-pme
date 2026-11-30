@@ -28,3 +28,24 @@ def test_vectoriseur_en_cache_pour_les_questions(tmp_path):
     c.vectoriser(["x"], "document")
     c.vectoriser(["x"], "document")
     assert fv.nb_appels == 3  # documents jamais mis en cache
+
+
+def test_reformulateur_en_cache_ne_paie_chaque_question_qu_une_fois(tmp_path):
+    from evals.cache import ReformulateurEnCache
+
+    class Compteur:
+        n = 0
+
+        def reformuler(self, question):
+            self.n += 1
+            return question + " termes"
+
+    faux = Compteur()
+    c = ReformulateurEnCache(faux, tmp_path / "f.json", "haiku", "consigne")
+    assert c.reformuler("q") == c.reformuler("q") == "q termes" and faux.n == 1
+    c.sauver()
+    faux2 = Compteur()
+    assert ReformulateurEnCache(faux2, tmp_path / "f.json", "haiku", "consigne").reformuler("q") == "q termes"
+    assert faux2.n == 0
+    ReformulateurEnCache(faux2, tmp_path / "f.json", "haiku", "autre consigne").reformuler("q")
+    assert faux2.n == 1  # autre consigne : nouvelle reformulation
