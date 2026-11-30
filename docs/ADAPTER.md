@@ -1,4 +1,4 @@
-# Adapter l'assistant à votre entreprise en une journée
+# Adapter l'assistant à votre entreprise : les étapes, le temps et le coût mesurés
 
 Le moteur ne dépend pas du secteur : la recherche, les deux verrous de refus, les citations et la mesure sont les
 mêmes pour un cabinet dentaire et pour une boutique en ligne. Ce qui change tient dans un dossier
@@ -18,8 +18,8 @@ questions n'a pas été chronométré ; il s'est étalé sur une soirée et une 
 
 | Étape | Temps observé (boutique) | Coût observé | Qui fait quoi |
 |---|---|---|---|
-| 1. Réunir les documents | ≈ 20 min (avec l'étape 2) | 0 $ (textes publics) | vous fournissez vos documents internes |
-| 2. Créer le secteur | ≈ 5 min, plus la relecture du socle (5 min) | 0 $ | un développeur remplit la fiche |
+| 1. Réunir les documents | ≈ 22 min, étapes 1 et 2 ensemble (22 h 19 → 22 h 41) | 0 $ (textes publics) | vous fournissez vos documents internes |
+| 2. Créer le secteur | compris dans l'étape 1, plus la relecture du socle (≈ 5 min) | 0 $ | un développeur remplit la fiche |
 | 3. Construire l'index | quelques minutes | ≈ 0,004 $ (Voyage, deux fois) | un script |
 | 4. Faire valider les questions | brouillon en ≈ 15 min, validation humaine sur une soirée et une matinée | 0,36 $ (brouillon) | **un humain valide chaque réponse de référence** |
 | 5. Calibrer le seuil sur dev | ≈ 1 h (avec les essais de recherche communs aux deux secteurs) | 1,54 $ | un script, puis une décision |
@@ -29,9 +29,10 @@ questions n'a pas été chronométré ; il s'est étalé sur une soirée et une 
 | **Total** | **≈ 15 h de calendrier, une nuit comprise** | **≈ 2,75 $** | |
 
 Hors de ce total : les mesures facultatives faites pour la démo (articles liés, 1,66 $, non retenus ; page « Ce que
-chaque brique apporte », 1,36 $ pour la boutique).
+chaque brique apporte », 3,23 $ pour les deux secteurs ensemble, `budget_v2.json` passé de 9,16 $ à 12,39 $).
 
-**La leçon honnête.** La boutique a été montée en une journée, mais **elle ne tient que 3 objectifs sur 9** sur ses
+**La leçon honnête.** La boutique a été montée avec le kit en une quinzaine d'heures de calendrier, nuit comprise,
+validation humaine en plus, mais **elle ne tient que 3 objectifs sur 9** sur ses
 questions de test (réponse correcte 71 %, 12 sur 17), alors qu'elle faisait 100 % sur ses questions de réglage. Un
 nouveau secteur ne se juge pas à ses premières réponses : il se mesure, sur des questions qui n'ont pas servi à le
 régler, et il peut demander son propre travail sur la consigne (voir l'étape 6). Le kit fait gagner du temps sur
@@ -125,7 +126,8 @@ refus à tort 0 %, conflits 90 %.
 uv run python evals/run_complet.py passer --secteur boutique_en_ligne --config sonnet_low --jeu test
 ```
 
-Boutique : 0,77 $ (20 questions, assistant et juge), 12 h 54. Résultat : **3 objectifs sur 9**.
+Boutique : 0,77 $ (20 questions, assistant et juge), environ 10 minutes entre le calibrage (12 h 44) et la mesure
+test (12 h 54). Résultat : **3 objectifs sur 9**.
 
 | Mesure | Objectif | Boutique, test | Effectif |
 |---|---|---|---|

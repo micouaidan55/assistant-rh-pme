@@ -99,9 +99,16 @@ def _onglet(page: Page, nom: str, attendre: str, images: list, duree_ms: int = 1
 
 
 def _ecrire_gif(images: list) -> None:
+    """Une seule palette pour toutes les images, sans tramage : d'une image à l'autre, seuls les pixels qui
+    changent sont réécrits, ce qui garde le GIF sous 5 Mo."""
     hauteur = round(HAUTEUR * LARGEUR_GIF / LARGEUR)
-    cadres = [im.resize((LARGEUR_GIF, hauteur), Image.LANCZOS).quantize(colors=128, method=Image.MEDIANCUT)
-              for im, _ in images]
+    cadres = [im.resize((LARGEUR_GIF, hauteur), Image.LANCZOS) for im, _ in images]
+    echantillon = cadres[::6]
+    mosaique = Image.new("RGB", (LARGEUR_GIF, hauteur * len(echantillon)))
+    for k, cadre in enumerate(echantillon):
+        mosaique.paste(cadre, (0, hauteur * k))
+    palette = mosaique.quantize(colors=128, method=Image.MEDIANCUT)
+    cadres = [c.quantize(palette=palette, dither=Image.Dither.NONE) for c in cadres]
     cadres[0].save(DOCS / "demo.gif", save_all=True, append_images=cadres[1:], loop=0, optimize=True,
                    duration=[d for _, d in images])
 

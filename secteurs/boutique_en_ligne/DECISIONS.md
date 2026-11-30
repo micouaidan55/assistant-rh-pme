@@ -155,3 +155,5 @@ reste celui de la tâche 9). Fichiers : `resultats/briques_recherche_test_2026-1
   questions d'écart, à lire avec prudence) ; **sans verrou**, rien ne change hors coût (3 questions de plus
   envoyées à Claude, qui les refuse seul).
 - Constat seulement : le socle n'est pas retiré (moteur figé, et le test ne sert pas au réglage).
+- Coût de ces mesures (tâche 11, les deux secteurs ensemble) : 3,23 $ d'assistant et de juge, `evals/resultats/budget_v2.json`
+  passé de 9,16 $ à 12,39 $. La répartition par secteur n'a pas été enregistrée (une partie des réponses venait du cache).
