@@ -33,7 +33,7 @@ import voyageai.error  # noqa: E402
 from dotenv import load_dotenv  # noqa: E402
 
 from assistant_rh.config import (MODE_RECHERCHE, MODELE_BASE, MODELE_HAIKU, MODELE_JUGE,  # noqa: E402
-                                 MODELE_SONNET, RACINE, SECTEUR_DEFAUT)
+                                 MODELE_SONNET, RACINE, REGLE_SOCLE, SECTEUR_DEFAUT)
 from assistant_rh.config import CONTEXTE_PASSAGES  # noqa: E402
 from assistant_rh.corpus.contexte import lire_contextes  # noqa: E402
 from assistant_rh.corpus.stockage import lire_passages  # noqa: E402
@@ -179,8 +179,19 @@ def resoudre_seuil(secteur: Secteur, seuil: float | None) -> float:
     return secteur.seuils.get(NOTE_TYPE, 0.0) if seuil is None else seuil
 
 
+def type_de_note(mode: str) -> str:
+    """Note sur laquelle porte le seuil de refus avant appel : celle du reclasseur, ou le cosinus sans reclassement
+    (`hybride`, variante « sans reclassement » de l'onglet des briques)."""
+    return NOTE_TYPE if mode == "hybride_reclasse" else "cosinus"
+
+
 def passer(secteur: Secteur, config: str, jeu: str, limite: int | None, seuil: float | None,
-           budget_usd: float, essai: str | None = None) -> Path:
+           budget_usd: float, essai: str | None = None, mode: str = MODE_RECHERCHE,
+           socle: str = REGLE_SOCLE) -> Path:
+    """`mode` et `socle` : autres que ceux du moteur pour les variantes de l'onglet des briques (evals/briques.py) ;
+    hors du mode du moteur, le seuil de la fiche (note du reclasseur) ne vaut pas : `seuil` est obligatoire."""
+    if mode != MODE_RECHERCHE and seuil is None:
+        raise ValueError(f"mode {mode!r} : donner le seuil (--seuil), celui de la fiche porte sur le reclasseur")
     load_dotenv(RACINE / ".env")
     modele, effort = CONFIGS[config]
     passages, questions = _questions(secteur, jeu)
@@ -194,14 +205,14 @@ def passer(secteur: Secteur, config: str, jeu: str, limite: int | None, seuil: f
     index_dir = secteur.index_dir
     recherche = RechercheEnregistree(Recherche(passages, IndexMotsCles.charger(index_dir / "bm25.pkl"),
                                                IndexVecteurs.charger(index_dir), vectoriseur, reclasseur,
-                                               socle_ids=secteur.socle, articles_lies=secteur.articles_lies,
+                                               socle=socle, socle_ids=secteur.socle, articles_lies=secteur.articles_lies,
                                                max_articles_lies=secteur.max_articles_lies,
                                                contextes=lire_contextes(index_dir / "contextes.json",
                                                                         CONTEXTE_PASSAGES)))
     client = anthropic.Anthropic()
     seuil = resoudre_seuil(secteur, seuil)
-    seuils = {NOTE_TYPE: seuil} if seuil > 0 else {}
-    assistant = Assistant(recherche, client, modele, MODE_RECHERCHE, seuils, effort=effort,
+    seuils = {type_de_note(mode): seuil} if seuil > 0 else {}
+    assistant = Assistant(recherche, client, modele, mode, seuils, effort=effort,
                           consigne=secteur.consigne, message_refus=secteur.message_refus)
 
     cache_rep_chemin, cache_jug_chemin = CACHE / "reponses.json", CACHE / "jugements.json"
@@ -213,8 +224,8 @@ def passer(secteur: Secteur, config: str, jeu: str, limite: int | None, seuil: f
         for n, q in enumerate(questions, start=1):
             budget.verifier()
             # Recherche d'abord (Voyage en cache) : la clé dépend des passages qui seraient envoyés à Claude.
-            notes = recherche.rechercher(q.question.strip(), MODE_RECHERCHE)
-            cle_r = cle_reponse(modele, effort, MODE_RECHERCHE, q.question, notes, secteur.consigne)
+            notes = recherche.rechercher(q.question.strip(), mode)
+            cle_r = cle_reponse(modele, effort, mode, q.question, notes, secteur.consigne)
             if cle_r in cache_rep:
                 brut = cache_rep[cle_r]
                 r = Reponse.model_validate(brut["reponse"])
@@ -268,7 +279,7 @@ def passer(secteur: Secteur, config: str, jeu: str, limite: int | None, seuil: f
     secteur.resultats_dir.mkdir(exist_ok=True)
     nom = f"complet_{config}_{jeu}{'_' + str(limite) if limite else ''}{'_' + essai if essai else ''}_{date.today().isoformat()}.json"
     sortie = secteur.resultats_dir / nom
-    _ecrire(sortie, {"secteur": secteur.nom, "config": config, "modele": modele, "effort": effort, "mode": MODE_RECHERCHE, "jeu": jeu,
+    _ecrire(sortie, {"secteur": secteur.nom, "config": config, "modele": modele, "effort": effort, "mode": mode, "socle": socle, "jeu": jeu,
                      "seuils": seuils, "juge": MODELE_JUGE, "effort_juge": EFFORT_JUGE,
                      "complet": len(lignes) == len(questions), "lignes": lignes})
     print(f"écrit : {sortie} ; payé pendant ce passage {paye_ce_passage:.2f} $ ; cumul {budget.depense:.2f} $")
@@ -399,6 +410,9 @@ def main() -> None:
                    help="seuil de refus avant appel ; par défaut celui de la fiche du secteur (0 = aucun)")
     p.add_argument("--budget", type=float, default=BUDGET_USD)
     p.add_argument("--essai", help="nom ajouté au fichier de résultats (ex. sans_seuil)")
+    p.add_argument("--mode", choices=("hybride", "hybride_reclasse"), default=MODE_RECHERCHE,
+                   help="hybride : sans reclassement (seuil sur le cosinus, --seuil obligatoire)")
+    p.add_argument("--socle", choices=("jamais", "mixte", "toujours"), default=REGLE_SOCLE)
     c = sous.add_parser("calibrer", parents=[commun])
     c.add_argument("--config", choices=CONFIGS, default="opus_low")
     c.add_argument("--essai", help="lire complet_<config>_dev_<essai>_<date>.json")
@@ -411,7 +425,7 @@ def main() -> None:
     args = ap.parse_args()
     secteur = charger_secteur(args.secteur)
     if args.action == "passer":
-        passer(secteur, args.config, args.jeu, args.limite, args.seuil, args.budget, args.essai)
+        passer(secteur, args.config, args.jeu, args.limite, args.seuil, args.budget, args.essai, args.mode, args.socle)
     elif args.action == "calibrer":
         calibrer(secteur, args.config, args.essai)
     elif args.action == "rapport":

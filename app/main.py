@@ -1,8 +1,8 @@
 """Interface Streamlit « Un RAG fiable, deux secteurs » : `uv run streamlit run app/main.py`.
 
-Un sélecteur de secteur (fiches de `secteurs/`, ou de `ASSISTANT_RH_SECTEURS` pour les tests), puis trois onglets :
+Un sélecteur de secteur (fiches de `secteurs/`, ou de `ASSISTANT_RH_SECTEURS` pour les tests), puis quatre onglets :
 poser une question (5 exemples précalculés + question libre sous plafond, commun à tous les secteurs), évaluation,
-coûts. Sous chaque réponse, le volet « Sous le capot ». Pour les tests, un faux assistant peut être placé dans
+coûts, ce que chaque brique apporte. Sous chaque réponse, le volet « Sous le capot ». Pour les tests, un faux assistant peut être placé dans
 `st.session_state["assistant"]` : un objet (servi pour tous les secteurs) ou un dict {nom du secteur: assistant}.
 """
 
@@ -17,7 +17,7 @@ if str(RACINE) not in sys.path:
 
 import streamlit as st  # noqa: E402
 
-from app import resultats  # noqa: E402
+from app import briques, resultats  # noqa: E402
 from app.affichage import (autres_passages, date_des_textes, etiquette, passage_html, raison_lisible,  # noqa: E402
                            reponse_html, sources_citees, titre_court)
 from app.exemples import charger_exemples, chemin_exemples  # noqa: E402
@@ -277,16 +277,53 @@ def onglet_couts() -> None:
                "toute l'évaluation, et le juge (environ 0,02 $ par réponse jugée), qui ne sert qu'à la mesure.")
 
 
+@st.cache_data
+def _briques(racine: str, nom: str) -> dict[str, dict]:
+    return briques.lire(charger_secteur(nom, racine=Path(racine)))
+
+
+def onglet_briques() -> None:
+    try:
+        donnees = _briques(_racine(), SECTEUR.nom)
+    except (OSError, ValueError, KeyError) as e:
+        st.info(f"Résultats des briques illisibles ({e}).")
+        return
+    if not donnees:
+        st.info("Ce que chaque brique apporte n'est pas encore mesuré pour ce secteur.")
+        return
+    st.markdown(
+        "L'assistant est fait de plusieurs briques. Pour savoir ce que chacune apporte, on la retire et on "
+        "remesure sur les questions de **test**, en gardant tout le reste. Ces mesures décrivent le moteur figé : "
+        "aucun réglage n'a été fait d'après elles.")
+    st.caption("Les effectifs sont petits (« 3 sur 5 » : 3 questions réussies sur 5) : une seule question peut "
+               "faire bouger un pourcentage de 5 à 20 points. Un écart d'une ou deux questions n'est pas une "
+               "preuve.")
+    for genre, d in donnees.items():
+        st.subheader(briques.GENRES[genre])
+        if d.get("note"):
+            st.caption(d["note"])
+        for v in d["variantes"]:
+            phrase = briques.phrase_brique(v["brique"], briques.ecarts(d["complet"], v["mesures"]),
+                                           briques.appels(d["complet"], v["mesures"]))
+            st.markdown(f"**{v['nom']}.** {phrase}")
+            if v.get("precision"):
+                st.caption(v["precision"])
+        st.dataframe(briques.tableau(d["complet"], d["variantes"]), hide_index=True)
+
+
 st.warning(TEXTE_AVERTISSEMENT)
 st.caption(f"{DETAIL_DATES} {NOTE_INVENTES}".strip())
 
-onglet1, onglet2, onglet3 = st.tabs(["Poser une question", "Évaluation", "Coûts"])
+onglet1, onglet2, onglet3, onglet4 = st.tabs(["Poser une question", "Évaluation", "Coûts",
+                                              "Ce que chaque brique apporte"])
 with onglet1:
     onglet_question()
 with onglet2:
     onglet_evaluation()
 with onglet3:
     onglet_couts()
+with onglet4:
+    onglet_briques()
 
 st.divider()
 st.caption("Source : DILA / Légifrance, Licence Ouverte / Open Licence 2.0 (Etalab), "

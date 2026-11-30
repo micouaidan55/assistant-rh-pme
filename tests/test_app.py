@@ -64,9 +64,10 @@ def _bouton(at, debut):
     return next(b for b in at.button if b.label.startswith(debut))
 
 
-def test_trois_onglets_et_cinq_exemples(env):
+def test_quatre_onglets_et_cinq_exemples(env):
     at = _lancer()
-    assert [t.label for t in at.tabs] == ["Poser une question", "Évaluation", "Coûts"]
+    assert [t.label for t in at.tabs] == ["Poser une question", "Évaluation", "Coûts",
+                                          "Ce que chaque brique apporte"]
     for q in EXEMPLES:
         assert any(b.label == q for b in at.button)
 
@@ -288,3 +289,26 @@ def test_boutique_relecture_humaine_faite(env):
     textes = _textes(at)
     assert "faite (voir `secteurs/boutique_en_ligne/RESULTATS.md`)" in textes
     assert "**en attente**" not in textes
+
+
+def _briques_essai(racine):
+    """Fichier de résultats des briques pour le secteur A (complet contre une variante sans effet)."""
+    mesures = {"article_retrouve": 0.5, "n_article_retrouve": 4}
+    d = racine / "secteurs" / "a_essai" / "resultats"
+    d.mkdir(parents=True)
+    (d / "briques_recherche_test_2026-11-30.json").write_text(json.dumps({
+        "secteur": "a_essai", "jeu": "test", "genre": "recherche", "complet": mesures,
+        "variantes": [{"cle": "sans_socle", "brique": "socle", "nom": "Sans socle de hiérarchie",
+                       "mesures": mesures}]}), encoding="utf-8")
+
+
+def test_onglet_briques(deux):
+    _briques_essai(deux)
+    at = _lancer()
+    assert at.tabs[3].label == "Ce que chaque brique apporte"
+    textes = _textes(at)
+    assert "n'apporte rien de mesurable sur ce secteur" in textes
+    assert "2 sur 4" in " ".join(df.value.to_csv() for df in at.dataframe)
+    assert "effectifs sont petits" in textes
+    at.radio(key="secteur").set_value("Secteur B · essai").run()
+    assert "pas encore mesuré" in _textes(at)

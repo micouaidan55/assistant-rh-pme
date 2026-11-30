@@ -1,0 +1,121 @@
+{
+ "secteur": "cabinet_dentaire",
+ "jeu": "test",
+ "genre": "bout_en_bout",
+ "config": "sonnet_low",
+ "reference": "complet_sonnet_low_test_2026-11-30.json",
+ "seuil_cosinus_dev": 0.496568500995636,
+ "note": "Variantes mesurées sur le jeu test pour décrire le moteur figé le 30/11/2026 ; aucun réglage n'a été fait d'après elles. Claude Sonnet 5.5 (effort bas), notes du juge Claude Opus 5.5.",
+ "complet": {
+  "article_retrouve": 0.8095238095238095,
+  "reponse_correcte": 0.9523809523809523,
+  "citations_fideles": 0.9861111111111112,
+  "affirmations_sans_source": 28,
+  "refus_corrects": 1.0,
+  "refus_a_tort": 0.0,
+  "conflits_bien_tranches": 1.0,
+  "cout_moyen_usd": 0.021955045454545456,
+  "temps_moyen_s": 3.57437602659444,
+  "n_article_retrouve": 21,
+  "n_reponse_correcte": 21,
+  "n_citations": 72,
+  "n_refus_corrects": 6,
+  "n_refus_a_tort": 21,
+  "n_conflits": 5,
+  "n_appels": 22,
+  "n_questions": 27
+ },
+ "variantes": [
+  {
+   "cle": "sans_reclassement",
+   "brique": "reclassement",
+   "nom": "Sans reclassement",
+   "fichier": "complet_sonnet_low_test_sans_reclassement_2026-11-30.json",
+   "mode": "hybride",
+   "socle": "mixte",
+   "seuils": {
+    "cosinus": 0.496568500995636
+   },
+   "precision": "Sans reclassement, le seuil de refus avant l'appel porte sur la note de sens (cosinus) : 0,4966, calibré sur les questions de dev avec la même règle que le seuil du moteur, sans appel à Claude.",
+   "mesures": {
+    "article_retrouve": 0.5714285714285714,
+    "reponse_correcte": 0.6666666666666666,
+    "citations_fideles": 0.9642857142857143,
+    "affirmations_sans_source": 27,
+    "refus_corrects": 1.0,
+    "refus_a_tort": 0.09523809523809523,
+    "conflits_bien_tranches": 0.6,
+    "cout_moyen_usd": 0.021882239130434782,
+    "temps_moyen_s": 3.270109523568586,
+    "n_article_retrouve": 21,
+    "n_reponse_correcte": 21,
+    "n_citations": 56,
+    "n_refus_corrects": 6,
+    "n_refus_a_tort": 21,
+    "n_conflits": 5,
+    "n_appels": 23,
+    "n_questions": 27
+   }
+  },
+  {
+   "cle": "sans_socle",
+   "brique": "socle",
+   "nom": "Sans socle de hiérarchie",
+   "fichier": "complet_sonnet_low_test_sans_socle_2026-11-30.json",
+   "mode": "hybride_reclasse",
+   "socle": "jamais",
+   "seuils": {
+    "reclasseur": 0.5636
+   },
+   "precision": "Le socle n'est jamais ajouté ; le reste (seuil compris) est inchangé.",
+   "mesures": {
+    "article_retrouve": 0.7142857142857143,
+    "reponse_correcte": 0.8571428571428571,
+    "citations_fideles": 0.9672131147540983,
+    "affirmations_sans_source": 27,
+    "refus_corrects": 1.0,
+    "refus_a_tort": 0.09523809523809523,
+    "conflits_bien_tranches": 0.4,
+    "cout_moyen_usd": 0.01690659090909091,
+    "temps_moyen_s": 4.073556071856398,
+    "n_article_retrouve": 21,
+    "n_reponse_correcte": 21,
+    "n_citations": 61,
+    "n_refus_corrects": 6,
+    "n_refus_a_tort": 21,
+    "n_conflits": 5,
+    "n_appels": 22,
+    "n_questions": 27
+   }
+  },
+  {
+   "cle": "sans_verrou",
+   "brique": "verrou",
+   "nom": "Sans verrou de refus avant l'appel",
+   "fichier": "complet_sonnet_low_test_sans_verrou_2026-11-30.json",
+   "mode": "hybride_reclasse",
+   "socle": "mixte",
+   "seuils": {},
+   "precision": "Aucun refus avant l'appel : toutes les questions sont envoyées à Claude.",
+   "mesures": {
+    "article_retrouve": 0.8095238095238095,
+    "reponse_correcte": 0.9523809523809523,
+    "citations_fideles": 0.9866666666666667,
+    "affirmations_sans_source": 29,
+    "refus_corrects": 0.8333333333333334,
+    "refus_a_tort": 0.0,
+    "conflits_bien_tranches": 1.0,
+    "cout_moyen_usd": 0.021575833333333332,
+    "temps_moyen_s": 3.418313382777679,
+    "n_article_retrouve": 21,
+    "n_reponse_correcte": 21,
+    "n_citations": 75,
+    "n_refus_corrects": 6,
+    "n_refus_a_tort": 21,
+    "n_conflits": 5,
+    "n_appels": 27,
+    "n_questions": 27
+   }
+  }
+ ]
+}

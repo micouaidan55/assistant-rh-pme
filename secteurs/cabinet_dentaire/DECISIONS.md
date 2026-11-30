@@ -364,3 +364,21 @@ appliquées au cas, des calculs et des réserves (voir la relecture de la v1 dan
 - **Seuil du dentaire : 0,5636 → 0,5636 (inchangé).** Calibré sur les 53 questions de dev, Sonnet `low`, 12 passages, passage sans seuil (0,21 $ : ce n’est pas un passage entièrement neuf ; les réponses en cache des 43 questions déjà posées avec la même configuration ont été réutilisées, seules les 10 questions refusées avant appel dans l’ancien fichier ont été réellement payées). Il est borné par **h15** (« à refuser », note 0,5475, que le modèle ne refuse pas seul) et **p03** (« à refuser », 0,5797, refusée par le modèle) ; la question couverte la plus basse est c13 (0,6116, déjà une abstention du modèle).
 - **Effet sur dev** : refus corrects 11/12 → **12/12** (92 % → 100 %) ; refus à tort 3/40 → **3/40** (7 %, tous des abstentions du modèle, aucun ajouté par le seuil) ; coût moyen 0,0211 $ → 0,0216 $ (moyenne sur les questions qui appellent Claude).
 - **Mesures dev avec le seuil** : article 83 % ✗, réponse correcte 90 %, citations fidèles 99 %, phrases sans source 55 ✗, refus corrects 100 %, refus à tort 7 % ✗, conflits 70 % ✗, coût 0,0216 $, temps 3,8 s.
+
+## Ce que chaque brique apporte (30/11/2026, tâche 11)
+
+Mesures **descriptives**, sur le jeu test, du moteur figé : **aucun réglage n'a été fait d'après elles** (le moteur
+reste celui de la tâche 9). Fichiers : `resultats/briques_recherche_test_2026-11-30.json`,
+`resultats/briques_bout_en_bout_test_2026-11-30.json` (écrits par `evals/briques.py`), et les passages
+`resultats/complet_sonnet_low_test_{sans_reclassement,sans_socle,sans_verrou}_2026-11-30.json`. Effectifs petits :
+21 questions comptées pour l'article et la correction, 5 conflits, 6 questions à refuser.
+
+- **Seuil cosinus de la variante « sans reclassement » : 0,4966** (0,496568500995636), calibré sur les 53 questions
+  de dev avec la règle de `calibrer_seuil`, **sans appel à Claude** : seules comptent la meilleure note cosinus
+  (mode `hybride`) et l'étiquette `doit_refuser` (aucune abstention du modèle supposée). Décision C du contrôleur.
+- Recherche seule (bon article retrouvé, 17 sur 21 en complet) : mots-clés seuls 5/21, sens seul 13/21, hybride sans
+  reclassement 12/21, sans union 17/21 (aucun effet), sans socle 15/21.
+- De bout en bout (Sonnet `low`) : **sans reclassement**, réponse correcte 20/21 → 14/21, conflits 5/5 → 3/5,
+  refus à tort 0 → 2 ; **sans socle**, conflits 5/5 → 2/5, réponse correcte 20/21 → 18/21, refus à tort 0 → 2 ;
+  **sans verrou**, refus corrects 6/6 → 5/6, 5 questions de plus envoyées à Claude, le reste inchangé.
+- L'union des candidats (10 de BM25 en plus) n'apporte rien de mesurable sur ce test ; elle est gardée (moteur figé).

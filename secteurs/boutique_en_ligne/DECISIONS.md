@@ -134,3 +134,24 @@ de la mesure test.
 **Coût des deux essais :** 1,66 $ (essai 1 : 1,06 $ ; essai 2 : 0,60 $, une partie des réponses venant du cache).
 Résultats : `resultats/recherche_2026-11-30_articles_lies{,_cibles}.{json,md}` et
 `resultats/complet_sonnet_low_dev_articles_lies{,_cibles}_2026-11-30.json`.
+
+## Ce que chaque brique apporte (30/11/2026, tâche 11)
+
+Mesures **descriptives**, sur le jeu test, du moteur figé : **aucun réglage n'a été fait d'après elles** (le moteur
+reste celui de la tâche 9). Fichiers : `resultats/briques_recherche_test_2026-11-30.json`,
+`resultats/briques_bout_en_bout_test_2026-11-30.json` (écrits par `evals/briques.py`), et les passages
+`resultats/complet_sonnet_low_test_{sans_reclassement,sans_socle,sans_verrou}_2026-11-30.json`. Effectifs petits :
+17 questions comptées pour l'article et la correction, 5 conflits, 3 questions à refuser.
+
+- **Seuil cosinus de la variante « sans reclassement » : 0,5016** (0,501621663570404), calibré sur les 40 questions
+  de dev avec la règle de `calibrer_seuil`, **sans appel à Claude** : seules comptent la meilleure note cosinus
+  (mode `hybride`) et l'étiquette `doit_refuser`. Décision C du contrôleur.
+- Recherche seule (bon article retrouvé, 11 sur 17 en complet) : mots-clés seuls 3/17, sens seul 8/17, hybride sans
+  reclassement 7/17, sans union 11/17 (aucun effet), sans socle 7/17 (le socle contient des articles attendus).
+- De bout en bout (Sonnet `low`) : **sans reclassement**, réponse correcte 12/17 → 9/17, refus à tort 2 → 5,
+  phrases sans source 19 → 23 ; **sans socle**, l'article retrouvé baisse (11 → 7/17) mais la réponse correcte
+  **monte** (12/17 → 14/17), citations fidèles 92 → 98 %, refus à tort 2 → 1, phrases sans source 19 → 26,
+  conflits inchangés (3/5) : sur ce secteur, le socle aide la mesure d'article et nuit un peu aux réponses (deux
+  questions d'écart, à lire avec prudence) ; **sans verrou**, rien ne change hors coût (3 questions de plus
+  envoyées à Claude, qui les refuse seul).
+- Constat seulement : le socle n'est pas retiré (moteur figé, et le test ne sert pas au réglage).

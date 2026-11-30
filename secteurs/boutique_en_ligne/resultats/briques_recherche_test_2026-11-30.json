@@ -1,0 +1,77 @@
+{
+ "secteur": "boutique_en_ligne",
+ "jeu": "test",
+ "genre": "recherche",
+ "note": "Variantes mesurées sur le jeu test pour décrire le moteur figé le 30/11/2026 ; aucun réglage n'a été fait d'après elles. Mesure : tous les articles attendus sont parmi les passages donnés à Claude (12 passages + socle éventuel), questions qui attendent un article.",
+ "complet": {
+  "article_retrouve": 0.6470588235294118,
+  "n_article_retrouve": 17
+ },
+ "variantes": [
+  {
+   "cle": "motscles",
+   "brique": "sens",
+   "nom": "Mots-clés seuls",
+   "reglages": {
+    "mode": "motscles"
+   },
+   "precision": "Les 12 meilleurs textes par les mots exacts, sans recherche par le sens ni reclassement.",
+   "mesures": {
+    "article_retrouve": 0.17647058823529413,
+    "n_article_retrouve": 17
+   }
+  },
+  {
+   "cle": "sens",
+   "brique": "motscles",
+   "nom": "Sens seul",
+   "reglages": {
+    "mode": "sens"
+   },
+   "precision": "Les 12 meilleurs textes par le sens, sans mots exacts ni reclassement.",
+   "mesures": {
+    "article_retrouve": 0.47058823529411764,
+    "n_article_retrouve": 17
+   }
+  },
+  {
+   "cle": "hybride",
+   "brique": "reclassement",
+   "nom": "Hybride sans reclassement",
+   "reglages": {
+    "mode": "hybride"
+   },
+   "precision": "Les deux recherches mêlées, sans reclassement.",
+   "mesures": {
+    "article_retrouve": 0.4117647058823529,
+    "n_article_retrouve": 17
+   }
+  },
+  {
+   "cle": "sans_union",
+   "brique": "union",
+   "nom": "Sans union des candidats",
+   "reglages": {
+    "source_candidats": "sens"
+   },
+   "precision": "Le reclasseur ne reçoit que les candidats trouvés par le sens.",
+   "mesures": {
+    "article_retrouve": 0.6470588235294118,
+    "n_article_retrouve": 17
+   }
+  },
+  {
+   "cle": "sans_socle",
+   "brique": "socle",
+   "nom": "Sans socle de hiérarchie",
+   "reglages": {
+    "socle": "jamais"
+   },
+   "precision": "Les articles qui disent quel texte l'emporte ne sont jamais ajoutés.",
+   "mesures": {
+    "article_retrouve": 0.4117647058823529,
+    "n_article_retrouve": 17
+   }
+  }
+ ]
+}
