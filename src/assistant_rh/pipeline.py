@@ -21,7 +21,7 @@ from assistant_rh.reponse.controle import controle_apres_appel, refus_avant_appe
 from assistant_rh.reponse.generation import blocs_search_result, generer
 from assistant_rh.secteur import Secteur, verifier_secteur
 
-MESSAGE_QUESTION_VIDE = "Posez une question sur le droit du travail (congés, préavis, durée du travail…)."
+MESSAGE_QUESTION_VIDE = "Posez une question : l'assistant répond d'après les textes du secteur choisi."
 
 # Pannes du service (réseau, quota, clé refusée, erreur serveur, erreur Voyage) : jamais les erreurs de programmation.
 _PANNES = (anthropic.APIConnectionError, anthropic.RateLimitError, anthropic.AuthenticationError,

@@ -37,3 +37,10 @@ def test_un_point_au_singulier_et_appels_dits():
     v = dict(m, citations_fideles=0.99, n_appels=25)
     assert next(l for l in ecarts(m, v) if l["cle"] == "citations_fideles")["ecart"] == "−1 point"
     assert "Questions envoyées à Claude : 20 → 25." in phrase_brique("verrou", ecarts(m, v), (20, 25))
+
+
+def test_textes_d_explication_sans_vocabulaire_d_un_secteur():
+    from app.briques import BRIQUES
+    from app.resultats import EXPLICATIONS
+    for texte in (EXPLICATIONS["conflits_bien_tranches"], BRIQUES["socle"]):
+        assert "niveaux différents" in texte and "contrat" in texte and "document interne" in texte

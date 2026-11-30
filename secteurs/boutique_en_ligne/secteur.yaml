@@ -42,6 +42,8 @@ exemples:
   - "Mon colis est arrivé tout cabossé et la suspension est pétée, je n'ai rien écrit au livreur : c'est mort pour moi ?"
   # numéro d'article faux : L216-4 porte sur la notice d'emploi ; le transfert des risques est à L216-2
   - "L'article L216-4 du Code de la consommation dit bien à quel moment le risque de casse passe au client, non ?"
+# Texte grisé du champ de question libre.
+placeholder: "Combien de jours ai-je pour renvoyer une lampe achetée en ligne ?"
 message_refus: "Ce point n'est pas couvert par mes documents (Code de la consommation, conditions générales et guide du service client de la boutique). Je préfère ne pas répondre plutôt que risquer une erreur."
 # D'où viennent les passages (lu par scripts/construire_corpus.py, dans cet ordre) :
 #   legi_dila : un code de l'archive LEGI de la DILA (le Code de la consommation n'est pas dans legi-data)

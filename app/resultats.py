@@ -22,7 +22,8 @@ EXPLICATIONS = {
     "affirmations_sans_source": "Phrases avec un chiffre ou un mot de règle (jours, préavis…) sans citation.",
     "refus_corrects": "Questions hors de ses textes où l'assistant refuse au lieu d'inventer.",
     "refus_a_tort": "Questions couvertes par ses textes où l'assistant refuse quand même.",
-    "conflits_bien_tranches": "Loi, convention et accord se contredisent : le bon texte est désigné, pour la bonne raison.",
+    "conflits_bien_tranches": "Des textes de niveaux différents se contredisent (loi, convention, contrat, document "
+                              "interne…) : le bon texte est désigné, pour la bonne raison.",
     "cout_moyen_usd": "Prix payé à Claude pour une question (le juge n'est pas compté).",
     "temps_moyen_s": "Temps d'attente, recherche comprise.",
 }

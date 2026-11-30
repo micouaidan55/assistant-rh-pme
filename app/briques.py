@@ -29,8 +29,8 @@ BRIQUES = {
     "sens": "La recherche par le sens retrouve un texte même quand il n'emploie pas les mots de la question.",
     "union": "Aux candidats trouvés par le sens, on ajoute les dix meilleurs trouvés par les mots exacts "
              "(numéro d'article, terme précis).",
-    "socle": "Quand les textes trouvés mêlent loi, convention et documents internes, on joint les articles qui "
-             "disent lequel l'emporte.",
+    "socle": "Quand les textes trouvés sont de niveaux différents (loi, convention, contrat, document interne…), "
+             "on joint les articles qui disent lequel l'emporte.",
     "verrou": "Si aucun texte trouvé n'est assez proche de la question, l'assistant refuse sans appeler Claude.",
 }
 SANS_EFFET = "n'apporte rien de mesurable sur ce secteur"

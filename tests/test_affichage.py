@@ -88,3 +88,17 @@ def test_raison_du_refus_en_francais_simple():
 def test_date_des_textes_la_plus_ancienne_des_textes_officiels():
     passages = [passage("CT:L3141-3"), passage("IDCC1619:Art. 6.4"), passage("AE:Article 6")]
     assert date_des_textes(passages) == date(2026, 11, 8)
+
+
+def test_titre_court_tire_du_titre_du_texte():
+    from app.affichage import nom_court, titre_court
+    long = ("Convention collective nationale des cabinets dentaires du 17 janvier 1992 - Étendue par arrêté du "
+            "2 avril 1992 JORF 9 avril 1992")
+    assert nom_court(long) == "Convention collective des cabinets dentaires"  # affichage dentaire inchangé
+    for court in ("Code du travail", "Code de la consommation", "Accord d'entreprise — Cabinet dentaire des Tilleuls",
+                  "Conditions générales de vente — Atelier Ombrelune (boutique inventée pour la démo)"):
+        assert nom_court(court) == court
+    p = passage("CT:L3141-3").model_copy(update={"niveau": "convention", "titre_texte": "Convention collective "
+                                                 "nationale des pharmacies d'officine du 3 décembre 1997"})
+    assert titre_court(p).startswith("Convention collective des pharmacies d'officine · ")
+    assert "dentaires" not in titre_court(p)

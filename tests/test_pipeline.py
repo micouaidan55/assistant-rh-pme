@@ -34,6 +34,7 @@ def test_question_vide_pas_d_appel():
     nb = fv.nb_appels  # appels de la construction de l'index
     r = a.repondre("   ")
     assert r.refus and r.raison_refus == "question vide" and r.cout_usd == 0
+    assert "droit du travail" not in r.texte  # message commun à tous les secteurs
     assert client.nb_appels == 0 and fv.nb_appels == nb
 
 

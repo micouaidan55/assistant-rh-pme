@@ -14,7 +14,7 @@ from assistant_rh.modeles import Passage
 from assistant_rh.secteur import charger_secteur, secteurs_disponibles
 from evals.jeu import charger_jeu
 from evals.run_complet import resoudre_seuil
-from scripts.brouillon_questions import brouillon
+from scripts.brouillon_questions import brouillon, consigne
 from scripts.construire_corpus import construire
 from scripts.nouveau_secteur import nouveau_secteur
 
@@ -199,3 +199,16 @@ def test_construire_un_code_de_l_archive_legi(tmp_path):
     passages = construire(charger_secteur("conso", racine), brut)
     assert [p.id for p in passages] == ["CC:L221-18", "CC:L221-29"]
     assert passages[0].date_version == date(2026, 11, 8)
+
+
+def test_consigne_du_brouillon_tiree_du_secteur():
+    dentaire = consigne(charger_secteur("cabinet_dentaire"), 40)
+    assert "« Cabinet dentaire · RH »" in dentaire and "CT:L1321-3" in dentaire and "assistant RH" not in dentaire
+    boutique = consigne(charger_secteur("boutique_en_ligne"), 40)
+    assert "CC:L221-29" in boutique and "L2253-3" not in boutique and "L1321-3" not in boutique
+
+
+def test_consigne_du_brouillon_sans_socle(tmp_path):
+    s = _secteur_avec_passages(tmp_path).model_copy(update={"socle": []})
+    texte = consigne(s, 2)
+    assert "le passage qui tranche doit figurer" in texte and "socle" not in texte

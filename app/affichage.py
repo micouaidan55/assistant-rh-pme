@@ -141,9 +141,21 @@ def etiquette(p: Passage, niveaux: dict[str, str]) -> str:
     return f"{debut} · {niveaux.get(p.niveau, p.niveau)}, version du {p.date_version:%d/%m/%Y}{lien}"
 
 
+_DATE_FIN = re.compile(r" du \d{1,2}(?:er)? \w+ \d{4}$")
+
+
+def nom_court(titre_texte: str) -> str:
+    """Titre d'un texte sans ses compléments : « Convention collective nationale des cabinets dentaires du 17 janvier
+    1992 - Étendue par arrêté… » -> « Convention collective des cabinets dentaires ». Les titres courts restent tels
+    quels."""
+    nom = titre_texte.split(" - ", 1)[0]
+    nom = _DATE_FIN.sub("", nom)
+    return nom.replace("Convention collective nationale", "Convention collective", 1)
+
+
 def titre_court(p: Passage) -> str:
     """Pour les libellés de repli (pas de lien possible dans un libellé)."""
-    nom = "Convention collective des cabinets dentaires" if p.niveau == "convention" else p.titre_texte
+    nom = nom_court(p.titre_texte)
     suite = " (document inventé)" if p.invente else ""
     return f"{nom} · {p.article}{suite}"
 

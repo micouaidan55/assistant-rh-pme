@@ -35,6 +35,9 @@ seuils: {}
 exemples:
   - "Combien de jours de congés payés par mois travaillé ?"
 
+# Texte grisé du champ de question libre (facultatif ; absent : « Votre question, en une phrase. »).
+# placeholder: "Combien de jours de congés payés par mois travaillé ?"
+
 # Message affiché quand l'assistant refuse de répondre. À REMPLIR.
 message_refus: "Ce point n'est pas couvert par mes documents. Je préfère ne pas répondre plutôt que risquer une erreur."
 

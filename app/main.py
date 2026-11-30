@@ -129,7 +129,7 @@ def _afficher_reponse(question: str, reponse: Reponse, exemple: bool) -> None:
             st.caption(f"Coût de cette question : {reponse.cout_usd:.3f} $ · {reponse.duree_s:.1f} s · "
                        f"{resultats.nom_modele(reponse.modele)}".replace(".", ",", 2))
         st.caption(TEXTE_AVERTISSEMENT)
-        afficher_sous_le_capot(reponse)
+        afficher_sous_le_capot(reponse, SECTEUR.niveaux)
     with droite:
         st.subheader("Sources")
         sources = sources_citees(reponse)
@@ -171,7 +171,7 @@ def onglet_question() -> None:
 
     plafond = Plafond(dossier_compteur() / "compteur.json", PLAFOND_QUESTIONS_JOUR)
     question = st.text_area("Votre question", key="question", max_chars=QUESTION_MAX + 200, height=90,
-                            placeholder="Combien de jours de congé pour un mariage ?")
+                            placeholder=SECTEUR.placeholder)
     if st.button("Demander", type="primary"):
         with st.spinner("Recherche dans les textes, puis réponse de Claude…"):
             reponse, message = poser_question(question, _assistant, plafond)

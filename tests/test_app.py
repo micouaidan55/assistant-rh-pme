@@ -264,7 +264,7 @@ def test_reponse_avec_trace_montre_les_etapes(env):
     _bouton(at, "Demander").click().run()
     assert not at.exception
     textes = _textes(at)
-    assert "On cherche d'abord les mots exacts" in textes and "0.56" in textes
+    assert "On cherche d'abord les mots exacts" in textes and "0,56" in textes
 
 
 def test_plafond_commun(deux):
@@ -312,3 +312,21 @@ def test_onglet_briques(deux):
     assert "effectifs sont petits" in textes
     at.radio(key="secteur").set_value("Secteur B · essai").run()
     assert "pas encore mesuré" in _textes(at)
+
+
+def test_placeholder_vient_du_secteur(env):
+    at = _lancer()
+    assert at.text_area(key="question").placeholder == DENTAIRE.placeholder
+
+
+def test_sous_le_capot_libelles_du_secteur(env):
+    from assistant_rh.modeles import Trace
+    r = reponse_conflit()
+    r.trace = Trace(seuil=0.5636, note_max=0.7, appel_modele=True, consigne="Réponds.", nb_candidats_reclassement=20,
+                    socle_ajoute=["CT:L2253-3"], raison_socle="passages de 2 niveaux : accord_entreprise, convention")
+    at = _lancer(FauxAssistant(reponse=r))
+    at.text_area(key="question").input("Combien de jours pour un Pacs ?")
+    _bouton(at, "Demander").click().run()
+    textes = _textes(at)
+    assert "passages de 2 niveaux : accord d'entreprise, convention collective" in textes
+    assert "accord_entreprise" not in textes

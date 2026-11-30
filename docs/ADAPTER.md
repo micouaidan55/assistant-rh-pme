@@ -72,7 +72,7 @@ un jeu de questions vide. À remplir :
   guide) ;
 - `consigne.md` et `juge.md` : la règle de priorité du domaine (à la boutique : la loi d'ordre public l'emporte sur
   les CGV, les CGV sur le guide) ;
-- `exemples` et `message_refus` pour la démo.
+- `exemples`, `message_refus` et, facultatif, `placeholder` (texte grisé du champ de question) pour la démo.
 
 Boutique : kit prêt à 22 h 19, secteur créé à 22 h 41 (documents inventés compris), socle relu et complété à
 22 h 46.

@@ -18,6 +18,7 @@ CONSIGNE_MD = "consigne.md"
 JUGE_MD = "juge.md"
 # Dans juge.md, une ligne « --- » sépare le rôle du juge (début de sa consigne) des règles de priorité.
 SEPARATEUR_JUGE = "---"
+PLACEHOLDER_DEFAUT = "Votre question, en une phrase."
 PRESENTATION_JUGE_DEFAUT = ("Tu es juriste et tu évalues les réponses d'un assistant qui répond d'après les "
                             "documents de son secteur.")
 
@@ -36,6 +37,7 @@ class Secteur(BaseModel):
     max_articles_lies: int = 0  # passages liés ajoutés au plus par question (0 : pas de plafond)
     seuils: dict[str, float]  # seuils de refus avant appel, par type de note ({"reclasseur": 0.5636})
     exemples: list[str]  # les questions d'exemple de la démo
+    placeholder: str = PLACEHOLDER_DEFAUT  # texte grisé du champ de question libre
     dossier: Path
     sources: list[dict[str, Any]] = []  # d'où viennent les passages : {type: legi|legi_dila|kali|document, ...}
     consigne: str  # consigne.md, {BALISE_REFUS} remplacé

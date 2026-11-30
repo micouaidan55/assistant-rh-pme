@@ -30,6 +30,8 @@ exemples:
   - "Mon assistante bosse de 8 h 30 à 14 h 30 sans s'arrêter, elle a droit à une pause ou pas ?"
   # numéro d'article faux (proche de p03 et p06) : l'article existe mais parle des congés payés
   - "L'article L3141-3 du Code du travail fixe bien la durée de la période d'essai, non ?"
+# Texte grisé du champ de question libre.
+placeholder: "Combien de jours de congé pour un mariage ?"
 message_refus: "Ce point n'est pas couvert par mes documents (Code du travail, convention des cabinets dentaires, documents du cabinet). Je préfère ne pas répondre plutôt que risquer une erreur."
 # D'où viennent les passages (lu par scripts/construire_corpus.py, dans cet ordre) :
 #   legi     : un code de legi-data (JSON)         -> url, date de mise à jour du dépôt

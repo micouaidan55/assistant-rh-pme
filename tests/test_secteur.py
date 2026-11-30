@@ -171,3 +171,13 @@ def test_plafond_d_articles_lies_dans_la_fiche():
     assert charger_secteur("cabinet_dentaire").max_articles_lies == 0  # 0 = pas de plafond (et pas de liens)
     s = charger_secteur("boutique_en_ligne").model_copy(update={"max_articles_lies": 4})
     assert s.max_articles_lies == 4
+
+
+def test_placeholder_de_la_fiche_ou_neutre_par_defaut(tmp_path):
+    from assistant_rh.secteur import PLACEHOLDER_DEFAUT
+    assert charger_secteur("cabinet_dentaire").placeholder == "Combien de jours de congé pour un mariage ?"
+    assert "mariage" not in charger_secteur("boutique_en_ligne").placeholder
+    _fiche(tmp_path / "sans")
+    assert charger_secteur("sans", tmp_path).placeholder == PLACEHOLDER_DEFAUT
+    _fiche(tmp_path / "avec", placeholder="Une question de vétérinaire ?")
+    assert charger_secteur("avec", tmp_path).placeholder == "Une question de vétérinaire ?"
