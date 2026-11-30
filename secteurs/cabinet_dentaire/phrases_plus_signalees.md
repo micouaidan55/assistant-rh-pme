@@ -1,5 +1,7 @@
 # Phrases que le nouveau détecteur ne signale plus (à valider par Michael)
 
+**Détecteur affiné retiré le 30/11 : ces phrases sont de nouveau toutes signalées ; la validation de Michael est sans objet.**
+
 **Validé par Michael le 30/11/2026 : « Oui, les 4 ». Le détecteur affiné est gardé.**
 
 **Correctif de relecture (30/11/2026) : le détecteur passe à une liste blanche** (une réserve n'est reconnue que si

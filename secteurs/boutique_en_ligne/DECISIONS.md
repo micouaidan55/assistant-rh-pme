@@ -63,5 +63,6 @@ justifie, même si elle reprend une phrase précédente. » a été ajoutée aux
 12 passages : réponse correcte 90 → 83 %, citations fidèles 99 → 94 %, refus à tort 7 → 10 %, conflits 70 → 60 %,
 pour 55 → 36 phrases sans source, en partie remplacées par des citations infidèles (1 → 8). Détail et tableau des
 trois passages : `secteurs/cabinet_dentaire/DECISIONS.md`. La consigne de la boutique est revenue à son texte
-d'avant la tâche 8 ; le détecteur affiné (réserves sur les documents non signalées, validé par Michael) s'applique
-aux deux secteurs. L'objectif « 0 affirmation sans source » n'est pas mesuré ici sur la boutique.
+d'avant la tâche 8 ; un détecteur affiné (réserves sur les documents non signalées) a aussi été essayé
+puis retiré : chaque version laissait passer des règles déguisées, sans changer le chiffre du dentaire (55 sur
+dev) ; le détecteur des deux secteurs est celui de la v1. L'objectif « 0 affirmation sans source » n'est pas mesuré ici sur la boutique.

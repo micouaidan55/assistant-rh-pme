@@ -249,7 +249,7 @@ Coût : 1,82 $ (assistant 0,95 $, juge 0,87 $) ; `budget_v2.json` 0,37 $ → 2,1
 Au passage, `evals/run_complet.py` ne tournait plus depuis l'ajout de la trace « Sous le capot » : l'enveloppe
 `RechercheEnregistree` n'avait pas `rechercher_detaille`, que l'assistant appelle. Corrigé, avec un test.
 
-### Détecteur affiné (à valider par Michael ; remplacé plus bas par la liste blanche, chiffres à jour plus bas)
+### Détecteur affiné (à valider par Michael ; retiré plus bas, retour au détecteur de la v1)
 
 `est_factuelle` ne signale plus les **réserves sur les documents** (« les passages ne permettent pas de… ») qui ne
 contiennent ni chiffre (hors numéros d'articles), ni nombre en lettres, ni montant ou taux, ni conclusion juridique
@@ -258,7 +258,7 @@ Recompté sans nouvel appel : dev du 30/11 36 → 32 ; dev v1 du 26/11 54 → 48
 `phrases_plus_signalees.md`. **Ce commit est à annuler (`git revert`) si Michael juge qu'une de ces phrases est une
 vraie affirmation sans source.**
 
-### Décision : règle 7 retirée, 12 passages gardés, détecteur affiné gardé (30/11/2026)
+### Décision : règle 7 retirée, 12 passages gardés, détecteur affiné gardé (30/11/2026 ; détecteur retiré plus bas)
 
 Pour séparer les deux changements, un passage dev à 12 passages **sans** la règle 7 a été fait
 (`resultats/complet_sonnet_low_dev_k12_sans_regle7_2026-11-30.json`, 1,83 $). Les trois passages dev (53 questions,
@@ -293,7 +293,7 @@ signalées restent surtout des conclusions appliquées au cas et des calculs, ti
 
 Coût de la tâche 8 : 3,65 $ (deux passages dev) ; `evals/resultats/budget_v2.json` à 4,02 $.
 
-### Correctif de relecture : le détecteur passe à une liste blanche (30/11/2026 ; complété plus bas : proposition unique)
+### Correctif de relecture : le détecteur passe à une liste blanche (30/11/2026 ; retiré plus bas)
 
 La relecture a trouvé une vraie règle que la première version de `est_reserve` ne signalait plus : « Les passages ne
 mentionnent pas d'exception : le délai ne court pas pendant la maladie. » (« ne court pas » n'était pas dans la
@@ -317,7 +317,7 @@ plus citée » ne portent pas sur un verbe de la liste) : la règle la plus sûr
 signalées. Sur la v1, s02, s36 et p10 (« ne prévoient aucune dérogation ») redeviennent signalées. L'objectif
 « 0 affirmation sans source » reste manqué : 55 sur dev dans la configuration retenue.
 
-### Correctif 2 de relecture : une réserve est une phrase à proposition unique (30/11/2026)
+### Correctif 2 de relecture : une réserve est une phrase à proposition unique (30/11/2026 ; retiré plus bas)
 
 Une règle affirmée dans la même phrase, après la réserve, passait encore (« Les passages ne fixent pas de durée
 maximale, donc elle est illimitée. », « Les passages ne disent pas le délai ; le salarié est libre de partir. »).
@@ -337,3 +337,22 @@ Des 4 phrases validées par Michael, **seule s06 reste non signalée** ; s17 et 
 nouveau, comme s36. Le détecteur affiné ne change plus rien sur la v1 ni sur la configuration retenue : il est gardé
 comme garde-fou étroit, sans effet sur le chiffre. **L'objectif « 0 affirmation sans source » reste manqué : 55 sur
 dev.**
+
+### Bilan de la tâche 8 : retour au détecteur de la v1 (30/11/2026)
+
+- **Règle 7 retirée** des deux consignes : elle baissait les phrases sans source (55 → 36) surtout en les
+  transformant en phrases mal sourcées (citations infidèles 1 → 8) et en faisant refuser à tort ; réponse correcte
+  90 → 83 %, conflits 70 → 60 % (passages dev à 12 passages avec et sans la règle).
+- **12 passages gardés** (tâche 7) : correction égale (90 %), citations fidèles 99 %.
+- **Détecteur affiné essayé puis retiré** : trois versions (réserves sans chiffre ni conclusion, puis liste blanche
+  de verbes, puis phrase à proposition unique) ; chaque relecture a trouvé des règles déguisées en réserves qui
+  passaient (« …, donc elle est illimitée », « … et le salarié est libre de partir »), et sur la configuration
+  retenue il ne changeait pas le chiffre (55 → 55). `controle.py` est revenu exactement à sa version d'avant la
+  tâche (`git diff 498d8f0` vide) : est factuelle toute phrase avec un chiffre, « article(s) » ou un mot de
+  `MOTS_FACTUELS`. Le test `test_conclusion_chiffree_reste_factuelle` garde les cas utiles (conclusion chiffrée,
+  règle déguisée en réserve : toujours signalées).
+
+**Conséquence : 55 phrases sans source sur dev** (Sonnet `low`, 12 passages, consigne v1). L'objectif « 0 » est
+manqué ; c'est le chiffre honnête, mesuré par le détecteur le plus strict. Ces phrases sont surtout des conclusions
+appliquées au cas, des calculs et des réserves (voir la relecture de la v1 dans RESULTATS.md). Coût de la tâche 8 :
+3,65 $.
