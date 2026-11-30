@@ -171,7 +171,7 @@ Règle fixée d'avance : le moins cher qui tient tous les objectifs, sinon celui
 
 - Une question coûte en moyenne **0,02 $** à Claude (Sonnet), plus une fraction de centime de recherche chez Voyage AI. Les refus décidés avant l'appel ne coûtent rien.
 - Les 5 exemples de chaque secteur sont calculés une fois pour toutes et ne coûtent rien à la démo.
-- **Dépense des mesures** : version 1, **8,03 $** (assistant Opus 3,02 $, Sonnet 1,13 $, Haiku 0,09 $, juge 3,79 $) ; version 2, **12,55 $** (assistant 6,19 $, juge 5,83 $, brouillon des questions de la boutique 0,35 $, exemples 0,17 $, reformulations 0,01 $ ; arrondis au centime pour que la somme tombe juste, détail exact dans `evals/resultats/budget_v2.json`). Plus quelques dizaines de centimes chez Voyage AI.
+- **Dépense des mesures** : version 1, **8,03 $** (assistant Opus 3,02 $, Sonnet 1,13 $, Haiku 0,09 $, juge 3,79 $) ; version 2, **12,55 $** (assistant 6,19 $, juge 5,83 $, brouillon des questions de la boutique 0,36 $, exemples 0,17 $, reformulations 0,01 $ ; arrondis : les postes font 12,56 $, total exact 12,55 $, détail dans `evals/resultats/budget_v2.json`). Plus quelques dizaines de centimes chez Voyage AI.
 
 Pour refaire les mesures : `uv run python evals/run_complet.py passer --secteur <secteur> --config sonnet_low --jeu test` (payant ; les caches de `evals/.cache/` évitent de repayer).
 
