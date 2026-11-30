@@ -22,10 +22,10 @@ niveaux:
 #   CGV:Article 1 : les CGV prévalent sur les consignes internes du service client (CGV avant le guide),
 #                   l'équivalent de L1321-3 pour le dentaire.
 socle: ["CC:L221-29", "CC:L242-3", "CC:L212-1", "CC:L241-1", "CC:L217-21", "CC:L121-18", "CGV:Article 1"]
-# Seuil calibré sur dev le 30/11/2026 (moteur figé, Sonnet low, 12 passages) : 0, aucun refus avant appel ne
-# gagne sur dev (le modèle refuse seul les 9 questions à refuser ; DECISIONS.md, « Moteur figé »).
+# Seuil gardé comme filet de sécurité le 30/11/2026 (milieu entre h04 0,5697 et s14 0,6002) : aucun refus avant appel ne
+# gagne sur dev (le modèle refuse seul les 9 questions à refuser) ; DECISIONS.md, « Moteur figé ».
 seuils:
-  reclasseur: 0.0
+  reclasseur: 0.585
 # Les 5 questions d'exemple de la démo, une par type demandé :
 exemples:
   # réponse simple : extension de six mois de la garantie légale après réparation (L217-13)
