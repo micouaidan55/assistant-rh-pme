@@ -144,7 +144,7 @@ aucune ne porte sur la mutation ou la rétrogradation, la correction ne change p
 ## 30/11/2026 : Essais pour « bon article retrouvé » (version 2, tâche 7, dev seulement) : 12 passages
 
 Mesure : `evals/run_recherche.py --jeu dev`, mode `hybride_reclasse`, critère officiel (tous les articles attendus
-parmi les 8 passages + socle). Dev dentaire : 41 questions comptées ; dev boutique : 31. Règle : on ne garde qu'un
+parmi les k passages retenus + socle ; k = 8 sauf pour les essais (d), qui le font varier). Dev dentaire : 41 questions comptées ; dev boutique : 31. Règle : on ne garde qu'un
 essai qui gagne sur dev **dans les deux secteurs** sans en dégrader aucun. Le jeu test n'a pas été lancé. Résultats :
 `secteurs/<nom>/resultats/recherche_2026-11-30_<essai>.md`.
 
@@ -168,21 +168,26 @@ essai qui gagne sur dev **dans les deux secteurs** sans en dégrader aucun. Le j
 | (e) diversité : 1 place au meilleur niveau absent, 8 passages (`e_diversite1_k8`) | 78 % (32/41) | 65 % (20/31) | non (dégrade le dentaire) |
 | (e) diversité : 2 places, 8 passages (`e_diversite2_k8`) | 80 % (33/41) | 65 % (20/31) | non |
 | (d + e) 10 passages, diversité 1 ou 2 (`e_diversite{1,2}_k10`) | 83 % (34/41) | 65 % (20/31) | non (rien à la boutique) |
-| (d + e) 12 passages, diversité 1 ou 2 (`e_diversite{1,2}_k12`) | 85 % (35/41) | 68 % (21/31) | non (voir ci-dessous) |
+| (d + e) 12 passages, diversité 1 ou 2 (`e_diversite{1,2}_k12`) | 85 % (35/41) | 68 % (21/31) | non (+1 dans un seul secteur, un mécanisme de plus) |
 
-**Retenu : (d) 12 passages** (`NB_PASSAGES = 12`, était 8), seul essai qui gagne dans les deux secteurs avec un
-effet régulier ; les autres options restent désactivées (`CONTEXTE_PASSAGES = 0`, `REFORMULATION = "aucune"`,
-`PLACES_DIVERSITE = 0`, `NB_CANDIDATS_MOTSCLES = 10`). L'objectif de 90 % n'est toujours pas atteint par la
-recherche (83 % au dentaire sur dev).
+**Retenu : (d) 12 passages** (`NB_PASSAGES = 12`, était 8) ; les autres options restent désactivées
+(`CONTEXTE_PASSAGES = 0`, `REFORMULATION = "aucune"`, `PLACES_DIVERSITE = 0`, `NB_CANDIDATS_MOTSCLES = 10`).
+L'objectif de 90 % n'est toujours pas atteint par la recherche (83 % au dentaire sur dev).
+
+**Critère de choix** : on retient le changement le plus simple qui gagne dans les deux secteurs sans en dégrader
+aucun. Deux essais passent la règle : 12 passages (83 % / 68 %) et 12 passages + diversité (85 % / 68 %). La
+diversité (e) n'ajoute qu'une question dans un seul secteur (s02 au dentaire), au prix d'un mécanisme de plus :
+on garde 12 passages seuls. **Risque de bruit, pour (d) aussi** : le gain de 12 passages est d'une question sur 41
+(s14) et d'une sur 31 (p08) ; il est sensible au hasard du jeu de questions (10 passages ne gagnent rien : l'effet
+n'est pas régulier), et reste à confirmer sur test lors de la mesure finale (tâche 10).
 
 - **Coût estimé de 12 passages** : ce qui est envoyé à Claude passe en moyenne de 12 487 à 16 122 caractères au
   dentaire (11,5 → 15,5 passages socle compris) et de 11 319 à 15 081 à la boutique (14,3 → 18,1). Régression du
   coût mesuré de Sonnet `low` (61 réponses de la tâche 11, coût = 0,0067 $ + 0,88 $ par million de caractères de
   passages, corrélation 0,86) : ≈ 0,021 $ par question au dentaire et 0,020 $ à la boutique (0,018 $ et 0,017 $
   avec 8), sous le plafond de 0,025 $ fixé par le contrôleur. Avec 10 passages : 0,019 $ et 0,018 $, sans gain.
-- **Diversité (e) non gardée** : seule, elle fait perdre une question au dentaire ; ajoutée aux 12 passages, elle
-  gagne une question au dentaire (s02) et rien à la boutique ; seule, elle perd s17. L'effet change de signe selon le nombre de passages :
-  trop fragile pour être retenu sur une question. Elle reste un réglage désactivé (`PLACES_DIVERSITE`).
+- **Diversité (e)** : seule, avec 8 passages, elle perd s17 au dentaire ; avec 10 passages, rien à la boutique ;
+  avec 12, + s02 au dentaire seulement (voir le critère ci-dessus). Réglage désactivé (`PLACES_DIVERSITE`).
 - Le seuil de refus avant appel (note maximale du reclasseur) ne dépend pas du nombre de passages ; les mesures de
   bout en bout seront refaites avec 12 passages (les réponses en cache ne servent plus : les passages envoyés
   changent).
@@ -204,7 +209,8 @@ Ce que disent les essais :
   gagnent qu'une question par secteur, et la forme la moins chère d'une recherche par texte visé (e) ne tient pas.
 
 Les options (a), (c) et (e) restent des réglages de `config.py`, désactivés, et des options de
-`evals/run_recherche.py` (`--contexte`, `--index`, `--reformulation`, `--diversite`, `--k`), pour la page des
-briques. Coût de la tâche : ≈ 0,42 $ de reclasseur Voyage (8,4 M jetons), ≈ 0,02 $ de vecteurs (4 index
+`evals/run_recherche.py` (`--contexte`, `--index`, `--reformulation`, `--diversite`, `--k`) : ce code est gardé
+parce qu'il rend reproductible le tableau d'essais ci-dessus (chaque ligne se relance avec ces options), et il
+servira à la page des briques. Coût de la tâche : ≈ 0,42 $ de reclasseur Voyage (8,4 M jetons), ≈ 0,02 $ de vecteurs (4 index
 d'essai), 0,0105 $ de Haiku (compté dans `evals/resultats/budget_v2.json`, poste `reformulation_recherche`). Essais (d) et (e) : 0 $
 (notes du reclasseur toutes en cache).

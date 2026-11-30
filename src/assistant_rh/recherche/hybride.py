@@ -101,18 +101,20 @@ class Recherche:
                   for i, n in resultats if i in self._passages]
         return sortie[:k]
 
-    def _questions(self, question: str) -> tuple[str, str]:
-        """Question donnée à BM25 et question donnée au reclasseur (reformulée ou non selon `reformulation`)."""
-        if self._reformulation == "aucune":
+    def _questions(self, question: str, mode: Mode) -> tuple[str, str]:
+        """Question donnée à BM25 et question donnée au reclasseur (reformulée ou non selon `reformulation`).
+        Haiku (payant) n'est appelé que si le mode se sert de la question reformulée."""
+        pour_bm25 = self._reformulation in ("motscles", "les_deux") and mode != "sens"
+        pour_reclasseur = self._reformulation in ("reclasseur", "les_deux") and mode == "hybride_reclasse"
+        if not (pour_bm25 or pour_reclasseur):
             return question, question
         reformulee = self._reformulateur.reformuler(question)
-        return ((reformulee if self._reformulation in ("motscles", "les_deux") else question),
-                (reformulee if self._reformulation in ("reclasseur", "les_deux") else question))
+        return (reformulee if pour_bm25 else question), (reformulee if pour_reclasseur else question)
 
     def _retenus(self, question: str, mode: Mode, k: int, etapes: dict) -> list[PassageNote]:
         if mode == "hybride_reclasse" and self._reclasseur is None:
             raise ValueError("Le mode hybride_reclasse demande un reclasseur : aucun n'a été fourni.")
-        q_mc, q_rk = self._questions(question) if mode != "sens" else (question, question)
+        q_mc, q_rk = self._questions(question, mode)
         if mode == "motscles":
             resultat = self._index_mc.chercher(q_mc, k)
             etapes["motscles"] = self._etapes(resultat, self._nb_candidats_motscles)

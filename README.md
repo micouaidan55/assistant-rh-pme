@@ -28,7 +28,7 @@ Projet personnel (novembre 2026), développé avec Claude Code : spécification 
 ## Ce que fait l'assistant
 
 1. **Cherche** les passages utiles de deux façons à la fois : par mots-clés avec BM25 (recherche par mots-clés classique ; retrouve « L3142-4 » ou « IDCC », le numéro de la convention collective) et par le sens (retrouve « congé de Pacs » quand le texte dit « événements familiaux »).
-2. **Reclasse** les candidats avec un modèle spécialisé et garde les 8 meilleurs, plus le socle de hiérarchie si les textes trouvés mêlent loi, convention et accord : selon le thème, la branche ou l'accord d'entreprise prime, mais toujours au-dessus des minimums légaux d'ordre public (L3142-4 : au moins 4 jours pour un Pacs, 10 jours pour l'annonce d'un handicap chez un enfant), et le règlement intérieur ne peut contredire ni la loi ni les accords (L1321-3).
+2. **Reclasse** les candidats avec un modèle spécialisé et garde les 12 meilleurs (`NB_PASSAGES`), plus le socle de hiérarchie si les textes trouvés mêlent loi, convention et accord : selon le thème, la branche ou l'accord d'entreprise prime, mais toujours au-dessus des minimums légaux d'ordre public (L3142-4 : au moins 4 jours pour un Pacs, 10 jours pour l'annonce d'un handicap chez un enfant), et le règlement intérieur ne peut contredire ni la loi ni les accords (L1321-3).
 3. **Refuse avant l'appel** si le meilleur passage est trop loin de la question : rien n'est demandé à Claude, rien n'est payé.
 4. **Répond avec Claude Sonnet 5.5**, qui reçoit les passages comme sources citables (citations natives de l'API) et a pour consigne de n'affirmer que ce qu'ils disent, d'indiquer quel texte s'applique et pourquoi, ou de refuser.
 5. **Contrôle par le code** : une réponse sans aucune citation est remplacée par un refus ; une phrase factuelle sans citation est soulignée dans l'interface.
@@ -145,7 +145,7 @@ La démo tourne sur Render, offre gratuite (`render.yaml`). Le plafond de questi
 
 ```
 Question ─┬─► mots-clés (BM25, 10 candidats) ─┐
-          └─► sens (voyage-4, 100 candidats) ─┴─► reclassement (rerank-2.5) ─► 8 passages (+ socle de hiérarchie)
+          └─► sens (voyage-4, 100 candidats) ─┴─► reclassement (rerank-2.5) ─► 12 passages (+ socle de hiérarchie)
                                                                                    │
               verrou 1 : meilleure note sous le seuil ? ─► refus, Claude n'est pas appelé
                                                                                    │

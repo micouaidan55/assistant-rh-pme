@@ -88,7 +88,7 @@ def test_message_refus_exact():
 
 
 def test_passages_socle_ne_bloquent_pas_le_refus():
-    # Un passage « socle » n'a pas de seuil : il ne doit pas empêcher le refus des 8 passages trop faibles.
+    # Un passage « socle » n'a pas de seuil : il ne doit pas empêcher le refus des passages retenus trop faibles.
     passages = [PN(note=0.1), PN(note=0.0, note_type="socle", id="CT:L2253-3")]
     assert refus_avant_appel(passages, {"reclasseur": 0.3}) is not None
     assert "0.100" in refus_avant_appel(passages, {"reclasseur": 0.3})

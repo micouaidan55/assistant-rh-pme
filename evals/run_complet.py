@@ -118,8 +118,8 @@ class Budget:
         return self.etat["depense_usd"]
 
     def ajouter(self, poste: str, montant: float) -> None:
-        self.etat["depense_usd"] += montant
-        self.etat["postes"][poste] = self.etat["postes"].get(poste, 0.0) + montant
+        self.etat["depense_usd"] = round(self.etat["depense_usd"] + montant, 6)
+        self.etat["postes"][poste] = round(self.etat["postes"].get(poste, 0.0) + montant, 6)
         _ecrire(BUDGET_JSON, self.etat)
 
     def verifier(self, projection: float | None = None) -> None:

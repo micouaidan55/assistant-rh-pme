@@ -48,7 +48,9 @@ Tableau complet et analyse : `secteurs/cabinet_dentaire/DECISIONS.md` (même dat
 | **(d) 12 passages au lieu de 8** | **68 % (21/31)** | **83 % (34/41)** | **oui** (`NB_PASSAGES = 12`) |
 | (e) diversité par niveau (1 ou 2 places), avec 8, 10 ou 12 passages | 65 %, 65 %, 68 % | 78-80 %, 83 %, 85 % | non |
 
-Retenu : 12 passages (p08 retrouvée), coût estimé ≈ 0,020 $ par question avec Sonnet `low` (0,017 $ avec 8).
-Les autres essais n'ont rien donné. À la boutique, les ratés sont surtout des conflits (5/10 trouvés) : il manque l'article de loi
+Retenu : 12 passages (p08 retrouvée), coût estimé ≈ 0,020 $ par question avec Sonnet `low` (0,017 $ avec 8) :
+le changement le plus simple qui gagne dans les deux secteurs. Gain d'une question sur 31, sensible au hasard, à
+confirmer sur test (tâche 10). La diversité n'apporte rien ici. Le code des essais non retenus est gardé, désactivé,
+pour pouvoir relancer chaque ligne du tableau. À la boutique, les ratés sont surtout des conflits (5/10 trouvés) : il manque l'article de loi
 qui tranche (`L221-18`, `L221-29`, `L217-1`…) ou la clause des CGV / du guide visée par la question ; le reclasseur
 les place entre la 9e et la 30e place alors que tous les passages lui sont donnés.

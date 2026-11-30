@@ -303,3 +303,23 @@ def test_recherche_avec_diversite_demande_le_classement_complet():
                   places_diversite=1).rechercher("mariage", "hybride_reclasse", k=8)
     assert faux.top_k_recu == faux.nb_textes_recus
     assert len([p for p in r if p.note_type == "reclasseur"]) == 8
+
+
+class _ReformulateurCompteur:
+    def __init__(self):
+        self.appels = 0
+
+    def reformuler(self, question):
+        self.appels += 1
+        return question + " essai"
+
+
+@pytest.mark.parametrize("reformulation, mode, appels", [
+    ("reclasseur", "hybride", 0), ("reclasseur", "motscles", 0), ("reclasseur", "sens", 0),
+    ("motscles", "sens", 0), ("les_deux", "sens", 0),
+    ("reclasseur", "hybride_reclasse", 1), ("motscles", "hybride", 1), ("motscles", "motscles", 1)])
+def test_haiku_appele_seulement_si_le_mode_sert_de_la_reformulation(reformulation, mode, appels):
+    compteur, fv = _ReformulateurCompteur(), FauxVectoriseur()
+    Recherche(PASSAGES_TEST, IndexMotsCles.construire(PASSAGES_TEST), IndexVecteurs.construire(PASSAGES_TEST, fv), fv,
+              FauxReclasseur(), reformulateur=compteur, reformulation=reformulation).rechercher("mariage", mode)
+    assert compteur.appels == appels

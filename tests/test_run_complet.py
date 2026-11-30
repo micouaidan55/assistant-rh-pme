@@ -68,3 +68,14 @@ def test_budget_de_la_version_2():
 def test_rapport_virgule_decimale():
     assert run_complet._fmt("cout_moyen_usd", 0.0176) == "0,0176 $"
     assert run_complet._fmt("temps_moyen_s", 3.25) == "3,2 s" or run_complet._fmt("temps_moyen_s", 3.25) == "3,3 s"
+
+
+def test_budget_arrondi_a_6_decimales(tmp_path, monkeypatch):
+    import json
+    monkeypatch.setattr(run_complet, "BUDGET_JSON", tmp_path / "budget_v2.json")
+    b = run_complet.Budget(20.0)
+    b.ajouter("essai", 0.1)
+    b.ajouter("essai", 0.2)
+    b.ajouter("autre", 0.0000001234)
+    etat = json.loads((tmp_path / "budget_v2.json").read_text(encoding="utf-8"))
+    assert etat["depense_usd"] == 0.3 and etat["postes"] == {"essai": 0.3, "autre": 0.0}

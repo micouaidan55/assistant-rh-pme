@@ -7,6 +7,7 @@ Chaque étape commence par une phrase simple pour un lecteur non technique, puis
 import streamlit as st
 
 from app.resultats import nom_modele
+from assistant_rh.config import NB_PASSAGES
 from assistant_rh.modeles import EtapeNotee, Reponse, Trace
 
 TITRES = ["1. Mots-clés", "2. Sens", "3. Reclassement", "4. Règles de hiérarchie", "5. Ce que Claude a reçu",
@@ -14,8 +15,8 @@ TITRES = ["1. Mots-clés", "2. Sens", "3. Reclassement", "4. Règles de hiérarc
 PHRASES = [
     "On cherche d'abord les mots exacts de la question (numéros d'articles, termes précis).",
     "En parallèle, on cherche les passages qui ont le même sens, même avec d'autres mots.",
-    "Un second modèle relit les candidats et garde les 8 plus utiles. Si même le meilleur est trop loin de la "
-    "question, on refuse sans appeler Claude.",
+    f"Un second modèle relit les candidats et garde les {NB_PASSAGES} plus utiles. Si même le meilleur est trop "
+    "loin de la question, on refuse sans appeler Claude.",
     "Quand les passages viennent de textes de niveaux différents, on ajoute les articles qui disent lequel "
     "l'emporte.",
     "Voici exactement ce que Claude a reçu : la consigne et les passages, rien d'autre.",

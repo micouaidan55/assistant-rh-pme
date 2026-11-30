@@ -50,3 +50,9 @@ def test_phrases_exactes():
     assert PHRASES[0] == "On cherche d'abord les mots exacts de la question (numéros d'articles, termes précis)."
     assert PHRASES[6] == "Ce que la réponse a coûté et le temps qu'elle a pris."
     assert len(PHRASES) == 7
+
+
+def test_phrase_du_reclassement_donne_le_nombre_de_passages_retenus():
+    from assistant_rh.config import NB_PASSAGES
+    assert PHRASES[2] == (f"Un second modèle relit les candidats et garde les {NB_PASSAGES} plus utiles. Si même le "
+                          "meilleur est trop loin de la question, on refuse sans appeler Claude.")
