@@ -232,7 +232,7 @@ Comme dans mes autres projets, *le code vérifie, le modèle juge, le code tranc
 uv run pytest
 ```
 
-379 tests, avec de faux clients : aucun crédit d'API consommé.
+393 tests, avec de faux clients : aucun crédit d'API consommé.
 
 ## Limites connues
 
