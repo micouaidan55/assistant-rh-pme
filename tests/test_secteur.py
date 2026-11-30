@@ -35,20 +35,18 @@ def test_charge_le_dentaire():
     assert s.passages_jsonl.exists()
 
 
-REGLE_CITER_CONCLUSIONS = ("7. Chaque phrase qui donne une durée, un délai, un montant ou une conclusion cite le "
-                           "passage qui la justifie, même si elle reprend une phrase précédente.")
-
-
-def test_consigne_dentaire_est_la_v1_plus_la_regle_7():
-    # Texte de CONSIGNE lu dans `git show c47f60b:src/assistant_rh/reponse/consigne.py`. Tâche 8 (deux secteurs) :
-    # la seule différence voulue est la règle 7, qui fait citer aussi les conclusions.
-    v1 = (FIX / "consigne_v1.txt").read_text(encoding="utf-8")
-    assert charger_secteur("cabinet_dentaire").consigne == v1 + "\n" + REGLE_CITER_CONCLUSIONS
+def test_consigne_identique_a_la_v1():
+    # Texte de CONSIGNE lu dans `git show c47f60b:src/assistant_rh/reponse/consigne.py` : même consigne,
+    # donc mêmes clés de cache pour les réponses déjà payées. Une règle 7 (« citer aussi les conclusions ») a été
+    # essayée puis retirée le 30/11/2026 : elle faisait reculer les réponses (voir DECISIONS.md, tâche 8).
+    assert charger_secteur("cabinet_dentaire").consigne == (FIX / "consigne_v1.txt").read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("nom", ["cabinet_dentaire", "boutique_en_ligne"])
-def test_les_deux_consignes_ont_la_meme_regle_7(nom):
-    assert charger_secteur(nom).consigne.endswith("\n" + REGLE_CITER_CONCLUSIONS)
+def test_aucune_consigne_n_a_la_regle_7_retiree(nom):
+    consigne = charger_secteur(nom).consigne
+    assert not any(ligne.startswith("7.") for ligne in consigne.splitlines())
+    assert "même si elle reprend une phrase précédente" not in consigne
 
 
 def test_message_refus_identique_a_la_v1():

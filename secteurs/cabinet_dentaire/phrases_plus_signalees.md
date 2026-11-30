@@ -1,5 +1,7 @@
 # Phrases que le nouveau détecteur ne signale plus (à valider par Michael)
 
+**Validé par Michael le 30/11/2026 : « Oui, les 4 ». Le détecteur affiné est gardé.**
+
 Tâche 8 du plan « deux secteurs », étape 3. **Le changement du détecteur n'est gardé que si tu es d'accord** ; il est
 dans un commit à part (`feat: détecteur de phrases sans source affiné (à valider par Michael)`), facile à annuler
 avec `git revert`.

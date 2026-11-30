@@ -257,3 +257,38 @@ contiennent ni chiffre (hors numéros d'articles), ni nombre en lettres, ni mont
 Recompté sans nouvel appel : dev du 30/11 36 → 32 ; dev v1 du 26/11 54 → 48. Les phrases retirées sont dans
 `phrases_plus_signalees.md`. **Ce commit est à annuler (`git revert`) si Michael juge qu'une de ces phrases est une
 vraie affirmation sans source.**
+
+### Décision : règle 7 retirée, 12 passages gardés, détecteur affiné gardé (30/11/2026)
+
+Pour séparer les deux changements, un passage dev à 12 passages **sans** la règle 7 a été fait
+(`resultats/complet_sonnet_low_dev_k12_sans_regle7_2026-11-30.json`, 1,83 $). Les trois passages dev (53 questions,
+Sonnet 5.5 `low`) :
+
+| Mesure | Objectif | 8 passages, sans règle (v1) | 12 passages, sans règle | 12 passages + règle 7 |
+|---|---|---|---|---|
+| Bon article retrouvé | ≥ 90 % | 80 % ✗ | 83 % ✗ | 83 % ✗ |
+| Réponse correcte | ≥ 85 % | 90 % | 90 % | 83 % ✗ |
+| Citations fidèles | ≥ 95 % | 96 % | 99 % | 94 % ✗ |
+| Affirmations sans source | 0 | 54 ✗ | 55 ✗ | 36 ✗ |
+| Refus corrects | ≥ 90 % | 100 % | 100 % | 100 % |
+| Refus à tort | ≤ 5 % | 2 % | 7 % ✗ | 10 % ✗ |
+| Conflits bien tranchés | ≥ 80 % | 80 % | 70 % ✗ | 60 % ✗ |
+| Coût moyen par question | ≤ 0,03 $ | 0,0178 $ | 0,0216 $ | 0,0221 $ |
+| Temps moyen | ≤ 10 s | 3,8 s | 3,8 s | 4,1 s |
+
+- **12 passages gardés** : seules 2 questions changent de verdict par rapport à 8 (s21 et c13 passent de « faux » à
+  « ne tranche pas ») ; correction égale, citations fidèles 96 → 99 %. Les refus à tort (7 %) sont à surveiller au
+  test final.
+- **Règle 7 retirée des deux consignes** : elle change 7 verdicts, presque tous vers la prudence (s03 devient
+  fausse, c02 et c10 ne tranchent plus, c13 et p08 deviennent des [REFUS] du modèle ; seule p09 devient juste). Elle
+  baisse les phrases sans source (55 → 36) surtout en **transformant des phrases sans source en phrases mal
+  sourcées** (citations infidèles 1 → 8) et en faisant **refuser à tort**. La consigne du dentaire est de nouveau
+  identique à la v1, octet pour octet (test `test_consigne_identique_a_la_v1`).
+- **Détecteur affiné gardé** : Michael a validé les 4 phrases de `phrases_plus_signalees.md` (« Oui, les 4 ») ; il
+  ne retire que des réserves sur les documents (« les passages ne permettent pas de… »).
+
+**Conséquence honnête : l'objectif « 0 affirmation sans source » reste manqué.** Sur la configuration retenue
+(12 passages, sans règle 7), le détecteur affiné ne retire aucune phrase : **55 → 55 sur dev**. Les phrases
+signalées restent surtout des conclusions appliquées au cas et des calculs, tirés d'une phrase citée juste avant.
+
+Coût de la tâche 8 : 3,65 $ (deux passages dev) ; `evals/resultats/budget_v2.json` à 4,02 $.

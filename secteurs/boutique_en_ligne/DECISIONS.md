@@ -54,3 +54,14 @@ confirmer sur test (tâche 10). La diversité n'apporte rien ici. Le code des es
 pour pouvoir relancer chaque ligne du tableau. À la boutique, les ratés sont surtout des conflits (5/10 trouvés) : il manque l'article de loi
 qui tranche (`L221-18`, `L221-29`, `L217-1`…) ou la clause des CGV / du guide visée par la question ; le reclasseur
 les place entre la 9e et la 30e place alors que tous les passages lui sont donnés.
+
+## 30/11/2026 : Règle 7 « citer aussi les conclusions » essayée puis retirée (tâche 8)
+
+La règle « Chaque phrase qui donne une durée, un délai, un montant ou une conclusion cite le passage qui la
+justifie, même si elle reprend une phrase précédente. » a été ajoutée aux deux consignes, mesurée sur le dev du
+**dentaire seulement** (la boutique n'a pas été passée, pour le budget), puis retirée des deux. Sur le dentaire, à
+12 passages : réponse correcte 90 → 83 %, citations fidèles 99 → 94 %, refus à tort 7 → 10 %, conflits 70 → 60 %,
+pour 55 → 36 phrases sans source, en partie remplacées par des citations infidèles (1 → 8). Détail et tableau des
+trois passages : `secteurs/cabinet_dentaire/DECISIONS.md`. La consigne de la boutique est revenue à son texte
+d'avant la tâche 8 ; le détecteur affiné (réserves sur les documents non signalées, validé par Michael) s'applique
+aux deux secteurs. L'objectif « 0 affirmation sans source » n'est pas mesuré ici sur la boutique.

@@ -1,10 +1,10 @@
 {
  "plafond_usd": 20.0,
- "depense_usd": 2.187771,
+ "depense_usd": 4.019208,
  "postes": {
   "brouillon_questions": 0.356008,
   "reformulation_recherche": 0.010471,
-  "assistant_sonnet_low": 0.948784,
-  "juge": 0.872508
+  "assistant_sonnet_low": 1.878427,
+  "juge": 1.7743
  }
 }
