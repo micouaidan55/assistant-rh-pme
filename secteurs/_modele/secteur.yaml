@@ -24,6 +24,7 @@ socle: ["CT:L2253-1", "CT:L2253-2", "CT:L2253-3"]
 # ajoutés quand la clause est retenue par la recherche. Exemple : secteurs/boutique_en_ligne/. Vide : aucun effet.
 # articles_lies:
 #   "RI:Article 4": ["CT:L3121-16"]
+# max_articles_lies: 4   # au plus 4 passages liés ajoutés par question (0 ou absent : pas de plafond)
 
 # Seuil de refus avant appel, par type de note. Vide tant que rien n'est calibré ; après un premier passage sur
 # le jeu de dev : uv run python evals/run_complet.py calibrer --secteur <nom>, puis recopier le seuil ici.

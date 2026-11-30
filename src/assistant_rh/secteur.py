@@ -33,6 +33,7 @@ class Secteur(BaseModel):
     # Articles liés : id de base d'une clause interne (« CGV:Article 9 ») -> ids (de base) des articles de loi qui
     # la gouvernent, ajoutés quand la clause est retenue. Vide : aucun effet.
     articles_lies: dict[str, list[str]] = {}
+    max_articles_lies: int = 0  # passages liés ajoutés au plus par question (0 : pas de plafond)
     seuils: dict[str, float]  # seuils de refus avant appel, par type de note ({"reclasseur": 0.5636})
     exemples: list[str]  # les questions d'exemple de la démo
     dossier: Path

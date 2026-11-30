@@ -136,10 +136,20 @@ def test_articles_lies_vides_par_defaut_pour_le_dentaire():
     assert charger_secteur("cabinet_dentaire").articles_lies == {}
 
 
-def test_articles_lies_de_la_boutique_existent():
+def test_articles_lies_essayes_puis_retires_de_la_boutique():
+    # Essayés le 30/11/2026 puis non retenus (DECISIONS.md de la boutique) : la fiche n'en a plus.
     s = charger_secteur("boutique_en_ligne")
-    assert s.articles_lies and all(k.startswith(("CGV:", "GUIDE:")) for k in s.articles_lies)
+    assert s.articles_lies == {} and s.max_articles_lies == 0
     verifier_secteur(s, lire_passages(s.passages_jsonl))  # ne lève rien
+
+
+def test_table_ciblee_de_la_boutique_reste_valide(tmp_path):
+    # La table essayée (DECISIONS.md) passe le contrôle des ids sur les passages de la boutique.
+    boutique = charger_secteur("boutique_en_ligne")
+    table = {"CGV:Article 9": ["CC:L221-18"], "CGV:Article 8": ["CC:L216-5", "CC:R212-1"],
+             "GUIDE:Article 12": ["CC:L221-28"]}
+    s = boutique.model_copy(update={"articles_lies": table, "max_articles_lies": 4})
+    verifier_secteur(s, lire_passages(boutique.passages_jsonl))
 
 
 def test_article_lie_inconnu_leve_une_erreur(tmp_path):
@@ -155,3 +165,9 @@ def test_article_lie_inconnu_leve_une_erreur(tmp_path):
                                                articles_lies={"RI:PASLA": ["CT:L1321-3"]}).parent)
     with pytest.raises(ValueError, match="RI:PASLA"):
         verifier_secteur(s, passages)
+
+
+def test_plafond_d_articles_lies_dans_la_fiche():
+    assert charger_secteur("cabinet_dentaire").max_articles_lies == 0  # 0 = pas de plafond (et pas de liens)
+    s = charger_secteur("boutique_en_ligne").model_copy(update={"max_articles_lies": 4})
+    assert s.max_articles_lies == 4

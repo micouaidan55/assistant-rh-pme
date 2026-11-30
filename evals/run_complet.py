@@ -195,6 +195,7 @@ def passer(secteur: Secteur, config: str, jeu: str, limite: int | None, seuil: f
     recherche = RechercheEnregistree(Recherche(passages, IndexMotsCles.charger(index_dir / "bm25.pkl"),
                                                IndexVecteurs.charger(index_dir), vectoriseur, reclasseur,
                                                socle_ids=secteur.socle, articles_lies=secteur.articles_lies,
+                                               max_articles_lies=secteur.max_articles_lies,
                                                contextes=lire_contextes(index_dir / "contextes.json",
                                                                         CONTEXTE_PASSAGES)))
     client = anthropic.Anthropic()

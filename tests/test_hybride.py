@@ -390,3 +390,14 @@ def test_articles_lies_dans_le_detail_avec_la_raison():
     _, detail = _lies({retenus[0]: ["LOI:A"]}).rechercher_detaille("mariage", "hybride_reclasse")
     assert detail.lies_ajoutes == ["LOI:A"]
     assert retenus[0] in detail.raison_lies and "LOI:A" in detail.raison_lies
+
+
+def test_plafond_d_articles_lies_par_question():
+    retenus = [p.passage.id for p in _lies({}).rechercher("mariage", "hybride_reclasse")]
+    lies = {retenus[0]: ["LOI:A"], retenus[1]: ["LOI:B"]}  # LOI:B = 2 morceaux
+    r = _recherche_reglee(_corpus_lies(), socle="jamais", articles_lies=lies, max_articles_lies=2)
+    notes, detail = r.rechercher_detaille("mariage", "hybride_reclasse")
+    # la clause la mieux classée d'abord, puis on coupe au plafond (en passages ajoutés)
+    assert [p.passage.id for p in notes[NB_PASSAGES:]] == ["LOI:A", "LOI:B#1"] == detail.lies_ajoutes
+    sans_plafond = _recherche_reglee(_corpus_lies(), socle="jamais", articles_lies=lies, max_articles_lies=0)
+    assert len(sans_plafond.rechercher("mariage", "hybride_reclasse")) == NB_PASSAGES + 3

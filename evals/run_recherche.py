@@ -103,7 +103,7 @@ def main() -> None:
                           vectoriseur, reclasseur, nb_candidats_reclasseur=args.candidats,
                           nb_candidats_motscles=args.motscles,
                           source_candidats=args.source, socle=args.socle, socle_ids=secteur.socle,
-                          articles_lies=secteur.articles_lies,
+                          articles_lies=secteur.articles_lies, max_articles_lies=secteur.max_articles_lies,
                           contextes=contextes, reformulateur=reformulateur, reformulation=args.reformulation,
                           places_diversite=args.diversite)
 

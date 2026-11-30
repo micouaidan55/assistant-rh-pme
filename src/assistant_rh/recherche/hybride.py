@@ -42,7 +42,8 @@ class Recherche:
                  socle: RegleSocle = REGLE_SOCLE, socle_ids: tuple[str, ...] | list[str] = (),
                  contextes: dict[str, str] | None = None, reformulateur: Reformulateur | None = None,
                  reformulation: Reformulation = REFORMULATION, places_diversite: int = PLACES_DIVERSITE,
-                 fenetre_diversite: int = FENETRE_DIVERSITE, articles_lies: dict[str, list[str]] | None = None):
+                 fenetre_diversite: int = FENETRE_DIVERSITE, articles_lies: dict[str, list[str]] | None = None,
+                 max_articles_lies: int = 0):
         if reformulation != "aucune" and reformulateur is None:
             raise ValueError(f"Reformulation {reformulation!r} demandée sans reformulateur.")
         self._passages = {p.id: p for p in passages}
@@ -63,6 +64,7 @@ class Recherche:
         # id de base d'une clause -> ids des passages liés (un id de base « L221-28 » donne tous ses morceaux « #n »)
         self._lies = {cle: [i for lie in lies for i in self._morceaux(lie)]
                       for cle, lies in (articles_lies or {}).items()}
+        self._max_lies = max_articles_lies  # passages liés ajoutés au plus par question (0 : pas de plafond)
 
     def rechercher(self, question: str, mode: Mode, k: int = NB_PASSAGES) -> list[PassageNote]:
         """Les `k` meilleurs passages, puis le socle de hiérarchie et les articles liés éventuels."""
@@ -90,7 +92,8 @@ class Recherche:
 
     def _ajouter_lies(self, retenus: list[PassageNote],
                       avant: list[PassageNote]) -> tuple[list[PassageNote], list[str], str | None]:
-        """Ajoute, après `avant`, les articles liés aux clauses retenues, sans doublon."""
+        """Ajoute, après `avant`, les articles liés aux clauses retenues (la mieux classée d'abord), sans doublon,
+        au plus `max_articles_lies` passages."""
         if not self._lies:
             return avant, [], None
         deja = {pn.passage.id for pn in avant}
@@ -98,7 +101,9 @@ class Recherche:
         raisons: list[str] = []
         for pn in retenus:
             cle = pn.passage.id.rsplit("#", 1)[0]
-            nouveaux = [i for i in self._lies.get(cle, []) if i not in deja]
+            nouveaux = list(dict.fromkeys(i for i in self._lies.get(cle, []) if i not in deja))
+            if self._max_lies:
+                nouveaux = nouveaux[:max(0, self._max_lies - len(ajoutes))]
             if nouveaux:
                 deja.update(nouveaux)
                 ajoutes += nouveaux

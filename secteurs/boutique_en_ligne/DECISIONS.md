@@ -75,3 +75,62 @@ dev) ; le détecteur des deux secteurs est celui de la v1. L'objectif « 0 affir
 - **Seuil de la boutique : 0,5636 (provisoire, repris du dentaire) → 0 (pas de refus avant appel).** Sur dev, le modèle refuse seul les 9 questions à refuser (9/9) : aucun seuil ne gagne quoi que ce soit, et `calibrer_seuil` rend 0. Les deux questions qui bornent la zone : **h04** (à refuser, note 0,5697, refusée par le modèle) et **s14** (couverte, note la plus basse 0,6002). Un seuil au milieu (0,585) serait neutre sur dev (0 refus à tort ajouté) mais sans gain mesuré ; il n’a pas été gardé. **À revoir sur test si un hors-corpus passe** : c’est le filet de sécurité qui manque.
 - **Effet sur dev** : refus corrects 9/9 avant et après ; refus à tort 0/31 avant et après ; l’ancien seuil provisoire 0,5636 aurait donné le même résultat.
 - **Décision du contrôleur (30/11/2026) : seuil 0 → 0,585, gardé comme filet de sécurité**, sans gain mesuré sur dev, par cohérence avec les deux verrous de refus de chaque secteur ; la règle « plus bas seuil à gain égal » donnait 0. Vérifié hors ligne sur le passage dev sans seuil : aucune question répondue n'a une note sous 0,585, donc aucun verdict ne change (refus corrects 9/9, refus à tort 0/31) ; seuls le coût et le temps moyens bougent (0,0202 → 0,0214 $, 3,8 → 4,4 s) parce que les questions refusées avant appel sortent de la moyenne.
+
+## 30/11/2026 : Articles liés essayés, non retenus (tâche 10b)
+
+**Pourquoi.** La première mesure test (3 objectifs sur 9) a 5 réponses fausses : s07, s12, c08, c11 et p05. Dans
+chacune, il manque un article attendu dans les passages donnés à Claude. Dans 4 cas, le modèle applique alors la
+clause des CGV au lieu de la loi : p05 donne par exemple « 7 jours à compter de la commande » (CGV art. 9), alors que
+L221-18 impose 14 jours à compter de la réception. L'idée testée : quand une clause des CGV ou du guide est retenue,
+ajouter l'article de loi qui la gouverne, comme on ajoute le socle.
+
+**Mécanisme (gardé dans le code, testé).** La fiche du secteur a deux champs : `articles_lies` (clause interne →
+articles de loi) et `max_articles_lies` (plafond par question, 0 = pas de plafond). Les passages ajoutés ont
+note_type « lie ». Ils viennent après le socle, sans doublon, ne comptent pas pour le seuil de refus et sont
+montrés à l'étape 4 de « Sous le capot ». Le kit (`secteurs/_modele/secteur.yaml`) les présente comme une option.
+Fiche vide : aucun effet. Sur le dentaire, recherche et clés de cache sont identiques sur les 80 questions
+(vérifié hors ligne).
+
+**Essai 1, table large.** 30 clauses, reliées à tous les articles du thème cités dans `documents/RECOUPEMENTS.md`
+(1 à 4 par clause), sans plafond. Une question reçoit jusqu'à 18 passages liés.
+
+**Essai 2, table ciblée** (décision du contrôleur). Pour chaque clause, on ne garde que l'article qui tranche le
+conflit (deux au plus), R212-1 ou R212-2 pour les clauses abusives, et au plus 4 passages liés par question, en
+partant des clauses les mieux classées. Liens de l'essai 2 :
+- CGV : 2 → L121-16 ; 3 → L121-17, L216-2 ; 4 → R212-1 ; 6 → L216-1, R212-2 ; 7 → L216-2 ; 8 → L216-5, R212-1 ;
+  9 → L221-18 ; 10 → L221-21, L221-23 ; 11 → L221-24 ; 12 → L221-28 ; 13 → L217-3 ; 14 → L217-7, L217-9 ;
+  16 → L217-19 ; 17 → L221-15, R212-1 ; 18 → L612-4 ; 19 → L213-1.
+- Guide : 3 → L221-18 ; 4 → L221-23 ; 5 → L221-24 ; 6 → L216-5 ; 7 → L216-6 ; 8 → L217-7 ; 9 → L217-9, L217-12 ;
+  11 → L217-1 ; 12 → L221-18 ; 13 → L221-21 ; 16 → L612-4 ; 17 → L216-2, L221-15.
+
+**Mesures sur dev seulement.** Sonnet `low`, seuil 0,585. Point de départ : le passage dev sans articles liés.
+
+| Mesure | Sans articles liés | Essai 1 (large) | Essai 2 (ciblé, plafond 4) |
+|---|---|---|---|
+| Bon article retrouvé | 68 % (21/31) | 74 % (23/31) | 77 % (24/31) |
+| Réponse correcte | 100 % (31/31) | 94 % (29/31) | 94 % (29/31) |
+| Citations fidèles | 92 % (125/136) | 93 % (123/132) | 93 % (115/124) |
+| Affirmations sans source | 26 | 33 | 33 |
+| Refus corrects | 100 % (9/9) | 100 % (9/9) | 100 % (9/9) |
+| Refus à tort | 0 % (0/31) | 3 % (1/31) | 3 % (1/31) |
+| Conflits bien tranchés | 90 % (9/10) | 90 % (9/10) | 90 % (9/10) |
+| Coût moyen | 0,0214 $ | 0,0230 $ | 0,0221 $ |
+| Temps moyen | 4,4 s | 4,2 s | 4,1 s |
+
+**Pourquoi ce n'est pas retenu.** La règle fixée avant l'essai était : la recherche doit progresser, et aucune
+mesure ne doit reculer de plus d'une question. Dans les deux essais, la recherche progresse, mais la justesse recule
+de 2 questions, les mêmes les deux fois :
+- **c10** (colis abîmé sans réserves) : les articles qui tranchent sont maintenant dans les passages (R212-1 et
+  L221-15 dans l'essai 2), mais le modèle refuse toujours de dire que la clause des CGV art. 8 est abusive. Le juge
+  le compte cette fois comme un conflit mal tranché.
+- **p04** (CGV art. 17, exclusion de responsabilité) : l'article attendu est trouvé, mais le modèle répond [REFUS].
+  Les passages liés de p04 sont les mêmes dans les deux essais, donc sa réponse est la même (reprise du cache).
+Avoir le bon article ne suffit pas : le modèle reste prudent devant une clause qu'il devrait écarter. Le défaut vient
+de la consigne commune, qui est figée (voir « Moteur figé »), plus que de la recherche. Deux questions de recul sur
+31 peuvent venir du hasard, mais la règle avait été fixée d'avance. Le jeu test n'a donc pas été relancé : il n'a
+servi qu'une fois (mesure 1, 3 objectifs sur 9). La fiche de la boutique a `articles_lies: {}` : le moteur est celui
+de la mesure test.
+
+**Coût des deux essais :** 1,66 $ (essai 1 : 1,06 $ ; essai 2 : 0,60 $, une partie des réponses venant du cache).
+Résultats : `resultats/recherche_2026-11-30_articles_lies{,_cibles}.{json,md}` et
+`resultats/complet_sonnet_low_dev_articles_lies{,_cibles}_2026-11-30.json`.

@@ -125,7 +125,7 @@ def charger_assistant(secteur: Secteur) -> Assistant:
     verifier_secteur(secteur, passages)
     recherche = Recherche(passages, IndexMotsCles.charger(index_dir / "bm25.pkl"), IndexVecteurs.charger(index_dir),
                           VectoriseurVoyage(), ReclasseurVoyage(), socle_ids=secteur.socle,
-                          articles_lies=secteur.articles_lies,
+                          articles_lies=secteur.articles_lies, max_articles_lies=secteur.max_articles_lies,
                           contextes=lire_contextes(index_dir / "contextes.json", CONTEXTE_PASSAGES))
     return Assistant(recherche, anthropic.Anthropic(), MODELE_RETENU, MODE_RECHERCHE, dict(secteur.seuils),
                      effort=EFFORT_RETENU, consigne=secteur.consigne, message_refus=secteur.message_refus)
