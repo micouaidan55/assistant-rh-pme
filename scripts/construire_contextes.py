@@ -10,11 +10,16 @@ Lit les sources brutes déjà téléchargées par `scripts/construire_corpus.py`
 import argparse
 import json
 import sys
+from pathlib import Path
 
-from assistant_rh.config import DATA_DIR, SECTEUR_DEFAUT
-from assistant_rh.corpus.contexte import contextes_des_passages, contextes_legi_data, contextes_xml, id_article
-from assistant_rh.corpus.stockage import lire_passages
-from assistant_rh.secteur import charger_secteur, secteurs_disponibles
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # `scripts` à la racine du dépôt
+
+from assistant_rh.config import DATA_DIR, SECTEUR_DEFAUT  # noqa: E402
+from assistant_rh.corpus.contexte import (contextes_des_passages, contextes_legi_data, contextes_xml,  # noqa: E402
+                                          id_article)
+from assistant_rh.corpus.stockage import lire_passages  # noqa: E402
+from assistant_rh.secteur import charger_secteur, secteurs_disponibles  # noqa: E402
+from scripts.construire_corpus import chemins_source  # noqa: E402
 
 BRUT = DATA_DIR / "brut"
 
@@ -31,11 +36,9 @@ def main() -> int:
     for source in secteur.sources:
         type_ = source.get("type")
         if type_ == "legi":
-            par_article |= contextes_legi_data(BRUT / "legi" / source["url"].rsplit("/", 1)[-1])
-        elif type_ == "legi_dila":
-            par_article |= contextes_xml(BRUT / "dila_legi" / f"extrait_{source['legitext']}", ids)
-        elif type_ == "kali":
-            par_article |= contextes_xml(BRUT / "dila" / f"extrait_{source['idcc']}", ids)
+            par_article |= contextes_legi_data(chemins_source(source, BRUT)[0])
+        elif type_ in ("legi_dila", "kali"):
+            par_article |= contextes_xml(chemins_source(source, BRUT)[1], ids)
 
     contextes = contextes_des_passages(passages, par_article)
     sortie = secteur.index_dir / "contextes.json"

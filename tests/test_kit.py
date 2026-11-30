@@ -188,7 +188,8 @@ def test_construire_un_code_de_l_archive_legi(tmp_path):
     racine = tmp_path / "secteurs"
     dossier = nouveau_secteur("conso", racine)
     brut = tmp_path / "brut"
-    shutil.copytree(Path(__file__).parent / "fixtures" / "legi", brut / "dila_legi" / "extrait_LEGITEXT000006069565")
+    shutil.copytree(Path(__file__).parent / "fixtures" / "legi",
+                    brut / "dila_legi" / "extrait_LEGITEXT000006069565_legi")
     fiche = yaml.safe_load((dossier / "secteur.yaml").read_text(encoding="utf-8"))
     fiche["niveaux"] = {"loi": "loi"}
     fiche["socle"] = []
@@ -196,9 +197,111 @@ def test_construire_un_code_de_l_archive_legi(tmp_path):
                          "legitext": "LEGITEXT000006069565", "code": "CC", "titre": "Code de la consommation",
                          "themes": {"retractation": ["L221-18:L221-29"]}, "date": date(2026, 11, 8)}]
     (dossier / "secteur.yaml").write_text(yaml.safe_dump(fiche, allow_unicode=True), encoding="utf-8")
-    passages = construire(charger_secteur("conso", racine), brut)
+    passages = construire(charger_secteur("conso", racine), brut, recuperer=_jamais)
     assert [p.id for p in passages] == ["CC:L221-18", "CC:L221-29"]
     assert passages[0].date_version == date(2026, 11, 8)
+
+
+def _jamais(url, chemin):
+    raise AssertionError(f"téléchargement inattendu : {url}")
+
+
+LEGITEXT = "LEGITEXT000006069565"
+
+
+def _archive_legi(chemin: Path) -> None:
+    """Petite archive LEGI faite des fichiers de tests/fixtures/legi, rangés comme dans le vrai dump."""
+    import tarfile
+    source = Path(__file__).parent / "fixtures" / "legi"
+    with tarfile.open(chemin, "w:gz") as tar:
+        for f in sorted(source.rglob("*.xml")):
+            tar.add(f, arcname=f"legi/global/code_en_vigueur/{LEGITEXT}/{f.relative_to(source).as_posix()}")
+
+
+class _FauxTelechargeur:
+    """Remplace urlretrieve : écrit une petite archive au chemin demandé et note les appels."""
+
+    def __init__(self):
+        self.appels = []
+
+    def __call__(self, url, chemin):
+        chemin = Path(chemin)
+        assert chemin.name.endswith(".part") and not chemin.with_name(chemin.name[:-5]).exists()
+        self.appels.append((url, chemin.name))
+        _archive_legi(chemin)
+
+
+def _secteur_conso(tmp_path, url):
+    racine = tmp_path / "secteurs"
+    dossier = racine / "conso"
+    if not dossier.exists():
+        nouveau_secteur("conso", racine)
+    fiche = yaml.safe_load((dossier / "secteur.yaml").read_text(encoding="utf-8"))
+    fiche.update(niveaux={"loi": "loi"}, socle=[], sources=[
+        {"type": "legi_dila", "url": url, "legitext": LEGITEXT, "code": "CC", "titre": "Code de la consommation",
+         "themes": {"retractation": ["L221-18:L221-29"]}, "date": date(2026, 11, 8)}])
+    (dossier / "secteur.yaml").write_text(yaml.safe_dump(fiche, allow_unicode=True), encoding="utf-8")
+    return charger_secteur("conso", racine)
+
+
+def test_archive_nommee_d_apres_l_url_et_rafraichie_quand_l_url_change(tmp_path):
+    brut = tmp_path / "brut"
+    faux = _FauxTelechargeur()
+    url1 = "https://exemple.invalid/LEGI/Freemium_legi_global_20261108-140000.tar.gz"
+    passages = construire(_secteur_conso(tmp_path, url1), brut, recuperer=faux)
+    assert [p.id for p in passages] == ["CC:L221-18", "CC:L221-29"]
+    assert faux.appels == [(url1, "Freemium_legi_global_20261108-140000.tar.gz.part")]
+    assert sorted(f.name for f in (brut / "dila_legi").iterdir()) == [
+        "Freemium_legi_global_20261108-140000.tar.gz", f"extrait_{LEGITEXT}_Freemium_legi_global_20261108-140000"]
+    construire(_secteur_conso(tmp_path, url1), brut, recuperer=faux)  # même URL : rien de retéléchargé
+    assert len(faux.appels) == 1
+    url2 = "https://exemple.invalid/LEGI/Freemium_legi_global_20261215-140000.tar.gz"
+    construire(_secteur_conso(tmp_path, url2), brut, recuperer=faux)  # nouvelle URL : nouvelle archive et extrait
+    assert faux.appels[1] == (url2, "Freemium_legi_global_20261215-140000.tar.gz.part")
+    assert (brut / "dila_legi" / f"extrait_{LEGITEXT}_Freemium_legi_global_20261215-140000").is_dir()
+    assert not list(brut.rglob("*.part"))
+
+
+def test_telechargement_coupe_ne_laisse_rien_sous_le_nom_final(tmp_path):
+    from scripts.construire_corpus import telecharger
+
+    def coupe(url, chemin):
+        Path(chemin).write_bytes(b"debut")
+        raise OSError("connexion perdue")
+
+    dest = tmp_path / "a.tar.gz"
+    with pytest.raises(OSError):
+        telecharger("https://exemple.invalid/a.tar.gz", dest, coupe)
+    assert not dest.exists() and not (tmp_path / "a.tar.gz.part").exists()
+
+
+def test_extraction_interrompue_reprise_proprement(tmp_path):
+    from scripts.construire_corpus import extraire
+    archive = tmp_path / "legi.tar.gz"
+    _archive_legi(archive)
+    dest = tmp_path / "extrait"
+
+    def plante(archive, cle, dossier):
+        (dossier / "article").mkdir(parents=True)
+        raise OSError("disque plein")
+
+    with pytest.raises(OSError):
+        extraire(plante, archive, LEGITEXT, dest)
+    assert not dest.exists()  # l'extrait incomplet reste sous « extrait.part »
+    from assistant_rh.corpus.legi import extraire_code
+    extraire(extraire_code, archive, LEGITEXT, dest)
+    assert dest.is_dir() and list(dest.rglob("*.xml")) and not (tmp_path / "extrait.part").exists()
+
+
+def test_chemins_source_kali_et_legi(tmp_path):
+    from scripts.construire_corpus import chemins_source
+    kali = {"type": "kali", "idcc": "1619",
+            "url": "https://echanges.dila.gouv.fr/OPENDATA/KALI/Freemium_kali_global_20261108-140000.tar.gz"}
+    assert chemins_source(kali, tmp_path) == (
+        tmp_path / "dila" / "Freemium_kali_global_20261108-140000.tar.gz",
+        tmp_path / "dila" / "extrait_1619_Freemium_kali_global_20261108-140000")
+    legi = {"type": "legi", "url": "https://exemple.invalid/data/LEGITEXT000006072050.json"}
+    assert chemins_source(legi, tmp_path) == (tmp_path / "legi" / "LEGITEXT000006072050.json", None)
 
 
 def test_consigne_du_brouillon_tiree_du_secteur():

@@ -5,11 +5,16 @@ la DILA) et documents du secteur (`documents/`).
 Usage : uv run python scripts/construire_corpus.py [--secteur cabinet_dentaire]
 
 Les sources sont des données non fiables : elles sont téléchargées dans data/brut/ (ignoré par git),
-lues avec json / xml.etree uniquement, jamais exécutées.
+lues avec json / xml.etree uniquement, jamais exécutées. Chaque archive garde le nom de son URL
+(« Freemium_kali_global_20261108-140000.tar.gz ») et chaque extrait porte le nom de son archive : une nouvelle URL
+dans la fiche donne un nouveau téléchargement et un nouvel extrait, jamais l'ancien relu par erreur. Téléchargement
+et extraction passent par un nom provisoire « .part », renommé une fois fini : une coupure ne laisse pas un
+fichier incomplet sous le nom final.
 """
 
 import argparse
 import logging
+import shutil
 import sys
 import urllib.request
 from collections import Counter
@@ -27,12 +32,68 @@ from assistant_rh.secteur import Secteur, charger_secteur, secteurs_disponibles,
 BRUT = DATA_DIR / "brut"
 
 
-def telecharger(url: str, dest: Path) -> None:
+PARTIEL = ".part"  # suffixe des fichiers et dossiers en cours d'écriture
+
+
+def nom_archive(url: str) -> str:
+    """Le dernier morceau de l'URL : « …/Freemium_kali_global_20261108-140000.tar.gz » -> ce nom de fichier."""
+    nom = url.split("?", 1)[0].rstrip("/").rsplit("/", 1)[-1]
+    if not nom or nom in (".", ".."):
+        raise ValueError(f"URL sans nom de fichier : {url}")
+    return nom
+
+
+def _sans_extension(nom: str) -> str:
+    for ext in (".tar.gz", ".tgz", ".tar", ".json"):
+        if nom.endswith(ext):
+            return nom[: -len(ext)]
+    return nom
+
+
+def chemins_source(source: dict, brut: Path = BRUT) -> tuple[Path, Path | None]:
+    """(fichier téléchargé, dossier d'extrait ou None) d'une source legi, legi_dila ou kali. Le nom de l'extrait
+    contient celui de l'archive : changer d'URL change d'extrait. Partagé avec scripts/construire_contextes.py."""
+    type_ = source.get("type")
+    nom = nom_archive(source["url"])
+    if type_ == "legi":
+        return brut / "legi" / nom, None
+    if type_ == "legi_dila":
+        dossier, cle = brut / "dila_legi", source["legitext"]
+    elif type_ == "kali":
+        dossier, cle = brut / "dila", source["idcc"]
+    else:
+        raise ValueError(f"pas de fichier téléchargé pour une source {type_!r}")
+    return dossier / nom, dossier / f"extrait_{cle}_{_sans_extension(nom)}"
+
+
+def telecharger(url: str, dest: Path, recuperer=urllib.request.urlretrieve) -> None:
+    """Télécharge `url` dans `dest` s'il n'y est pas déjà, en passant par `dest.part` (renommé à la fin)."""
     if dest.exists():
         return
     dest.parent.mkdir(parents=True, exist_ok=True)
+    partiel = dest.with_name(dest.name + PARTIEL)
+    partiel.unlink(missing_ok=True)
     print(f"Téléchargement {url}")
-    urllib.request.urlretrieve(url, dest)
+    try:
+        recuperer(url, partiel)
+    except BaseException:
+        partiel.unlink(missing_ok=True)
+        raise
+    partiel.replace(dest)
+
+
+def extraire(extraction, archive: Path, cle: str, destination: Path) -> None:
+    """`extraction(archive, cle, dossier)` dans `destination.part`, renommé `destination` une fois fini. Rien à
+    faire si `destination` existe déjà."""
+    if destination.exists():
+        return
+    partiel = destination.with_name(destination.name + PARTIEL)
+    if partiel.exists():
+        shutil.rmtree(partiel)
+    n = extraction(archive, cle, partiel)
+    partiel.mkdir(parents=True, exist_ok=True)  # aucun fichier trouvé : dossier vide, mais extraction finie
+    partiel.rename(destination)
+    print(f"{n} fichiers extraits pour {cle} ({archive.name})")
 
 
 def _champs(source: dict, type_: str, *cles: str) -> list:
@@ -42,8 +103,9 @@ def _champs(source: dict, type_: str, *cles: str) -> list:
     return [source[c] for c in cles]
 
 
-def construire(secteur: Secteur, brut: Path = BRUT) -> list[Passage]:
-    """Passages du secteur, dans l'ordre de ses `sources` ; télécharge dans `brut` ce qui n'y est pas déjà."""
+def construire(secteur: Secteur, brut: Path = BRUT, recuperer=urllib.request.urlretrieve) -> list[Passage]:
+    """Passages du secteur, dans l'ordre de ses `sources` ; télécharge dans `brut` ce qui n'y est pas déjà
+    (`recuperer(url, chemin)` : urlretrieve, remplacé dans les tests)."""
     if not secteur.sources:
         raise ValueError(f"Secteur {secteur.nom} : la fiche n'a pas de `sources` (voir secteurs/_modele/secteur.yaml)")
     passages: list[Passage] = []
@@ -51,25 +113,23 @@ def construire(secteur: Secteur, brut: Path = BRUT) -> list[Passage]:
         type_ = source.get("type")
         if type_ == "legi":
             url, jour = _champs(source, "legi", "url", "date")
-            code_json = brut / "legi" / url.rsplit("/", 1)[-1]
-            telecharger(url, code_json)
+            code_json, _ = chemins_source(source, brut)
+            telecharger(url, code_json, recuperer)
             passages += importer_code_du_travail(code_json, jour)
         elif type_ == "legi_dila":
             url, legitext, code, titre, themes, jour = _champs(
                 source, "legi_dila", "url", "legitext", "code", "titre", "themes", "date")
-            extrait = brut / "dila_legi" / f"extrait_{legitext}"
+            archive, extrait = chemins_source(source, brut)
             if not extrait.exists():
-                archive = brut / "dila_legi" / "legi_global.tar.gz"
-                telecharger(url, archive)
-                print(f"{extraire_code(archive, legitext, extrait)} fichiers extraits pour {legitext}")
+                telecharger(url, archive, recuperer)
+                extraire(extraire_code, archive, legitext, extrait)
             passages += importer_code(extrait, code, titre, themes, jour)
         elif type_ == "kali":
             url, idcc, jour = _champs(source, "kali", "url", "idcc", "date")
-            archive = brut / "dila" / "kali_global.tar.gz"
-            extrait = brut / "dila" / f"extrait_{idcc}"
-            telecharger(url, archive)
+            archive, extrait = chemins_source(source, brut)
             if not extrait.exists():
-                print(f"{extraire_convention(archive, idcc, extrait)} fichiers extraits pour l'IDCC {idcc}")
+                telecharger(url, archive, recuperer)
+                extraire(extraire_convention, archive, idcc, extrait)
             passages += importer_convention(extrait, idcc, jour)
         elif type_ == "document":
             fichier, niveau, titre, jour = _champs(source, "document", "fichier", "niveau", "titre", "date")
