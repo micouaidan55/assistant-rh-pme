@@ -2,6 +2,7 @@
 
 import json
 
+from assistant_rh.config import NB_PASSAGES
 from assistant_rh.modeles import Reponse
 from assistant_rh.pipeline import Assistant
 from assistant_rh.recherche.hybride import Recherche
@@ -26,10 +27,10 @@ def _assistant(passages, seuils=None, socle_ids=()):
 def test_trace_reponse():
     a, _, _ = _assistant(_gros_corpus())
     r = a.repondre("mariage ?")
-    assert r.trace.appel_modele is True and len(r.trace.reclasses) == 8
+    assert r.trace.appel_modele is True and len(r.trace.reclasses) == NB_PASSAGES
     assert r.trace.consigne == SECTEUR.consigne
     assert r.trace.nb_citations == len(r.citations)
-    assert len(r.trace.passages_envoyes) == 8 and r.trace.cout_claude_usd == r.cout_usd
+    assert len(r.trace.passages_envoyes) == NB_PASSAGES and r.trace.cout_claude_usd == r.cout_usd
     assert 0 < len(r.trace.motscles) <= 10 and len(r.trace.sens) == 10
 
 
@@ -46,7 +47,7 @@ def test_trace_socle():
     a, _, _ = _assistant(corpus_niveaux("convention"), socle_ids=SOCLE_TEST)
     r = a.repondre("mariage ?")
     assert r.trace.socle_ajoute == SOCLE_TEST and "2 niveaux" in r.trace.raison_socle
-    assert len(r.trace.passages_envoyes) == 8 + len(SOCLE_TEST)
+    assert len(r.trace.passages_envoyes) == NB_PASSAGES + len(SOCLE_TEST)
 
 
 def test_trace_sans_socle_quand_un_seul_niveau():

@@ -31,7 +31,7 @@ Thèmes retenus : information précontractuelle et prix, conditions générales,
 
 Seuil provisoire du reclasseur : celui du dentaire (0,5636), à recalibrer sur le jeu de dev de la boutique (tâche 10).
 
-## 30/11/2026 : Essais pour « bon article retrouvé » (tâche 7, dev seulement)
+## 30/11/2026 : Essais pour « bon article retrouvé » (tâche 7, dev seulement) : 12 passages
 
 Tableau complet et analyse : `secteurs/cabinet_dentaire/DECISIONS.md` (même date). Dev boutique, mode
 `hybride_reclasse`, critère officiel, 31 questions comptées :
@@ -44,7 +44,11 @@ Tableau complet et analyse : `secteurs/cabinet_dentaire/DECISIONS.md` (même dat
 | (c) reformulation Haiku pour BM25 | 65 % (20/31) | 80 % (33/41) | non |
 | (c) reformulation pour le reclasseur (seul ou avec BM25) | 61 % (19/31) | 83 % (34/41) | non (dégrade la boutique) |
 | Diagnostic : les 154 passages donnés au reclasseur | 65 % (20/31) | — | — |
+| (d) 10 passages au lieu de 8 | 65 % (20/31) | 80 % (33/41) | non |
+| **(d) 12 passages au lieu de 8** | **68 % (21/31)** | **83 % (34/41)** | **oui** (`NB_PASSAGES = 12`) |
+| (e) diversité par niveau (1 ou 2 places), avec 8, 10 ou 12 passages | 65 %, 65 %, 68 % | 78-80 %, 83 %, 85 % | non |
 
-Aucun essai retenu. À la boutique, les ratés sont surtout des conflits (5/10 trouvés) : il manque l'article de loi
+Retenu : 12 passages (p08 retrouvée), coût estimé ≈ 0,020 $ par question avec Sonnet `low` (0,017 $ avec 8).
+Les autres essais n'ont rien donné. À la boutique, les ratés sont surtout des conflits (5/10 trouvés) : il manque l'article de loi
 qui tranche (`L221-18`, `L221-29`, `L217-1`…) ou la clause des CGV / du guide visée par la question ; le reclasseur
 les place entre la 9e et la 30e place alors que tous les passages lui sont donnés.

@@ -8,8 +8,8 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from assistant_rh.config import (NB_CANDIDATS, NB_CANDIDATS_MOTSCLES, NB_CANDIDATS_RECLASSEMENT, NB_PASSAGES,
-                                 REFORMULATION, REGLE_SOCLE, RRF_K, SOURCE_CANDIDATS)
+from assistant_rh.config import (FENETRE_DIVERSITE, NB_CANDIDATS, NB_CANDIDATS_MOTSCLES, NB_CANDIDATS_RECLASSEMENT,
+                                 NB_PASSAGES, PLACES_DIVERSITE, REFORMULATION, REGLE_SOCLE, RRF_K, SOURCE_CANDIDATS)
 from assistant_rh.modeles import DetailRecherche, EtapeNotee, Passage, titre_etape
 from assistant_rh.recherche.fusion import fusion_rrf
 from assistant_rh.recherche.motscles import IndexMotsCles
@@ -37,7 +37,8 @@ class Recherche:
                  source_candidats: SourceCandidats = SOURCE_CANDIDATS,
                  socle: RegleSocle = REGLE_SOCLE, socle_ids: tuple[str, ...] | list[str] = (),
                  contextes: dict[str, str] | None = None, reformulateur: Reformulateur | None = None,
-                 reformulation: Reformulation = REFORMULATION):
+                 reformulation: Reformulation = REFORMULATION, places_diversite: int = PLACES_DIVERSITE,
+                 fenetre_diversite: int = FENETRE_DIVERSITE):
         if reformulation != "aucune" and reformulateur is None:
             raise ValueError(f"Reformulation {reformulation!r} demandée sans reformulateur.")
         self._passages = {p.id: p for p in passages}
@@ -53,6 +54,8 @@ class Recherche:
         self._contextes = contextes or {}  # passage -> contexte ajouté au texte donné au reclasseur
         self._reformulateur = reformulateur
         self._reformulation = reformulation
+        self._places_diversite = places_diversite
+        self._fenetre_diversite = fenetre_diversite
 
     def rechercher(self, question: str, mode: Mode, k: int = NB_PASSAGES) -> list[PassageNote]:
         """Les `k` meilleurs passages, puis le socle de hiérarchie éventuel."""
@@ -150,6 +153,38 @@ class Recherche:
 
         etapes["nb_candidats"] = len(ids)
         textes = [texte_a_vectoriser(self._passages[i], self._contextes.get(i, "")) for i in ids]
-        classes = self._reclasseur.reclasser(q_rk, textes, k)
+        if self._places_diversite > 0:
+            # Classement complet (même prix chez Voyage : on paie les jetons envoyés, pas ceux rendus).
+            classes = self._reclasseur.reclasser(q_rk, textes, len(textes))
+            classes = diversifier(classes, [self._passages[i].niveau for i in ids], k, self._places_diversite,
+                                  self._fenetre_diversite)
+        else:
+            classes = self._reclasseur.reclasser(q_rk, textes, k)
         return [PassageNote(passage=self._passages[ids[j]], note=n, note_type="reclasseur")
                 for j, n in classes[:k]]
+
+
+def diversifier(classes: list[tuple[int, float]], niveaux: list[str], k: int, places: int,
+                fenetre: int) -> list[tuple[int, float]]:
+    """Les `k` premiers de `classes` (indice, note), où jusqu'à `places` places vont au meilleur passage de chaque
+    niveau absent des `k` premiers mais présent dans les `fenetre` premiers (par ordre de note). Les places sont
+    prises aux derniers retenus, sans retirer le seul passage d'un niveau. Résultat trié par note décroissante."""
+    retenus = list(classes[:k])
+    presents = {niveaux[j] for j, _ in retenus}
+    ajouts: list[tuple[int, float]] = []
+    for j, n in classes[k:fenetre]:
+        if len(ajouts) == places:
+            break
+        if niveaux[j] not in presents:
+            ajouts.append((j, n))
+            presents.add(niveaux[j])
+    for ajout in ajouts:
+        compte: dict[str, int] = {}
+        for j, _ in retenus:
+            compte[niveaux[j]] = compte.get(niveaux[j], 0) + 1
+        retirable = next((r for r in range(len(retenus) - 1, -1, -1) if compte[niveaux[retenus[r][0]]] > 1), None)
+        if retirable is None:
+            break
+        retenus.pop(retirable)
+        retenus.append(ajout)
+    return sorted(retenus, key=lambda x: -x[1])

@@ -2,15 +2,16 @@
 
 Usage : uv run python evals/run_recherche.py [--secteur cabinet_dentaire] --jeu dev|test|tous --essai retenu
         [--candidats 60] [--source hybride|sens] [--socle jamais|mixte|toujours] [--contexte N] [--index DOSSIER]
-        [--reformulation aucune|motscles|reclasseur|les_deux] [--k 8]
+        [--reformulation aucune|motscles|reclasseur|les_deux] [--k 12] [--diversite 0]
 --contexte : intitulés de contexte ajoutés au texte donné au reclasseur ; --index : autre dossier d'index (vecteurs
 construits avec un contexte, scripts/construire_index.py --sortie) ; --reformulation : question reformulée par
 Haiku (payant, cache evals/.cache/reformulations.json, dépense dans evals/resultats/budget_v2.json) ; --k : passages
-retenus (diagnostic). Sans option, les réglages de `config.py` et le socle de la fiche du secteur. Résultats dans
-`secteurs/<nom>/resultats/`. Les notes du reclasseur et les vecteurs des questions sont gardés
-dans `evals/.cache/` : un couple (question, passage) n'est payé qu'une fois d'un essai à l'autre.
+retenus ; --diversite : places réservées au meilleur passage de chaque niveau absent (PLACES_DIVERSITE). Sans
+option, les réglages de `config.py` et le socle de la fiche du secteur. Résultats dans `secteurs/<nom>/resultats/`.
+Les notes du reclasseur et les vecteurs des questions sont gardés dans `evals/.cache/` : un couple (question,
+passage) n'est payé qu'une fois d'un essai à l'autre.
 
-Critère officiel : tous les articles attendus sont dans les passages (8 + socle éventuel).
+Critère officiel : tous les articles attendus sont dans les passages (NB_PASSAGES + socle éventuel).
 Indicateur secondaire : au moins un article attendu y est.
 """
 
@@ -27,7 +28,7 @@ import voyageai.error  # noqa: E402
 from dotenv import load_dotenv  # noqa: E402
 
 from assistant_rh.config import (CONTEXTE_PASSAGES, MODELE_HAIKU, NB_CANDIDATS_MOTSCLES,  # noqa: E402
-                                 NB_CANDIDATS_RECLASSEMENT, NB_PASSAGES, RACINE, REFORMULATION, REGLE_SOCLE,
+                                 NB_CANDIDATS_RECLASSEMENT, NB_PASSAGES, PLACES_DIVERSITE, RACINE, REFORMULATION, REGLE_SOCLE,
                                  SECTEUR_DEFAUT, SOURCE_CANDIDATS)
 from assistant_rh.corpus.contexte import lire_contextes  # noqa: E402
 from assistant_rh.corpus.stockage import lire_passages  # noqa: E402
@@ -72,7 +73,8 @@ def main() -> None:
     ap.add_argument("--socle", choices=("jamais", "mixte", "toujours"), default=REGLE_SOCLE)
     ap.add_argument("--contexte", type=int, default=CONTEXTE_PASSAGES, help="intitulés de contexte pour le reclasseur")
     ap.add_argument("--index", type=Path, default=None, help="dossier d'index (défaut : index/ du secteur)")
-    ap.add_argument("--k", type=int, default=NB_PASSAGES, help="passages retenus (diagnostic ; l'assistant en garde NB_PASSAGES)")
+    ap.add_argument("--k", type=int, default=NB_PASSAGES, help="passages retenus (défaut NB_PASSAGES)")
+    ap.add_argument("--diversite", type=int, default=PLACES_DIVERSITE, help="places réservées aux niveaux absents")
     ap.add_argument("--reformulation", choices=("aucune", "motscles", "reclasseur", "les_deux"), default=REFORMULATION,
                     help="question reformulée par Haiku (payant, compté dans evals/resultats/budget_v2.json)")
     args = ap.parse_args()
@@ -101,7 +103,8 @@ def main() -> None:
                           vectoriseur, reclasseur, nb_candidats_reclasseur=args.candidats,
                           nb_candidats_motscles=args.motscles,
                           source_candidats=args.source, socle=args.socle, socle_ids=secteur.socle,
-                          contextes=contextes, reformulateur=reformulateur, reformulation=args.reformulation)
+                          contextes=contextes, reformulateur=reformulateur, reformulation=args.reformulation,
+                          places_diversite=args.diversite)
 
     resultats: dict[str, dict[str, list[str]]] = {m: {} for m in MODES}
     for q in questions:
@@ -131,6 +134,7 @@ def main() -> None:
     reglages = {"candidats_reclasseur": args.candidats, "source_candidats": args.source,
                 "candidats_motscles_en_plus": args.motscles if args.source == "union" else 0, "socle": args.socle,
                 "contexte_reclasseur": args.contexte, "reformulation": args.reformulation,
+                "places_diversite": args.diversite,
                 "index": str(index_dir.relative_to(RACINE)) if index_dir.is_relative_to(RACINE) else "hors dépôt (essai)"}
     cout = reclasseur_voyage.jetons * PRIX_RERANK_PAR_MILLION / 1e6
 

@@ -16,7 +16,10 @@ MODELE_EMBEDDING = "voyage-4"  # vérifié sur docs.voyageai.com le 26/11/2026 (
 MODELE_RERANK = "rerank-2.5"  # à vérifier sur docs.voyageai.com
 
 # Récupération
-NB_PASSAGES = 8
+# Passages retenus après reclassement (avant le socle). 8 en version 1 ; 12 depuis la tâche 7 de la version 2
+# (secteurs/cabinet_dentaire/DECISIONS.md, 30/11/2026) : sur dev, 80 → 83 % au dentaire et 65 → 68 % à la
+# boutique, coût estimé ≈ 0,021 $ par question avec Sonnet `low` (0,018 $ avec 8).
+NB_PASSAGES = 12
 NB_CANDIDATS = 30  # par source (BM25, sens) avant la fusion RRF
 RRF_K = 60
 # Candidats donnés au reclasseur, et leur origine : fusion RRF (« hybride »), recherche par le sens seule
@@ -33,6 +36,11 @@ CONTEXTE_PASSAGES = 0
 # Question reformulée par Haiku (question + termes juridiques, recherche/reformulation.py) : étapes où elle sert,
 # « aucune », « motscles » (BM25), « reclasseur » ou « les_deux ». Essai (c) de la tâche 7 de la version 2.
 REFORMULATION = "aucune"
+# Diversité par niveau de texte (essai (e) de la tâche 7 de la version 2) : après reclassement, jusqu'à
+# PLACES_DIVERSITE places des NB_PASSAGES retenus vont au meilleur passage de chaque niveau (loi, convention…)
+# absent des retenus mais présent dans les FENETRE_DIVERSITE premiers ; 0 = les NB_PASSAGES premiers, strictement.
+PLACES_DIVERSITE = 0
+FENETRE_DIVERSITE = 30
 
 # Socle de hiérarchie des normes : ses ids sont dans la fiche du secteur (`secteurs/<nom>/secteur.yaml`).
 # Ajouté après les NB_PASSAGES passages, note_type « socle » (hors seuils de refus), selon REGLE_SOCLE :

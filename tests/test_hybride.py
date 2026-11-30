@@ -3,13 +3,14 @@ from datetime import date
 import numpy as np
 import pytest
 
+from assistant_rh.config import NB_PASSAGES
 from assistant_rh.modeles import Passage
 from assistant_rh.recherche import reclassement as mod
 from assistant_rh.recherche.hybride import Recherche
 from assistant_rh.recherche.motscles import IndexMotsCles
 from assistant_rh.recherche.reclassement import ReclasseurVoyage
 from assistant_rh.recherche.vecteurs import IndexVecteurs, texte_a_vectoriser
-from tests.faux import FauxReclasseur, FauxVectoriseur, _gros_corpus
+from tests.faux import FauxReclasseur, FauxVectoriseur, _gros_corpus, corpus_niveaux
 from tests.test_motscles import PASSAGES_TEST
 
 
@@ -25,7 +26,7 @@ RECHERCHE = _recherche(PASSAGES_TEST, FAUX_RECLASSEUR)
 
 def test_mode_hybride_reclasse_renvoie_8_notes_du_reclasseur():
     r = _recherche(_gros_corpus(), FauxReclasseur()).rechercher("mariage", "hybride_reclasse")
-    assert len(r) == 8 and all(p.note_type == "reclasseur" for p in r)
+    assert len(r) == NB_PASSAGES and all(p.note_type == "reclasseur" for p in r)
 
 
 def test_source_hybride_prend_30_candidats_par_recherche():
@@ -33,7 +34,7 @@ def test_source_hybride_prend_30_candidats_par_recherche():
     _recherche_reglee(_gros_corpus(), faux, nb_candidats_reclasseur=60,
                       source_candidats="hybride").rechercher("mariage congé règle", "hybride_reclasse")
     assert 30 <= faux.nb_textes_recus <= 60
-    assert faux.top_k_recu == 8
+    assert faux.top_k_recu == NB_PASSAGES
 
 
 def test_candidats_sans_doublon_et_texte_complet():
@@ -158,22 +159,22 @@ def test_candidats_venus_du_sens_seul():
 
 def test_socle_ajoute_apres_les_8_si_niveaux_melanges():
     r = _recherche_reglee(corpus_niveaux("convention"), socle="mixte").rechercher("mariage", "hybride_reclasse")
-    assert len(r) == 8 + len(SOCLE_TEST)
-    assert [p.note_type for p in r[:8]] == ["reclasseur"] * 8
-    assert [p.passage.id for p in r[8:]] == SOCLE_TEST
-    assert all(p.note_type == "socle" and p.note == 0.0 for p in r[8:])
+    assert len(r) == NB_PASSAGES + len(SOCLE_TEST)
+    assert [p.note_type for p in r[:NB_PASSAGES]] == ["reclasseur"] * NB_PASSAGES
+    assert [p.passage.id for p in r[NB_PASSAGES:]] == SOCLE_TEST
+    assert all(p.note_type == "socle" and p.note == 0.0 for p in r[NB_PASSAGES:])
 
 
 def test_pas_de_socle_si_un_seul_niveau():
     r = _recherche_reglee(corpus_niveaux("loi"), socle="mixte").rechercher("mariage", "hybride_reclasse")
-    assert len(r) == 8 and all(p.note_type == "reclasseur" for p in r)
+    assert len(r) == NB_PASSAGES and all(p.note_type == "reclasseur" for p in r)
 
 
 def test_socle_toujours_et_jamais():
     toujours = _recherche_reglee(corpus_niveaux("loi"), socle="toujours").rechercher("mariage", "hybride_reclasse")
-    assert [p.passage.id for p in toujours[8:]] == SOCLE_TEST
+    assert [p.passage.id for p in toujours[NB_PASSAGES:]] == SOCLE_TEST
     jamais = _recherche_reglee(corpus_niveaux("convention"), socle="jamais").rechercher("mariage", "hybride_reclasse")
-    assert len(jamais) == 8
+    assert len(jamais) == NB_PASSAGES
 
 
 def test_socle_sans_doublon_si_deja_retenu():
@@ -187,7 +188,7 @@ def test_socle_sans_doublon_si_deja_retenu():
 
 def test_socle_ignore_les_articles_absents_du_corpus():
     r = _recherche_reglee(_gros_corpus(), socle="toujours").rechercher("mariage", "hybride_reclasse")
-    assert len(r) == 8
+    assert len(r) == NB_PASSAGES
 
 
 def test_reglages_par_defaut_dans_config():
@@ -276,3 +277,29 @@ def test_reformulation_sans_reformulateur_refusee():
     with pytest.raises(ValueError, match="reformulateur"):
         Recherche(PASSAGES_TEST, IndexMotsCles.construire(PASSAGES_TEST), IndexVecteurs.construire(PASSAGES_TEST, fv),
                   fv, FauxReclasseur(), reformulation="motscles")
+
+
+def test_diversifier_reserve_une_place_au_meilleur_niveau_absent():
+    from assistant_rh.recherche.hybride import diversifier
+    classes = [(0, .9), (1, .8), (2, .7), (3, .6), (4, .5)]
+    niveaux = ["loi", "loi", "loi", "convention", "accord"]
+    assert diversifier(classes, niveaux, 3, 0, 30) == classes[:3]  # désactivé : les k premiers
+    assert diversifier(classes, niveaux, 3, 1, 30) == [(0, .9), (1, .8), (3, .6)]
+    assert diversifier(classes, niveaux, 3, 2, 30) == [(0, .9), (3, .6), (4, .5)]
+    assert diversifier(classes, niveaux, 3, 1, 3) == classes[:3]  # hors fenêtre : rien n'est ajouté
+
+
+def test_diversifier_ne_retire_pas_le_seul_passage_d_un_niveau():
+    from assistant_rh.recherche.hybride import diversifier
+    classes = [(0, .9), (1, .8), (2, .7)]
+    assert diversifier(classes, ["loi", "convention", "accord"], 2, 1, 30) == [(0, .9), (1, .8)]
+
+
+def test_recherche_avec_diversite_demande_le_classement_complet():
+    faux = FauxReclasseur()
+    corpus = corpus_niveaux()
+    fv = FauxVectoriseur()
+    r = Recherche(corpus, IndexMotsCles.construire(corpus), IndexVecteurs.construire(corpus, fv), fv, faux,
+                  places_diversite=1).rechercher("mariage", "hybride_reclasse", k=8)
+    assert faux.top_k_recu == faux.nb_textes_recus
+    assert len([p for p in r if p.note_type == "reclasseur"]) == 8

@@ -3,6 +3,7 @@ import httpx
 import pytest
 import voyageai.error
 
+from assistant_rh.config import NB_PASSAGES
 from assistant_rh import pipeline
 from assistant_rh.pipeline import Assistant, ServiceIndisponible
 from assistant_rh.recherche.hybride import Recherche
@@ -46,13 +47,13 @@ def test_refus_avant_appel_ne_paie_pas_claude():
     a, client, _ = _assistant(seuils={"reclasseur": 99.0})
     r = a.repondre("TVA ?")
     assert r.refus and client.nb_appels == 0 and r.texte == MESSAGE_REFUS
-    assert r.citations == [] and len(r.passages) == 8 and r.cout_usd == 0
+    assert r.citations == [] and len(r.passages) == NB_PASSAGES and r.cout_usd == 0
 
 
 def test_refus_apres_appel_garde_passages_et_cout():
     a, client, _ = _assistant(reponse=fausse_reponse([("Je ne sais pas.", [])]))
     r = a.repondre("mariage ?")
-    assert r.refus and r.texte == MESSAGE_REFUS and r.citations == [] and len(r.passages) == 8 and r.cout_usd > 0
+    assert r.refus and r.texte == MESSAGE_REFUS and r.citations == [] and len(r.passages) == NB_PASSAGES and r.cout_usd > 0
 
 
 def _requete():
@@ -119,7 +120,7 @@ def test_reponse_complete_porte_cout_duree_modele_et_passages():
     a, _, _ = _assistant()
     r = a.repondre("mariage ?")
     assert not r.refus and len(r.citations) == 1
-    assert r.cout_usd > 0 and r.duree_s >= 0 and r.modele == "claude-opus-5-5" and len(r.passages) == 8
+    assert r.cout_usd > 0 and r.duree_s >= 0 and r.modele == "claude-opus-5-5" and len(r.passages) == NB_PASSAGES
 
 
 def test_charger_assistant_sans_index_leve_une_erreur_claire(tmp_path):
