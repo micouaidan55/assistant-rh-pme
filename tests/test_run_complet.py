@@ -79,3 +79,19 @@ def test_budget_arrondi_a_6_decimales(tmp_path, monkeypatch):
     b.ajouter("autre", 0.0000001234)
     etat = json.loads((tmp_path / "budget_v2.json").read_text(encoding="utf-8"))
     assert etat["depense_usd"] == 0.3 and etat["postes"] == {"essai": 0.3, "autre": 0.0}
+
+
+def test_recherche_enregistree_sert_aussi_le_detail_et_garde_les_passages():
+    # L'assistant appelle `rechercher_detaille` (trace « Sous le capot ») : l'enveloppe de l'évaluation doit la
+    # fournir et garder les passages de la dernière question.
+    class Fausse:
+        def rechercher_detaille(self, question, mode, k=12):
+            return [_pn()], "détail"
+
+        def rechercher(self, question, mode, k=12):
+            return self.rechercher_detaille(question, mode, k)[0]
+
+    r = run_complet.RechercheEnregistree(Fausse())
+    notes, detail = r.rechercher_detaille("q", "hybride_reclasse")
+    assert detail == "détail" and r.dernieres == notes == [_pn()]
+    assert r.rechercher("q", "hybride_reclasse") == [_pn()]

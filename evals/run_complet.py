@@ -138,11 +138,16 @@ class RechercheEnregistree:
         self.dernieres: list[PassageNote] = []
 
     def rechercher(self, question, mode, k=None):
+        return self.rechercher_detaille(question, mode, k)[0]
+
+    def rechercher_detaille(self, question, mode, k=None):
+        """Celle qu'appelle l'assistant (trace « Sous le capot ») ; réessaie si Voyage limite le débit."""
         for essai in range(6):
             try:
-                self.dernieres = (self._recherche.rechercher(question, mode) if k is None
-                                  else self._recherche.rechercher(question, mode, k=k))
-                return self.dernieres
+                notes, detail = (self._recherche.rechercher_detaille(question, mode) if k is None
+                                 else self._recherche.rechercher_detaille(question, mode, k=k))
+                self.dernieres = notes
+                return notes, detail
             except voyageai.error.RateLimitError:
                 if essai == 5:
                     raise

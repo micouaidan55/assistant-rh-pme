@@ -35,10 +35,20 @@ def test_charge_le_dentaire():
     assert s.passages_jsonl.exists()
 
 
-def test_consigne_identique_a_la_v1():
-    # Texte de CONSIGNE lu dans `git show c47f60b:src/assistant_rh/reponse/consigne.py` : même consigne,
-    # donc mêmes clés de cache pour les réponses déjà payées.
-    assert charger_secteur("cabinet_dentaire").consigne == (FIX / "consigne_v1.txt").read_text(encoding="utf-8")
+REGLE_CITER_CONCLUSIONS = ("7. Chaque phrase qui donne une durée, un délai, un montant ou une conclusion cite le "
+                           "passage qui la justifie, même si elle reprend une phrase précédente.")
+
+
+def test_consigne_dentaire_est_la_v1_plus_la_regle_7():
+    # Texte de CONSIGNE lu dans `git show c47f60b:src/assistant_rh/reponse/consigne.py`. Tâche 8 (deux secteurs) :
+    # la seule différence voulue est la règle 7, qui fait citer aussi les conclusions.
+    v1 = (FIX / "consigne_v1.txt").read_text(encoding="utf-8")
+    assert charger_secteur("cabinet_dentaire").consigne == v1 + "\n" + REGLE_CITER_CONCLUSIONS
+
+
+@pytest.mark.parametrize("nom", ["cabinet_dentaire", "boutique_en_ligne"])
+def test_les_deux_consignes_ont_la_meme_regle_7(nom):
+    assert charger_secteur(nom).consigne.endswith("\n" + REGLE_CITER_CONCLUSIONS)
 
 
 def test_message_refus_identique_a_la_v1():

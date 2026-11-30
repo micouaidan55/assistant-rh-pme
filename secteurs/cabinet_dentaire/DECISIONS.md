@@ -214,3 +214,37 @@ parce qu'il rend reproductible le tableau d'essais ci-dessus (chaque ligne se re
 servira à la page des briques. Coût de la tâche : ≈ 0,42 $ de reclasseur Voyage (8,4 M jetons), ≈ 0,02 $ de vecteurs (4 index
 d'essai), 0,0105 $ de Haiku (compté dans `evals/resultats/budget_v2.json`, poste `reformulation_recherche`). Essais (d) et (e) : 0 $
 (notes du reclasseur toutes en cache).
+
+## 30/11/2026 — Tâche 8 (deux secteurs) : la consigne fait citer aussi les conclusions
+
+Règle 7 ajoutée, mot pour mot la même dans les deux consignes (`secteurs/*/consigne.md`) : « Chaque phrase qui donne
+une durée, un délai, un montant ou une conclusion cite le passage qui la justifie, même si elle reprend une phrase
+précédente. » La consigne du dentaire n'est donc plus identique à la v1 : le test vérifie maintenant qu'elle vaut
+exactement la v1 plus cette règle (`tests/test_secteur.py`).
+
+Passage dev du dentaire (53 questions, Sonnet 5.5 `low`, juge Opus 5.5 `low`, seuil 0,5636),
+`resultats/complet_sonnet_low_dev_2026-11-30.json`, comparé aux questions dev du passage v1 du 26/11 :
+
+| Mesure | Objectif | v1 (26/11, 8 passages) | 30/11 (12 passages + règle 7) |
+|---|---|---|---|
+| Bon article retrouvé | ≥ 90 % | 80 % ✗ | 83 % ✗ |
+| Réponse correcte | ≥ 85 % | 90 % | 83 % ✗ |
+| Citations fidèles | ≥ 95 % | 96 % | 94 % ✗ |
+| Affirmations sans source | 0 | 54 ✗ | 36 ✗ |
+| Refus corrects | ≥ 90 % | 100 % | 100 % |
+| Refus à tort | ≤ 5 % | 2 % | 10 % ✗ |
+| Conflits bien tranchés | ≥ 80 % | 80 % | 60 % ✗ |
+| Coût moyen par question | ≤ 0,03 $ | 0,0178 $ | 0,0221 $ |
+| Temps moyen | ≤ 10 s | 3,8 s | 4,1 s |
+
+**Attention : la comparaison mêle deux changements** (12 passages au lieu de 8 depuis la tâche 7, et la règle 7) ;
+on ne peut pas attribuer à la seule règle 7 ni la baisse des phrases sans source (54 → 36), ni les reculs. Les
+questions qui changent : s03 devient fausse ; c02 et c10 deviennent « ne tranche pas » ; c13 et p08 deviennent des
+refus du modèle ([REFUS]) ; p09 devient juste. Le recul des conflits (80 → 60 %) et des refus à tort (2 → 10 %)
+peut venir d'une prudence accrue (citer chaque conclusion) ou des 4 passages en plus : à départager par un passage
+dev à 12 passages sans la règle 7 (≈ 1,8 $), non fait ici.
+
+Coût : 1,82 $ (assistant 0,95 $, juge 0,87 $) ; `budget_v2.json` 0,37 $ → 2,19 $.
+
+Au passage, `evals/run_complet.py` ne tournait plus depuis l'ajout de la trace « Sous le capot » : l'enveloppe
+`RechercheEnregistree` n'avait pas `rechercher_detaille`, que l'assistant appelle. Corrigé, avec un test.
