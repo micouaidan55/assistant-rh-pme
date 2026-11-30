@@ -212,3 +212,12 @@ def test_calibrer_seuil_sans_gain_renvoie_zero():
     lignes = [(_qe("h1", "hors_corpus", (), doit_refuser=True), _rep(refus=True), _jug(False), {"reclasseur": 0.9}),
               (_qe("s1"), _rep(), _jug(), {"reclasseur": 0.5})]
     assert calibrer_seuil(lignes, "reclasseur") == 0.0
+
+
+def test_calibrer_seuil_ne_compte_pas_les_refus_a_tort_du_modele_seul():
+    # 10 couvertes dont 1 abstention du modèle (10 % > 5 % sans seuil) ; un hors corpus que seul le seuil attrape :
+    # le seuil n'ajoute aucun refus à tort, il est choisi
+    lignes = [(_qe("h1", "hors_corpus", (), doit_refuser=True), _rep(), _jug(False), {"reclasseur": 0.3})]
+    lignes += [(_qe(f"s{i}"), _rep(refus=(i == 0)), _jug(False) if i == 0 else _jug(), {"reclasseur": 0.9})
+               for i in range(10)]
+    assert 0.3 < calibrer_seuil(lignes, "reclasseur") <= 0.9

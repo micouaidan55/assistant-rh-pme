@@ -95,3 +95,12 @@ def test_recherche_enregistree_sert_aussi_le_detail_et_garde_les_passages():
     notes, detail = r.rechercher_detaille("q", "hybride_reclasse")
     assert detail == "détail" and r.dernieres == notes == [_pn()]
     assert r.rechercher("q", "hybride_reclasse") == [_pn()]
+
+
+def test_dernier_lit_un_essai_nomme(tmp_path):
+    class _S:
+        resultats_dir = tmp_path
+    for nom in ("complet_sonnet_low_dev_2026-11-29.json", "complet_sonnet_low_dev_sans_seuil_2026-11-30.json"):
+        (tmp_path / nom).write_text("{}", encoding="utf-8")
+    assert run_complet._dernier(_S, "sonnet_low", "dev").name == "complet_sonnet_low_dev_2026-11-29.json"
+    assert run_complet._dernier(_S, "sonnet_low", "dev", "sans_seuil").name.startswith("complet_sonnet_low_dev_sans_seuil")

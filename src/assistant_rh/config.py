@@ -1,5 +1,16 @@
 """Toutes les constantes du projet."""
 
+# ============================================================================================================
+# MOTEUR FIGÉ LE 30/11/2026 (tâche 9 de la version 2). Réglages retenus aux tâches 7 et 8
+# (secteurs/*/DECISIONS.md) ; plus aucun changement de recherche, de consigne commune ni de détecteur après ce point :
+#   - Sonnet 5.5, effort `low` (MODELE_RETENU, EFFORT_RETENU) ;
+#   - NB_PASSAGES = 12 ; union 100 + 10 ; socle « mixte » ;
+#   - CONTEXTE_PASSAGES = 0, REFORMULATION = "aucune", PLACES_DIVERSITE = 0 (options gardées, désactivées,
+#     pour pouvoir refaire les essais) ;
+#   - consignes identiques à la v1 (règle 7 retirée) ; détecteur de phrases sans source identique à la v1 ;
+#   - seuil de refus avant appel : dans la fiche de chaque secteur, recalibré sur dev le 30/11.
+# ============================================================================================================
+
 from pathlib import Path
 
 # Modèles Claude

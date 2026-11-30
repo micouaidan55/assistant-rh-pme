@@ -136,7 +136,8 @@ def calibrer_seuil(lignes_dev, note_type: str) -> float:
     Avec le seuil t, une question est refusée avant l'appel si sa meilleure note est < t (comme
     `refus_avant_appel` avec un seul type de note) ; sinon on garde la réponse obtenue. À gain égal, le seuil
     le plus bas ; le seuil rendu est le milieu entre la note choisie et la note juste en dessous.
-    0.0 = pas de seuil (aucun gain possible sans dépasser 5 %).
+    0.0 = pas de seuil (aucun gain possible sans dépasser la limite : 5 % de refus à tort, ou le taux sans seuil
+    s'il est plus haut).
     """
     lignes = [l for l in lignes_dev if note_type in l[3]]
     notes = sorted({l[3][note_type] for l in lignes})
@@ -148,11 +149,14 @@ def calibrer_seuil(lignes_dev, note_type: str) -> float:
         a_tort = sum(refuse(l) for l in couvertes if not l[0].incertain)
         return corrects, (a_tort / len(couvertes) if couvertes else 0.0)
 
-    base, _ = scores(float("-inf"))
+    base, a_tort_base = scores(float("-inf"))
+    # Limite : 5 %, ou le taux que le modèle atteint déjà seul (ses propres abstentions) s'il est plus haut : le
+    # seuil ne doit pas faire pire que sans seuil, mais il ne peut pas réparer les refus à tort du modèle.
+    limite = max(REFUS_A_TORT_MAX, a_tort_base)
     meilleur, choisi = base, None
     for k, t in enumerate(notes):
         corrects, a_tort = scores(t)
-        if a_tort <= REFUS_A_TORT_MAX and corrects > meilleur:
+        if a_tort <= limite and corrects > meilleur:
             meilleur, choisi = corrects, k
     if choisi is None:
         return 0.0

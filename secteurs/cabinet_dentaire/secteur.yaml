@@ -14,8 +14,8 @@ niveaux:
 # Socle de hiérarchie des normes : branche/entreprise (L2253-1 à 3) et règlement intérieur contraire à un
 # texte supérieur (L1321-3). Ajouté après les passages retenus selon REGLE_SOCLE (config.py).
 socle: ["CT:L2253-1", "CT:L2253-2", "CT:L2253-3", "CT:L1321-3"]
-# Seuil du reclasseur calibré sur dev à la tâche 11 de la version 1 (max de refus corrects, au plus 5 % de
-# refus à tort). Vide = pas de refus avant appel.
+# Seuil du reclasseur calibré sur dev (max de refus corrects sans refus à tort ajouté), recalibré le 30/11/2026
+# avec le moteur figé (Sonnet low, 12 passages) : 0,5636 confirmé. 0 ou vide = pas de refus avant appel.
 seuils:
   reclasseur: 0.5636
 # Les 5 questions d'exemple de la démo, choisies dans questions.yaml ou tout près, une par type demandé :

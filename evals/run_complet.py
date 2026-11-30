@@ -180,7 +180,7 @@ def resoudre_seuil(secteur: Secteur, seuil: float | None) -> float:
 
 
 def passer(secteur: Secteur, config: str, jeu: str, limite: int | None, seuil: float | None,
-           budget_usd: float) -> Path:
+           budget_usd: float, essai: str | None = None) -> Path:
     load_dotenv(RACINE / ".env")
     modele, effort = CONFIGS[config]
     passages, questions = _questions(secteur, jeu)
@@ -265,7 +265,7 @@ def passer(secteur: Secteur, config: str, jeu: str, limite: int | None, seuil: f
         reclasseur.sauver()
 
     secteur.resultats_dir.mkdir(exist_ok=True)
-    nom = f"complet_{config}_{jeu}{'_' + str(limite) if limite else ''}_{date.today().isoformat()}.json"
+    nom = f"complet_{config}_{jeu}{'_' + str(limite) if limite else ''}{'_' + essai if essai else ''}_{date.today().isoformat()}.json"
     sortie = secteur.resultats_dir / nom
     _ecrire(sortie, {"secteur": secteur.nom, "config": config, "modele": modele, "effort": effort, "mode": MODE_RECHERCHE, "jeu": jeu,
                      "seuils": seuils, "juge": MODELE_JUGE, "effort_juge": EFFORT_JUGE,
@@ -284,15 +284,18 @@ def lire_resultats(secteur: Secteur, chemin: Path):
     return donnees, lignes
 
 
-def _dernier(secteur: Secteur, config: str, jeu: str) -> Path:
-    fichiers = sorted(secteur.resultats_dir.glob(f"complet_{config}_{jeu}_2*.json"))
+def _dernier(secteur: Secteur, config: str, jeu: str, essai: str | None = None) -> Path:
+    """Dernier résultat complet ; `essai` nomme un passage particulier (complet_<config>_<jeu>_<essai>_<date>.json)."""
+    motif = f"complet_{config}_{jeu}_{essai}_2*.json" if essai else f"complet_{config}_{jeu}_2*.json"
+    fichiers = sorted(secteur.resultats_dir.glob(motif))
     if not fichiers:
-        raise FileNotFoundError(f"aucun résultat complet_{config}_{jeu}_*.json")
+        raise FileNotFoundError(f"aucun résultat {motif}")
     return fichiers[-1]
 
 
-def calibrer(secteur: Secteur, config: str) -> None:
-    _, lignes = lire_resultats(secteur, _dernier(secteur, config, "dev"))
+def calibrer(secteur: Secteur, config: str, essai: str | None = None) -> None:
+    """Le passage lu doit avoir été fait avec `--seuil 0` : un refus avant appel y masquerait la réponse du modèle."""
+    _, lignes = lire_resultats(secteur, _dernier(secteur, config, "dev", essai))
     lignes = [l for l in lignes if l[0].jeu == "dev"]
     seuil = calibrer_seuil(lignes, NOTE_TYPE)
     print(f"seuil {NOTE_TYPE} calibré sur dev ({len(lignes)} questions) : {seuil:.4f}")
@@ -390,8 +393,10 @@ def main() -> None:
     p.add_argument("--seuil", type=float, default=None,
                    help="seuil de refus avant appel ; par défaut celui de la fiche du secteur (0 = aucun)")
     p.add_argument("--budget", type=float, default=BUDGET_USD)
+    p.add_argument("--essai", help="nom ajouté au fichier de résultats (ex. sans_seuil)")
     c = sous.add_parser("calibrer", parents=[commun])
     c.add_argument("--config", choices=CONFIGS, default="opus_low")
+    c.add_argument("--essai", help="lire complet_<config>_dev_<essai>_<date>.json")
     r = sous.add_parser("rapport", parents=[commun])
     r.add_argument("--configs", nargs="+", default=["opus_low", "sonnet_low", "haiku"])
     rl = sous.add_parser("relecture", parents=[commun])
@@ -399,9 +404,9 @@ def main() -> None:
     args = ap.parse_args()
     secteur = charger_secteur(args.secteur)
     if args.action == "passer":
-        passer(secteur, args.config, args.jeu, args.limite, args.seuil, args.budget)
+        passer(secteur, args.config, args.jeu, args.limite, args.seuil, args.budget, args.essai)
     elif args.action == "calibrer":
-        calibrer(secteur, args.config)
+        calibrer(secteur, args.config, args.essai)
     elif args.action == "rapport":
         rapport(secteur, args.configs)
     else:
