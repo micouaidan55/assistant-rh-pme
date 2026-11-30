@@ -29,10 +29,21 @@ def refus_avant_appel(passages: list[PassageNote], seuils: dict[str, float]) -> 
 _MOTS = [re.compile(rf"(?<!\w){re.escape(m)}(?!\w)") for m in MOTS_FACTUELS + ("article", "articles")]
 
 
-# Réserve sur les documents : la phrase parle des passages fournis et contient une négation
-# (« les passages ne permettent pas de… », « l'article 8.1 ne figure pas dans les passages »).
-_PASSAGES = re.compile(r"(?<!\w)passages?(?!\w)")
-_NEGATION = re.compile(r"(?<!\w)(?:ne|n['’])(?!\w).*(?<!\w)(?:pas|rien|aucun|aucune|ni)(?!\w)")
+# Réserve sur les documents (liste blanche) : la phrase parle des passages, textes ou documents, et CHAQUE négation
+# verbale porte sur un verbe qui décrit ce que contiennent les documents (« les passages ne permettent pas de… »,
+# « l'article 8.1 ne figure pas dans les passages », « je ne peux pas dire si… »). Toute autre négation
+# (« le délai ne court pas », « la clause n'est pas valable », « il n'y a pas de conflit ») est une règle.
+_DOCUMENTS = re.compile(r"(?<!\w)(?:passages?|textes?|documents?)(?!\w)")
+_NE = re.compile(r"(?<!\w)(?:ne(?!\w)|n['’])\s*")
+# Pronoms qui peuvent suivre « ne » avant le verbe : « ne me permettent pas », « n'en précisent pas », « ne le dit pas ».
+_PRONOMS = re.compile(r"(?:(?:me|te|le|la|les|lui|leur|nous|vous|en|y|se)\s+|[mtlsj]['’])*")
+_VERBES_DOCUMENTS = re.compile(
+    r"(?:permet\w*|permis|contien\w*|conten\w*|précis\w*|figur\w*|mentionn\w*|fix\w*|dis|dit|dire|disent|"
+    r"indiqu\w*|fourni\w*|prévoi\w*|prévoy\w*|prévu\w*|cit\w*|chiffr\w*|tranch\w*)$")
+# « je ne peux (donc) pas dire / trancher / chiffrer… » : l'assistant s'abstient, si l'infinitif est de la liste.
+_POUVOIR = re.compile(r"peux|pouvons|puis$")
+_APRES_POUVOIR = re.compile(r"\s+(?:donc\s+|pas\s+|plus\s+|vraiment\s+)*([a-zàâçéèêëîïôûùüÿœ]+)")
+_MOT = re.compile(r"[a-zàâçéèêëîïôûùüÿœ]+")
 # Références d'articles retirées avant de chercher un chiffre : « L1237-13 », « D3141-32 », « article 8.1 »,
 # « art. 6.2.1 », « 6.1#1 ». Un chiffre restant (heures, jours, montant, taux…) garde la phrase factuelle.
 _REFERENCES = re.compile(r"(?<!\w)[lrd]\.?\s?\d+(?:-\d+)*(?!\w)"
@@ -41,18 +52,41 @@ _REFERENCES = re.compile(r"(?<!\w)[lrd]\.?\s?\d+(?:-\d+)*(?!\w)"
 _VALEURS = re.compile(r"(?<!\w)(?:deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|quinze|vingt|trente|"
                       r"quarante|cinquante|soixante|cent|mille|moitié|demi|demie|double|triple|euros?|smic)(?!\w)"
                       r"|[€%]|pour cent")
-# Conclusion juridique : ce qui s'applique, l'emporte, est dû, permis ou interdit, un droit. « peux » n'y est pas :
-# « je ne peux pas dire » est l'assistant qui s'abstient, pas une règle.
-_CONCLUSION = re.compile(r"(?<!\w)(?:s['’]appliqu\w*|appliqu\w*|l['’]emporte\w*|prévau\w*|"
+# Conclusion juridique : ce qui s'applique, l'emporte, s'impose, court, est dû, permis, interdit, nul, valable…
+# « peux » n'y est pas : « je ne peux pas dire » est l'assistant qui s'abstient, pas une règle.
+_CONCLUSION = re.compile(r"(?<!\w)(?:s['’]appliqu\w*|appliqu\w*|applicables?|inapplicables?|l['’]emporte\w*|"
+                         r"prévau\w*|s['’]impos\w*|impos\w*|cour[ts]|courent|produi\w*|licites?|illicites?|"
+                         r"nul|nulle|nuls|nulles|dérog\w*|valables?|"
                          r"droits?|doi[st]|doivent|devez|dû|due|dus|dues|"
                          r"peut|peuvent|pouvez|interdi\w*|autoris\w*|oblig\w*)(?!\w)")
 
 
+def _negations_sur_les_documents(bas: str) -> bool:
+    """Vrai s'il y a au moins une négation verbale et que toutes portent sur un verbe de `_VERBES_DOCUMENTS`."""
+    negations = list(_NE.finditer(bas))
+    if not negations:
+        return False
+    for m in negations:
+        pos = _PRONOMS.match(bas, m.end()).end()
+        verbe = _MOT.match(bas, pos)
+        if not verbe:
+            return False
+        if _POUVOIR.fullmatch(verbe.group()):
+            infinitif = _APRES_POUVOIR.match(bas, verbe.end())
+            if not (infinitif and _VERBES_DOCUMENTS.match(infinitif.group(1))):
+                return False
+        elif not _VERBES_DOCUMENTS.match(verbe.group()):
+            return False
+    return True
+
+
 def est_reserve(phrase: str) -> bool:
-    """Réserve sur les passages fournis, sans chiffre (hors numéros d'articles), sans valeur ni conclusion
-    juridique : elle dit ce que les documents ne contiennent pas, elle n'affirme aucune règle."""
+    """Réserve sur ce que disent les documents : elle parle des passages (textes, documents), toutes ses négations
+    portent sur un verbe de contenu (permettre, contenir, préciser, figurer, mentionner, fixer, dire, indiquer,
+    fournir, prévoir, citer, chiffrer, trancher), et elle ne contient ni chiffre (hors numéros d'articles), ni
+    valeur, ni mot de conclusion juridique. Elle dit ce que les documents ne contiennent pas, sans affirmer de règle."""
     bas = phrase.lower()
-    if not (_PASSAGES.search(bas) and _NEGATION.search(bas)):
+    if not (_DOCUMENTS.search(bas) and _negations_sur_les_documents(bas)):
         return False
     sans_references = _REFERENCES.sub(" ", bas)
     return not (any(ch.isdigit() for ch in sans_references) or _VALEURS.search(sans_references)

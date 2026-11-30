@@ -215,11 +215,11 @@ servira à la page des briques. Coût de la tâche : ≈ 0,42 $ de reclasseur Vo
 d'essai), 0,0105 $ de Haiku (compté dans `evals/resultats/budget_v2.json`, poste `reformulation_recherche`). Essais (d) et (e) : 0 $
 (notes du reclasseur toutes en cache).
 
-## 30/11/2026 — Tâche 8 (deux secteurs) : la consigne fait citer aussi les conclusions
+## 30/11/2026 — Tâche 8 (deux secteurs) : la consigne fait citer aussi les conclusions (annulé plus bas : règle 7 retirée)
 
 Règle 7 ajoutée, mot pour mot la même dans les deux consignes (`secteurs/*/consigne.md`) : « Chaque phrase qui donne
 une durée, un délai, un montant ou une conclusion cite le passage qui la justifie, même si elle reprend une phrase
-précédente. » La consigne du dentaire n'est donc plus identique à la v1 : le test vérifie maintenant qu'elle vaut
+précédente. » (Annulé plus bas : règle 7 retirée.) La consigne du dentaire n'était donc plus identique à la v1 : le test vérifie maintenant qu'elle vaut
 exactement la v1 plus cette règle (`tests/test_secteur.py`).
 
 Passage dev du dentaire (53 questions, Sonnet 5.5 `low`, juge Opus 5.5 `low`, seuil 0,5636),
@@ -249,7 +249,7 @@ Coût : 1,82 $ (assistant 0,95 $, juge 0,87 $) ; `budget_v2.json` 0,37 $ → 2,1
 Au passage, `evals/run_complet.py` ne tournait plus depuis l'ajout de la trace « Sous le capot » : l'enveloppe
 `RechercheEnregistree` n'avait pas `rechercher_detaille`, que l'assistant appelle. Corrigé, avec un test.
 
-### Détecteur affiné (à valider par Michael)
+### Détecteur affiné (à valider par Michael ; remplacé plus bas par la liste blanche, chiffres à jour plus bas)
 
 `est_factuelle` ne signale plus les **réserves sur les documents** (« les passages ne permettent pas de… ») qui ne
 contiennent ni chiffre (hors numéros d'articles), ni nombre en lettres, ni montant ou taux, ni conclusion juridique
@@ -292,3 +292,27 @@ Sonnet 5.5 `low`) :
 signalées restent surtout des conclusions appliquées au cas et des calculs, tirés d'une phrase citée juste avant.
 
 Coût de la tâche 8 : 3,65 $ (deux passages dev) ; `evals/resultats/budget_v2.json` à 4,02 $.
+
+### Correctif de relecture : le détecteur passe à une liste blanche (30/11/2026)
+
+La relecture a trouvé une vraie règle que la première version de `est_reserve` ne signalait plus : « Les passages ne
+mentionnent pas d'exception : le délai ne court pas pendant la maladie. » (« ne court pas » n'était pas dans la
+liste des mots de conclusion). Une liste noire de mots ne suffit pas. Nouvelle règle (`controle.py`) : une phrase
+n'est une réserve que si elle parle des passages, textes ou documents et que **chacune** de ses négations porte sur
+un verbe qui décrit le contenu des documents (permettre, contenir, préciser, figurer, mentionner, fixer, dire,
+indiquer, fournir, prévoir, citer, chiffrer, trancher ; « je ne peux pas dire / trancher… » compte si l'infinitif est
+de la liste) ; toujours sans chiffre hors numéros d'articles, sans valeur, et sans mot de conclusion (liste
+complétée : s'impose, court, produit, licite, nul, dérogation, valable, applicable).
+
+Recompte hors ligne (aucun appel), phrases sans source sur dev :
+
+| Passage dev | Ancien détecteur | 1re version | Liste blanche |
+|---|---|---|---|
+| 8 passages, sans règle (v1, 26/11) | 54 | 48 | 51 |
+| 12 passages, sans règle (configuration retenue) | 55 | 55 | **55** |
+| 12 passages + règle 7 (abandonné) | 36 | 32 | 33 |
+
+Des 4 phrases validées par Michael, **s36 redevient signalée** (« je ne peux donc pas vérifier », « n'est pas non
+plus citée » ne portent pas sur un verbe de la liste) : la règle la plus sûre l'emporte. s06, s17 et c10 restent non
+signalées. Sur la v1, s02, s36 et p10 (« ne prévoient aucune dérogation ») redeviennent signalées. L'objectif
+« 0 affirmation sans source » reste manqué : 55 sur dev dans la configuration retenue.

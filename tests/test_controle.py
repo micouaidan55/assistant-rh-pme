@@ -1,7 +1,7 @@
 from anthropic.types import Usage
 
 from assistant_rh.modeles import Citation
-from assistant_rh.reponse.controle import controle_apres_appel, est_factuelle, refus_avant_appel
+from assistant_rh.reponse.controle import controle_apres_appel, est_factuelle, est_reserve, refus_avant_appel
 from assistant_rh.reponse.generation import ResultatGeneration
 from assistant_rh.secteur import charger_secteur
 from tests.test_generation import PN
@@ -55,7 +55,8 @@ def test_reserve_non_factuelle():
                              "a le même objet que la vôtre, ni si votre accord offre des garanties au moins "
                              "équivalentes.")
     assert not est_factuelle("Les passages fournis du Code du travail ne fixent pas de durée maximale de mise à pied "
-                             "disciplinaire, et je ne peux donc pas vérifier cette limite.")
+                             "disciplinaire.")
+    assert not est_factuelle("Les passages ne me permettent pas de dire si le délai a été respecté.")
     assert not est_factuelle("L'article L2232-22-1 ne figure pas dans les passages.")
 
 
@@ -73,6 +74,38 @@ def test_conclusion_chiffree_reste_factuelle():
     assert est_factuelle("Les passages ne mentionnent pas de majoration au-delà de 25 %.")
     # Pas de mot « passage » : c'est un raisonnement juridique, pas une réserve sur les documents.
     assert est_factuelle("La prime d'ancienneté ne figure pas parmi les matières de l'article L2253-1.")
+
+
+def test_regle_dans_une_reserve_reste_factuelle():
+    # Relecture du 30/11 : une négation qui ne porte pas sur ce que disent les documents est une règle.
+    assert est_factuelle("Les passages ne mentionnent pas d'exception : le délai ne court pas pendant la maladie.")
+    # Pas factuelle pour l'ancien détecteur (ni chiffre ni mot factuel), mais ce n'est pas une réserve.
+    assert not est_reserve("Les passages ne prévoient aucune dérogation, donc la règle ne s'impose pas.")
+    assert not est_reserve("Les passages ne contiennent pas d'accord, et la clause n'est pas valable.")
+    assert not est_reserve("Les deux textes donnent le même délai, donc il n'y a pas de conflit à trancher.")
+
+
+# Les 4 phrases validées par Michael le 30/11 (`secteurs/cabinet_dentaire/phrases_plus_signalees.md`).
+VALIDEES_S06 = ("Les passages fournis ne permettent pas de chiffrer le montant exact sans les données de salaire de "
+                "l'intéressé.")
+VALIDEE_S17 = ("L'accord d'entreprise des Tilleuls, dans les passages fournis, ne fixe pas de durée maximale "
+               "hebdomadaire.")
+VALIDEE_S36 = ("Les passages fournis du Code du travail ne fixent pas de durée maximale de mise à pied disciplinaire, "
+               "et je ne peux donc pas vérifier cette limite par rapport à un texte supérieur ni à la convention "
+               "collective, qui n'est pas non plus citée.")
+VALIDEE_C10 = ("L'article 8.1 ne figure pas dans les passages, donc je ne peux pas dire si cette prime a le même objet "
+               "que la vôtre, ni si votre accord offre des garanties au moins équivalentes.")
+
+
+def test_reserves_validees_par_michael_non_signalees():
+    for phrase in (VALIDEES_S06, VALIDEE_S17, VALIDEE_C10):
+        assert not est_factuelle(phrase), phrase
+
+
+def test_s36_redevient_signalee_avec_la_liste_blanche():
+    # « je ne peux pas vérifier » et « n'est pas citée » ne portent pas sur un verbe de la liste blanche : la règle
+    # sûre l'emporte sur la validation de Michael (noté dans phrases_plus_signalees.md).
+    assert est_factuelle(VALIDEE_S36)
 
 
 def test_seuil_avant_appel_selon_type_de_note():

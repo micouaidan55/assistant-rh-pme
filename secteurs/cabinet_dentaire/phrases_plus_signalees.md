@@ -2,6 +2,13 @@
 
 **Validé par Michael le 30/11/2026 : « Oui, les 4 ». Le détecteur affiné est gardé.**
 
+**Correctif de relecture (30/11/2026) : le détecteur passe à une liste blanche** (une réserve n'est reconnue que si
+toutes ses négations portent sur un verbe qui décrit le contenu des documents : permettre, contenir, préciser,
+figurer, mentionner, fixer, dire, indiquer, fournir, prévoir, citer, chiffrer, trancher). Conséquence : **la phrase
+n° 3 (s36) est de nouveau signalée** (« je ne peux donc pas vérifier », « n'est pas non plus citée ») ; la règle la
+plus sûre l'emporte sur la validation. s06, s17 et c10 restent non signalées. Sur la v1 ci-dessous, s02, s36 et p10
+sont de nouveau signalées.
+
 Tâche 8 du plan « deux secteurs », étape 3. **Le changement du détecteur n'est gardé que si tu es d'accord** ; il est
 dans un commit à part (`feat: détecteur de phrases sans source affiné (à valider par Michael)`), facile à annuler
 avec `git revert`.
