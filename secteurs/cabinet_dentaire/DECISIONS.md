@@ -248,3 +248,12 @@ Coût : 1,82 $ (assistant 0,95 $, juge 0,87 $) ; `budget_v2.json` 0,37 $ → 2,1
 
 Au passage, `evals/run_complet.py` ne tournait plus depuis l'ajout de la trace « Sous le capot » : l'enveloppe
 `RechercheEnregistree` n'avait pas `rechercher_detaille`, que l'assistant appelle. Corrigé, avec un test.
+
+### Détecteur affiné (à valider par Michael)
+
+`est_factuelle` ne signale plus les **réserves sur les documents** (« les passages ne permettent pas de… ») qui ne
+contiennent ni chiffre (hors numéros d'articles), ni nombre en lettres, ni montant ou taux, ni conclusion juridique
+(s'applique, l'emporte, droit, doit, dû, peut, interdit…). Il ne fait que retirer des phrases à l'ancien détecteur.
+Recompté sans nouvel appel : dev du 30/11 36 → 32 ; dev v1 du 26/11 54 → 48. Les phrases retirées sont dans
+`phrases_plus_signalees.md`. **Ce commit est à annuler (`git revert`) si Michael juge qu'une de ces phrases est une
+vraie affirmation sans source.**

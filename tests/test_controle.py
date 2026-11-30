@@ -46,6 +46,35 @@ def test_est_factuelle():
     assert not est_factuelle("En cas de doute, demandez à un juriste.")
 
 
+def test_reserve_non_factuelle():
+    # Réserves sur ce que contiennent les passages, sans chiffre, sans montant ni conclusion juridique
+    # (phrases relevées dans le passage dev du 30/11/2026).
+    assert not est_factuelle("Les passages fournis ne permettent pas de chiffrer le montant exact sans les données "
+                             "de salaire de l'intéressé.")
+    assert not est_factuelle("L'article 8.1 ne figure pas dans les passages, donc je ne peux pas dire si cette prime "
+                             "a le même objet que la vôtre, ni si votre accord offre des garanties au moins "
+                             "équivalentes.")
+    assert not est_factuelle("Les passages fournis du Code du travail ne fixent pas de durée maximale de mise à pied "
+                             "disciplinaire, et je ne peux donc pas vérifier cette limite.")
+    assert not est_factuelle("L'article L2232-22-1 ne figure pas dans les passages.")
+
+
+def test_conclusion_chiffree_reste_factuelle():
+    # Un chiffre, une durée, un montant, un délai ou une conclusion juridique : toujours signalée sans citation,
+    # même dans une phrase de réserve.
+    assert est_factuelle("Elle doit donc prévenir 48 heures à l'avance.")
+    assert est_factuelle("Les passages ne me permettent pas de dire si le nombre de jours liés à l'éloignement "
+                         "s'ajoute aussi à ces 4 jours.")
+    assert est_factuelle("Les passages ne précisent pas le seuil de 24 heures comme règle de principe.")
+    assert est_factuelle("Les passages fournis ne contiennent pas de disposition de la convention qui modifie ce "
+                         "délai, donc c'est celui de l'article L1237-13 qui s'applique.")
+    assert est_factuelle("Les passages ne disent rien d'autre, mais le délai est de trois jours.")
+    assert est_factuelle("Les passages ne contiennent pas d'accord, la salariée a donc droit au préavis.")
+    assert est_factuelle("Les passages ne mentionnent pas de majoration au-delà de 25 %.")
+    # Pas de mot « passage » : c'est un raisonnement juridique, pas une réserve sur les documents.
+    assert est_factuelle("La prime d'ancienneté ne figure pas parmi les matières de l'article L2253-1.")
+
+
 def test_seuil_avant_appel_selon_type_de_note():
     assert refus_avant_appel([PN(note=0.2, note_type="reclasseur")], {"reclasseur": 0.3}) is not None
     assert refus_avant_appel([PN(note=0.5, note_type="reclasseur")], {"reclasseur": 0.3}) is None
