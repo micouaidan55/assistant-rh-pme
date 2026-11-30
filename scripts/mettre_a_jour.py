@@ -3,7 +3,7 @@
 Usage : uv run python scripts/mettre_a_jour.py [--secteur cabinet_dentaire] [--a-sec]
 Étapes : télécharger les textes (Légifrance, DILA) et refaire `secteurs/<nom>/passages.jsonl` ; recalculer l'index (BM25 et
 vecteurs, demande VOYAGE_API_KEY) ; relancer la recherche sur le jeu dev ; relancer la réponse complète sur les
-80 questions (`--jeu tous`, le fichier que lit l'application) avec le modèle et l'effort retenus dans `config.py`
+questions du secteur (`--jeu tous`, dev et test, le fichier que lit l'application) avec le modèle et l'effort retenus dans `config.py`
 et le seuil de la fiche du secteur (appels Claude payants, plafonnés par le budget d'`evals/run_complet.py`).
 `--a-sec` affiche les commandes dans l'ordre, sans rien télécharger ni appeler.
 """

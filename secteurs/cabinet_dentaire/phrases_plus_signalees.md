@@ -1,8 +1,11 @@
-# Phrases que le nouveau détecteur ne signale plus (à valider par Michael)
+# Phrases que le détecteur affiné ne signalait plus (archive)
 
-**Détecteur affiné retiré le 30/11 : ces phrases sont de nouveau toutes signalées ; la validation de Michael est sans objet.**
+**Archivé : détecteur affiné retiré le 30/11/2026, ces phrases sont toutes signalées ; la validation de Michael est sans objet.**
 
-**Validé par Michael le 30/11/2026 : « Oui, les 4 ». Le détecteur affiné est gardé.**
+Ce qui suit est gardé comme archive : la proposition de la tâche 8 du plan « deux secteurs » (étape 3), ses deux
+correctifs de relecture, puis les phrases concernées.
+
+## Correctifs apportés avant le retrait
 
 **Correctif de relecture (30/11/2026) : le détecteur passe à une liste blanche** (une réserve n'est reconnue que si
 toutes ses négations portent sur un verbe qui décrit le contenu des documents : permettre, contenir, préciser,
@@ -14,10 +17,6 @@ sont de nouveau signalées.
 **Correctif 2 (30/11/2026) : une réserve doit être une phrase à proposition unique** (ni virgule, ni « ; », ni
 « : », ni « donc », « mais »…). **Les phrases n° 2 (s17) et n° 4 (c10) sont de nouveau signalées** ; seule la n° 1
 (s06) reste non signalée. Sur la v1 ci-dessous, les 6 phrases sont de nouveau signalées.
-
-Tâche 8 du plan « deux secteurs », étape 3. **Le changement du détecteur n'est gardé que si tu es d'accord** ; il est
-dans un commit à part (`feat: détecteur de phrases sans source affiné (à valider par Michael)`), facile à annuler
-avec `git revert`.
 
 ## Ce qui change dans le détecteur
 

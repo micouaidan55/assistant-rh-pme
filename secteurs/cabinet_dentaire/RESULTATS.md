@@ -1,4 +1,6 @@
-# Résultats de bout en bout (tâche 11, 26/11/2026)
+# Résultats du cabinet dentaire
+
+Résultats de bout en bout : la version 2 (30/11/2026) d'abord, puis la version 1 (tâche 11, 26/11/2026).
 
 ## Version 2 (30/11/2026)
 

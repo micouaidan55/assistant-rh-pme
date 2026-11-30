@@ -115,7 +115,9 @@ uv run python evals/run_complet.py calibrer --secteur boutique_en_ligne --config
 ```
 
 Le passage sans seuil montre ce que le modèle refuse seul ; `calibrer` cherche le seuil le plus bas qui refuse les
-questions hors sujet sans ajouter de refus à tort au-delà de 5 %. Boutique : 1,54 $ (40 questions, assistant et juge). Le modèle
+questions hors sujet sans dépasser, en refus à tort, la plus haute des deux limites : 5 %, ou le taux de refus à
+tort que le modèle atteint déjà seul sans seuil (`evals/metriques.py`) ; le seuil ne fait jamais pire que sans seuil.
+Boutique : 1,54 $ (40 questions, assistant et juge). Le modèle
 refusait déjà seul les 9 questions à refuser : le calcul rendait 0, et le seuil a été fixé à 0,585 comme filet de
 sécurité, sans effet sur dev (aucune question couverte n'a une note plus basse). Sur dev : réponse correcte 100 %,
 refus à tort 0 %, conflits 90 %.

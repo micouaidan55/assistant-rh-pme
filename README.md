@@ -111,7 +111,7 @@ Les questions sont écrites et validées **avant** tout réglage. Tout le régla
 - **Bon article retrouvé : 81 %** (objectif 90 %). Sur 21 questions, 4 n'ont pas tous leurs articles attendus dans les passages ; dans 3 de ces 4 cas, la réponse reste juste. La seule réponse fausse (complément aux indemnités journalières) omet une règle d'ancienneté absente des passages : elle ne l'invente pas, elle la manque.
 - **Affirmations sans source : 28.** Le détecteur du code est volontairement strict : il signale toute phrase avec un chiffre ou un mot factuel sans citation. Relues une à une, ce sont des conclusions tirées d'une phrase citée juste avant (« Il faut lui accorder 4 jours ouvrables »), des réserves (« les passages ne disent rien sur… ») et des calculs sur le cas posé.
 
-Ce qui a changé : **12 passages envoyés à Claude au lieu de 8**, seul réglage de recherche gardé parmi cinq pistes essayées sur dev (contexte des passages, plus de candidats mots-clés, reformulation de la question, diversité par niveau de texte). Il fait entrer l'article manquant d'une question qui était fausse en v1. Le coût passe de 0,018 $ à 0,022 $ par question, toujours sous 0,03 $. Non-régression vérifiée : aucune mesure comptée en questions ne recule.
+Ce qui a changé : **12 passages envoyés à Claude au lieu de 8**, seul réglage de recherche gardé parmi cinq pistes essayées sur dev (contexte des passages, plus de candidats mots-clés, reformulation de la question, diversité par niveau de texte). Il fait entrer l'article manquant d'une question qui était fausse en v1. Le coût passe de 0,018 $ à 0,022 $ par question, toujours sous 0,03 $. Non-régression vérifiée : aucune mesure comptée en questions ne recule (les phrases sans source passent de 27 à 28).
 
 ### Boutique en ligne : 3 objectifs sur 9
 
@@ -171,7 +171,7 @@ Règle fixée d'avance : le moins cher qui tient tous les objectifs, sinon celui
 
 - Une question coûte en moyenne **0,02 $** à Claude (Sonnet), plus une fraction de centime de recherche chez Voyage AI. Les refus décidés avant l'appel ne coûtent rien.
 - Les 5 exemples de chaque secteur sont calculés une fois pour toutes et ne coûtent rien à la démo.
-- **Dépense des mesures** : version 1, **8,03 $** (assistant Opus 3,02 $, Sonnet 1,13 $, Haiku 0,09 $, juge 3,79 $) ; version 2, **12,55 $** (assistant 6,19 $, juge 5,83 $, brouillon des questions de la boutique 0,36 $, exemples 0,17 $, reformulations 0,01 $). Plus quelques dizaines de centimes chez Voyage AI.
+- **Dépense des mesures** : version 1, **8,03 $** (assistant Opus 3,02 $, Sonnet 1,13 $, Haiku 0,09 $, juge 3,79 $) ; version 2, **12,55 $** (assistant 6,19 $, juge 5,83 $, brouillon des questions de la boutique 0,35 $, exemples 0,17 $, reformulations 0,01 $ ; arrondis au centime pour que la somme tombe juste, détail exact dans `evals/resultats/budget_v2.json`). Plus quelques dizaines de centimes chez Voyage AI.
 
 Pour refaire les mesures : `uv run python evals/run_complet.py passer --secteur <secteur> --config sonnet_low --jeu test` (payant ; les caches de `evals/.cache/` évitent de repayer).
 

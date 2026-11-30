@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Racine du projet : `/Users/michaelaidan/Documents/Portfolio Projet/assistant-rh-pme`, nouveau dépôt git, branche `main`. Paquet `src/assistant_rh`.
+- Racine du projet : la racine du dépôt (dossier `assistant-rh-pme`), nouveau dépôt git, branche `main`. Paquet `src/assistant_rh`.
 - Même organisation qu'agent-emails : `src/`, `app/`, `data/`, `evals/`, `tests/`, `pyproject.toml` avec hatchling et `pythonpath = ["."]`.
 - Modèle de réponse de base : `claude-opus-5-5`. Modèles comparés : `claude-sonnet-5-5`, `claude-haiku-5-5`. Juge : `claude-opus-5-5`. Tous dans `src/assistant_rh/config.py`, jamais en dur ailleurs.
 - Les identifiants des modèles Voyage (vecteurs multilingues, reclasseur) sont dans `config.py`. Vérifier les noms actuels sur docs.voyageai.com avant de les figer.
