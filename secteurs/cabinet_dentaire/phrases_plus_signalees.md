@@ -9,6 +9,10 @@ n° 3 (s36) est de nouveau signalée** (« je ne peux donc pas vérifier », « 
 plus sûre l'emporte sur la validation. s06, s17 et c10 restent non signalées. Sur la v1 ci-dessous, s02, s36 et p10
 sont de nouveau signalées.
 
+**Correctif 2 (30/11/2026) : une réserve doit être une phrase à proposition unique** (ni virgule, ni « ; », ni
+« : », ni « donc », « mais »…). **Les phrases n° 2 (s17) et n° 4 (c10) sont de nouveau signalées** ; seule la n° 1
+(s06) reste non signalée. Sur la v1 ci-dessous, les 6 phrases sont de nouveau signalées.
+
 Tâche 8 du plan « deux secteurs », étape 3. **Le changement du détecteur n'est gardé que si tu es d'accord** ; il est
 dans un commit à part (`feat: détecteur de phrases sans source affiné (à valider par Michael)`), facile à annuler
 avec `git revert`.

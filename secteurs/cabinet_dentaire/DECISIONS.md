@@ -293,7 +293,7 @@ signalées restent surtout des conclusions appliquées au cas et des calculs, ti
 
 Coût de la tâche 8 : 3,65 $ (deux passages dev) ; `evals/resultats/budget_v2.json` à 4,02 $.
 
-### Correctif de relecture : le détecteur passe à une liste blanche (30/11/2026)
+### Correctif de relecture : le détecteur passe à une liste blanche (30/11/2026 ; complété plus bas : proposition unique)
 
 La relecture a trouvé une vraie règle que la première version de `est_reserve` ne signalait plus : « Les passages ne
 mentionnent pas d'exception : le délai ne court pas pendant la maladie. » (« ne court pas » n'était pas dans la
@@ -316,3 +316,24 @@ Des 4 phrases validées par Michael, **s36 redevient signalée** (« je ne peux 
 plus citée » ne portent pas sur un verbe de la liste) : la règle la plus sûre l'emporte. s06, s17 et c10 restent non
 signalées. Sur la v1, s02, s36 et p10 (« ne prévoient aucune dérogation ») redeviennent signalées. L'objectif
 « 0 affirmation sans source » reste manqué : 55 sur dev dans la configuration retenue.
+
+### Correctif 2 de relecture : une réserve est une phrase à proposition unique (30/11/2026)
+
+Une règle affirmée dans la même phrase, après la réserve, passait encore (« Les passages ne fixent pas de durée
+maximale, donc elle est illimitée. », « Les passages ne disent pas le délai ; le salarié est libre de partir. »).
+Règle la plus simple et la plus sûre : une phrase qui contient une virgule, « ; », « : » ou un connecteur de
+conséquence ou d'opposition (donc, alors, ainsi, par conséquent, mais, cependant, toutefois, pourtant, néanmoins,
+en revanche) n'est jamais une réserve.
+
+Recompte hors ligne, phrases sans source sur dev :
+
+| Passage dev | Ancien détecteur | Liste blanche | + proposition unique |
+|---|---|---|---|
+| 8 passages, sans règle (v1, 26/11) | 54 | 51 | **54** |
+| 12 passages, sans règle (configuration retenue) | 55 | 55 | **55** |
+| 12 passages + règle 7 (abandonné) | 36 | 33 | **35** |
+
+Des 4 phrases validées par Michael, **seule s06 reste non signalée** ; s17 et c10 (virgules, « donc ») le sont de
+nouveau, comme s36. Le détecteur affiné ne change plus rien sur la v1 ni sur la configuration retenue : il est gardé
+comme garde-fou étroit, sans effet sur le chiffre. **L'objectif « 0 affirmation sans source » reste manqué : 55 sur
+dev.**

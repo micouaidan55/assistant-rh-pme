@@ -51,9 +51,7 @@ def test_reserve_non_factuelle():
     # (phrases relevées dans le passage dev du 30/11/2026).
     assert not est_factuelle("Les passages fournis ne permettent pas de chiffrer le montant exact sans les données "
                              "de salaire de l'intéressé.")
-    assert not est_factuelle("L'article 8.1 ne figure pas dans les passages, donc je ne peux pas dire si cette prime "
-                             "a le même objet que la vôtre, ni si votre accord offre des garanties au moins "
-                             "équivalentes.")
+    assert not est_factuelle("L'article 8.1 ne figure pas dans les passages.")
     assert not est_factuelle("Les passages fournis du Code du travail ne fixent pas de durée maximale de mise à pied "
                              "disciplinaire.")
     assert not est_factuelle("Les passages ne me permettent pas de dire si le délai a été respecté.")
@@ -85,6 +83,17 @@ def test_regle_dans_une_reserve_reste_factuelle():
     assert not est_reserve("Les deux textes donnent le même délai, donc il n'y a pas de conflit à trancher.")
 
 
+def test_une_reserve_est_une_phrase_a_proposition_unique():
+    # Re-relecture du 30/11 : une règle affirmée après la réserve, dans la même phrase, doit rester signalée.
+    for phrase in ("Les passages ne fixent pas de durée maximale, donc elle est illimitée.",
+                   "Les documents ne disent pas que le délai est suspendu, il reprend donc.",
+                   "Les passages ne citent pas la convention, la période d'essai est gratuite sans préavis.",
+                   "Les passages ne disent pas le délai ; le salarié est libre de partir.",
+                   "Les passages ne précisent pas le délai : le salarié est libre de partir.",
+                   "Les passages ne précisent pas le délai mais le salarié est libre de partir."):
+        assert not est_reserve(phrase), phrase
+
+
 # Les 4 phrases validées par Michael le 30/11 (`secteurs/cabinet_dentaire/phrases_plus_signalees.md`).
 VALIDEES_S06 = ("Les passages fournis ne permettent pas de chiffrer le montant exact sans les données de salaire de "
                 "l'intéressé.")
@@ -98,14 +107,15 @@ VALIDEE_C10 = ("L'article 8.1 ne figure pas dans les passages, donc je ne peux p
 
 
 def test_reserves_validees_par_michael_non_signalees():
-    for phrase in (VALIDEES_S06, VALIDEE_S17, VALIDEE_C10):
-        assert not est_factuelle(phrase), phrase
+    assert not est_factuelle(VALIDEES_S06)
 
 
-def test_s36_redevient_signalee_avec_la_liste_blanche():
-    # « je ne peux pas vérifier » et « n'est pas citée » ne portent pas sur un verbe de la liste blanche : la règle
-    # sûre l'emporte sur la validation de Michael (noté dans phrases_plus_signalees.md).
-    assert est_factuelle(VALIDEE_S36)
+def test_reserves_validees_mais_resignalees_par_la_regle_sure():
+    # La règle la plus sûre l'emporte sur la validation de Michael (noté dans phrases_plus_signalees.md) :
+    # s36 sort de la liste blanche (« je ne peux donc pas vérifier », « n'est pas non plus citée ») ;
+    # s17 et c10 ont une virgule (et c10 un « donc ») : ce ne sont plus des phrases à proposition unique.
+    for phrase in (VALIDEE_S36, VALIDEE_S17, VALIDEE_C10):
+        assert est_factuelle(phrase), phrase
 
 
 def test_seuil_avant_appel_selon_type_de_note():

@@ -80,12 +80,23 @@ def _negations_sur_les_documents(bas: str) -> bool:
     return True
 
 
+# Une réserve est une phrase à proposition unique : une virgule, « ; », « : » ou un connecteur de conséquence ou
+# d'opposition peuvent introduire une règle affirmée (« …, donc elle est illimitée »). Règle simple et sûre :
+# toute phrase qui en contient n'est pas une réserve.
+_PLUSIEURS_PROPOSITIONS = re.compile(r"[,;:]|(?<!\w)(?:donc|alors|ainsi|mais|cependant|toutefois|pourtant|"
+                                     r"néanmoins|par conséquent|en revanche)(?!\w)")
+
+
 def est_reserve(phrase: str) -> bool:
     """Réserve sur ce que disent les documents : elle parle des passages (textes, documents), toutes ses négations
     portent sur un verbe de contenu (permettre, contenir, préciser, figurer, mentionner, fixer, dire, indiquer,
     fournir, prévoir, citer, chiffrer, trancher), et elle ne contient ni chiffre (hors numéros d'articles), ni
-    valeur, ni mot de conclusion juridique. Elle dit ce que les documents ne contiennent pas, sans affirmer de règle."""
+    valeur, ni mot de conclusion juridique, et c'est une phrase à proposition unique (ni virgule, ni « ; », ni « : »,
+    ni connecteur comme « donc » ou « mais »). Elle dit ce que les documents ne contiennent pas, sans affirmer de
+    règle."""
     bas = phrase.lower()
+    if _PLUSIEURS_PROPOSITIONS.search(bas):
+        return False
     if not (_DOCUMENTS.search(bas) and _negations_sur_les_documents(bas)):
         return False
     sans_references = _REFERENCES.sub(" ", bas)
