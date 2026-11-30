@@ -5,7 +5,7 @@ Usage (`--secteur` : dossier de `secteurs/`, par défaut le cabinet dentaire) :
                                             [--seuil 0.2]
   uv run python evals/run_complet.py calibrer --config opus_low      (seuil sur dev, d'après le dernier passage)
   uv run python evals/run_complet.py rapport                         (tableaux des configurations passées)
-  uv run python evals/run_complet.py relecture --config opus_low     (10 réponses tirées au hasard pour Michael)
+  uv run python evals/run_complet.py relecture --config opus_low [--jeu test]  (10 réponses tirées au hasard pour Michael)
 
 Caches (hors dépôt, `evals/.cache/`) : réponses par (modèle, effort, mode, question, empreinte des passages
 envoyés et de la consigne), jugements par (juge, effort du juge, empreinte de sa consigne, question, réponse).
@@ -348,15 +348,18 @@ def rapport(secteur: Secteur, configs: list[str]) -> None:
                                                                   if k.startswith("n_")) for c in configs))
 
 
-def relecture(secteur: Secteur, config: str, n: int = 10) -> None:
-    donnees, lignes = lire_resultats(secteur, _dernier(secteur, config, "tous"))
+def relecture(secteur: Secteur, config: str, n: int = 10, jeu: str = "tous") -> Path:
+    """`jeu` : le passage dans lequel tirer (« tous » pour la v1 du dentaire, « test » pour la mesure finale v2)."""
+    donnees, lignes = lire_resultats(secteur, _dernier(secteur, config, jeu))
     jugees = [l for l in lignes if not l[1].refus]  # un refus du pipeline n'a pas de verdict du juge à relire
     tirage = random.Random(GRAINE_RELECTURE).sample(jugees, n)
     morceaux = [f"# Relecture humaine : {n} réponses tirées au hasard\n",
                 f"Configuration : `{config}` ({donnees['modele']}, effort {donnees['effort']}, seuils "
                 f"{donnees['seuils'] or 'aucun'}). Tirage : `random.Random({GRAINE_RELECTURE}).sample(jugees, {n})` "
-                f"parmi les {len(jugees)} réponses jugées (sur {len(lignes)} questions, dev et test ; les refus du pipeline, "
-                f"sans texte à juger, sont exclus), dans l'ordre du fichier de résultats.\n",
+                f"parmi les {len(jugees)} réponses jugées (sur {len(lignes)} questions, "
+                f"{'dev et test' if jeu == 'tous' else 'jeu ' + jeu} ; les refus du pipeline, "
+                f"sans texte à juger, sont exclus), dans l'ordre du fichier de résultats "
+                f"(`{_dernier(secteur, config, jeu).name}`).\n",
                 "Pour chaque réponse : lire la question, la référence, la réponse et les citations, puis cocher "
                 "**d'accord** ou **pas d'accord** avec le verdict du juge (et dire pourquoi si pas d'accord).\n"]
     for k, (q, r, j, _) in enumerate(tirage, start=1):
@@ -379,6 +382,7 @@ def relecture(secteur: Secteur, config: str, n: int = 10) -> None:
     chemin = secteur.dossier / "relecture_michael.md"
     chemin.write_text("\n".join(morceaux), encoding="utf-8")
     print(f"écrit : {chemin}")
+    return chemin
 
 
 def main() -> None:
@@ -401,6 +405,8 @@ def main() -> None:
     r.add_argument("--configs", nargs="+", default=["opus_low", "sonnet_low", "haiku"])
     rl = sous.add_parser("relecture", parents=[commun])
     rl.add_argument("--config", choices=CONFIGS, required=True)
+    rl.add_argument("--jeu", choices=("tous", "test"), default="tous",
+                    help="passage dans lequel tirer les réponses (test : mesure finale de la version 2)")
     args = ap.parse_args()
     secteur = charger_secteur(args.secteur)
     if args.action == "passer":
@@ -410,7 +416,7 @@ def main() -> None:
     elif args.action == "rapport":
         rapport(secteur, args.configs)
     else:
-        relecture(secteur, args.config)
+        relecture(secteur, args.config, jeu=args.jeu)
 
 
 if __name__ == "__main__":

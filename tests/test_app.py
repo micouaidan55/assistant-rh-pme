@@ -156,8 +156,9 @@ def test_onglets_evaluation_et_couts_lus_depuis_les_resultats(env):
     attendu = "en attente" if relecture_en_attente(DENTAIRE.resultats_md) else "faite (voir"
     assert attendu in textes
     tableaux = " ".join(df.value.to_csv() for df in _lancer().dataframe)
-    assert "Bon article retrouvé" in tableaux and "76 %" in tableaux
-    assert "0,0176 $" in tableaux
+    # Sonnet : mesure finale v2 sur test (30/11) ; Opus et Haiku : passages v1 sur toutes les questions (26/11)
+    assert "Bon article retrouvé" in tableaux and "81 %" in tableaux and "76 %" in tableaux
+    assert "0,0220 $" in tableaux
 
 
 def test_pied_de_page_source_et_licence(env):

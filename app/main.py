@@ -206,7 +206,7 @@ def _evaluation(racine: str, nom: str):
     secteur = charger_secteur(nom, racine=Path(racine))
     m = resultats.mesures(secteur, "test")
     return (m, resultats.tableau_objectifs(m), resultats.pourquoi_retenu(secteur, m), resultats.couts_par_config(m),
-            {c: len(resultats.lignes(secteur, c)) for c in m})
+            resultats.nb_questions(secteur))
 
 
 def onglet_evaluation() -> None:
@@ -219,7 +219,7 @@ def onglet_evaluation() -> None:
         st.info(f"Résultats d'évaluation absents ({e}).")
         return
     st.markdown(
-        f"Avant tout réglage, {max(nb.values())} questions ont été écrites avec leur réponse de référence, "
+        f"Avant tout réglage, {nb} questions ont été écrites avec leur réponse de référence, "
         "puis validées par Michael. Un tiers (les questions de **test**) n'a servi qu'à la mesure finale : "
         "ce sont les chiffres ci-dessous. Chaque réponse est notée par un juge (Claude Opus 5.5) qui la compare "
         "à la référence et vérifie chaque citation.")

@@ -1,5 +1,95 @@
 # Résultats de bout en bout (tâche 11, 26/11/2026)
 
+## Version 2 (30/11/2026)
+
+Mesure finale de la version 2 (moteur figé le 30/11/2026), sur les **27 questions test**, avec Claude Sonnet 5.5
+`low` : `uv run python evals/run_complet.py passer --secteur cabinet_dentaire --config sonnet_low --jeu test`
+(seuil de la fiche, 0,5636). Résultats : `secteurs/cabinet_dentaire/resultats/complet_sonnet_low_test_2026-11-30.json`.
+Mêmes questions, même juge (Opus 5.5 `low`), mêmes règles de calcul (`evals/metriques.py`) qu'en version 1.
+
+### Tableau v1 → v2 sur test (Sonnet 5.5 `low`)
+
+✗ = objectif non tenu.
+
+| Mesure | Objectif | v1 (26/11) | v2 (30/11) | Écart |
+|---|---|---|---|---|
+| Bon article retrouvé | ≥ 90 % | 76 % ✗ (16 sur 21) | 81 % ✗ (17 sur 21) | + 1 question (s07) |
+| Réponse correcte | ≥ 85 % | 86 % (18 sur 21) | 95 % (20 sur 21) | + 2 questions (s07, p01) |
+| Citations fidèles | ≥ 95 % | 97 % (63 sur 65) | 99 % (71 sur 72) | + 1,7 point |
+| Affirmations sans source | 0 | 27 ✗ (14 réponses) | 28 ✗ (13 réponses) | + 1 phrase |
+| Refus corrects | ≥ 90 % | 100 % (6 sur 6) | 100 % (6 sur 6) | = |
+| Refus à tort | ≤ 5 % | 5 % (1 sur 21) | 0 % (0 sur 21) | − 1 question (p01) |
+| Conflits bien tranchés | ≥ 80 % | 100 % (5 sur 5) | 100 % (5 sur 5) | = |
+| Coût moyen par question | ≤ 0,03 $ | 0,0176 $ (21 appels) | 0,0220 $ (22 appels) | + 25 % |
+| Temps moyen | ≤ 10 s | 3,3 s | 3,6 s | + 0,3 s |
+
+**7 objectifs sur 9 tenus, comme en v1** ; les deux manqués sont les mêmes (bon article retrouvé, affirmations sans
+source). **Non-régression vérifiée** (règle du plan : les 7 objectifs tenus en v1 restent tenus, et aucune mesure ne
+recule de plus d'une question) : aucune mesure comptée en questions ne recule ; « affirmations sans source » prend
+une phrase (27 → 28), dans la tolérance ; le coût monte de 0,0176 $ à 0,0220 $ (12 passages envoyés au lieu de 8)
+et reste sous 0,03 $.
+
+Effectifs : 21 questions comptées pour l'article, la réponse et les refus à tort (une question y vaut 4,8 points),
+6 à refuser, 5 conflits, 22 appels à Claude (les 5 autres sont refusées avant l'appel par le seuil : h01, h07, h10,
+h13, p04 ; h04 est refusée par Claude). Petits effectifs : les gains de la v2 tiennent à 1 ou 2 questions.
+
+### Ce qui a changé entre v1 et v2
+
+- **12 passages envoyés à Claude au lieu de 8** (`NB_PASSAGES = 12`, tâche 7) : le seul réglage de recherche gardé
+  sur les essais de dev des deux secteurs (contexte des passages, candidats mots-clés, reformulation, diversité par
+  niveau : essayés, non retenus). C'est lui qui fait entrer L3141-5-1 dans les passages de s07.
+- **Seuil de refus recalculé** sur dev, avec une passe sans seuil (tâche 9) : 0,5636, inchangé.
+- **Règle 7 de la consigne (« citer aussi les conclusions ») essayée puis retirée** (tâche 8) : sur dev elle
+  remplaçait des phrases sans source par des citations infidèles et faisait baisser la justesse (réponse correcte
+  90 → 83 %, citations fidèles 99 → 94 %). La consigne est celle de la v1.
+- **Détecteur affiné des affirmations sans source essayé puis retiré** : chaque version laissait passer des règles
+  déguisées, sans changer le chiffre de dev. Le détecteur est celui de la v1.
+- Modèle, juge, questions, références et corpus : inchangés.
+
+Le détail des essais est dans `secteurs/cabinet_dentaire/DECISIONS.md` (30/11/2026).
+
+### Honnêteté sur le jeu test
+
+Le jeu test du dentaire **a déjà servi une fois**, pour la mesure finale de la v1 (26/11/2026), et ses erreurs
+étaient connues (elles sont commentées plus bas). Entre v1 et v2, **rien n'a été réglé sur test** : chaque choix de la
+v2 (12 passages, seuil, règle 7, détecteur) a été mesuré et décidé sur dev seulement, et le test n'a été relancé
+qu'une fois, pour cette mesure. On ne peut pas exclure que la connaissance des erreurs de la v1 (articles manquants
+dans s07 et s34) ait orienté les pistes essayées ; c'est pourquoi ce jeu n'est plus tout à fait « neuf ». À titre
+indicatif, la même configuration fait moins bien sur dev (refus à tort 7 % ✗ et conflits 70 % ✗, 53 questions) :
+l'écart entre dev et test est dans la marge de petits effectifs.
+
+### Erreurs commentées : Sonnet 5.5 sur test (version 2)
+
+| id | Mesure ratée | Ce qui s'est passé |
+|---|---|---|
+| s34 | réponse correcte, article | Complément employeur aux indemnités journalières : conditions, taux et carence justes, mais l'allongement par ancienneté (D1226-2) manque. **Cause : recherche**, D1226-2 n'est toujours pas dans les 12 passages. Même erreur qu'en v1. |
+| c12 | citation infidèle (1 sur 4), article | Garde du dimanche : conclusion juste (volontariat de l'accord d'entreprise, qui prime via L2253-3), mais L3132-25-4 est appliqué aux gardes alors qu'il ne vise que certaines dérogations au repos dominical. L3121-11 manque dans les passages, sans effet sur la conclusion. Même erreur qu'en v1. |
+| c01 | article (2 manquants) | Salaire sous la grille : conclusion juste (la grille 2026 de la branche prime, L2253-1). Le texte d'extension de la grille et l'article 7 de l'accord (prime de stérilisation) ne sont pas dans les passages ; la réponse n'analyse pas la prime, ce que le juge juge sans effet sur la conclusion. |
+| c14 | article (1 manquant) | Heures supplémentaires : bonne application de l'accord d'entreprise (+15 % puis +50 %) via L2253-3 et L3121-33. L'article 6.1#1 de la convention (maximum de 46 heures) manque ; la réponse ne le mentionne pas. |
+
+Corrigées par rapport à la v1 : **s07** (L3141-5-1 retrouvé grâce aux 12 passages, réponse juste), **p01**
+(« Chui souvent à la bourre… » : sa meilleure note du reclasseur passe de 0,552 à 0,568, au-dessus du seuil, et la
+réponse est juste ; nous n'avons pas isolé ce qui fait bouger cette note), **s19** (plus de citation infidèle) et
+c14 (L3121-33 désormais dans les passages).
+
+### Les 28 « affirmations sans source » de Sonnet sur test (version 2)
+
+Elles viennent de 13 réponses. Relues dans la liste, elles sont des mêmes sortes qu'en v1 :
+- **conclusions appliquées au cas** après une règle citée (« Elle doit prévenir l'employeur 48 heures à l'avance. »,
+  « Il faut lui accorder 4 jours ouvrables. », « Elle peut reprendre au plus tôt à 8 h le lendemain. ») ;
+- **réserves** (« Les passages fournis ne disent rien d'un éventuel assouplissement du délai… », « Je ne peux
+  pas trancher ici l'articulation avec la convention collective… ») ;
+- **calculs** sur le cas posé (« Pour 45 heures, l'assistante a 10 heures supplémentaires… ») ;
+- **un artefact du découpage en phrases** : 5 des 28 viennent de s40, où « L. 2232-23 » est coupé après « L. » et
+  produit des morceaux comme « L'article L. » ou « 2232-23). ».
+
+Une phrase du lot donne une information de fait absente des textes (s13 : « Votre cabinet étant ouvert du lundi au
+samedi… ») ; le juge la note sans effet sur la conclusion. L'objectif « 0 » reste manqué au sens du détecteur.
+
+## Version 1 (26/11/2026)
+
+Les sections suivantes sont celles de la version 1, gardées telles quelles.
+
 ## En bref
 
 - **Modèle retenu : Claude Sonnet 5.5, effort `low`** (`config.MODELE_RETENU`, `config.EFFORT_RETENU`), avec le

@@ -1,4 +1,4 @@
-"""Chiffres des onglets Évaluation et Coûts d'un secteur, lus dans `secteurs/<nom>/resultats/complet_*_tous_*.json`
+"""Chiffres des onglets Évaluation et Coûts d'un secteur, lus dans `secteurs/<nom>/resultats/complet_*_{tous,test}_*.json`
 et `secteurs/<nom>/RESULTATS.md` (rien n'est recopié à la main)."""
 
 import re
@@ -7,7 +7,7 @@ from pathlib import Path
 from assistant_rh.config import EFFORT_RETENU, MODELE_RETENU
 from assistant_rh.secteur import Secteur
 from evals.metriques import calculer_metriques
-from evals.run_complet import CONFIGS, OBJECTIFS, lire_resultats, tient
+from evals.run_complet import CONFIGS, OBJECTIFS, _questions, lire_resultats, tient
 
 ORDRE = ["opus_low", "sonnet_low", "haiku", "opus_medium"]
 NOMS_MODELES = {"claude-opus-5-5": "Claude Opus 5.5", "claude-sonnet-5-5": "Claude Sonnet 5.5",
@@ -38,13 +38,23 @@ def nom_config(config: str) -> str:
 
 
 def fichiers(secteur: Secteur) -> dict[str, Path]:
-    """Dernier fichier complet sur toutes les questions, par configuration, dans l'ordre d'affichage."""
-    trouves = {}
-    for f in sorted(secteur.resultats_dir.glob("complet_*_tous_2*.json")):
-        m = re.fullmatch(r"complet_(.+)_tous_[\d-]+\.json", f.name)
+    """Dernier fichier complet par configuration, dans l'ordre d'affichage : passage sur toutes les questions
+    (`complet_<config>_tous_<date>.json`) ou sur le seul jeu test (`complet_<config>_test_<date>.json`, mesure finale
+    de la version 2). Le plus récent gagne ; à date égale, celui sur toutes les questions. Les essais nommés
+    (`..._dev_sans_seuil_...`) ne sont pas lus."""
+    trouves: dict[str, tuple[str, int, Path]] = {}
+    for f in secteur.resultats_dir.glob("complet_*_2*.json"):
+        m = re.fullmatch(r"complet_(.+)_(tous|test)_(\d{4}-\d{2}-\d{2})\.json", f.name)
         if m and m.group(1) in CONFIGS:
-            trouves[m.group(1)] = f
-    return {c: trouves[c] for c in sorted(trouves, key=lambda c: ORDRE.index(c) if c in ORDRE else 99)}
+            rang = (m.group(3), m.group(2) == "tous", f)
+            if m.group(1) not in trouves or rang[:2] > trouves[m.group(1)][:2]:
+                trouves[m.group(1)] = rang
+    return {c: trouves[c][2] for c in sorted(trouves, key=lambda c: ORDRE.index(c) if c in ORDRE else 99)}
+
+
+def nb_questions(secteur: Secteur) -> int:
+    """Nombre de questions validées du secteur (dev et test), quel que soit le jeu des fichiers de résultats."""
+    return len(_questions(secteur, "tous")[1])
 
 
 def disponibles(secteur: Secteur) -> bool:
@@ -102,8 +112,9 @@ def pourquoi_retenu(secteur: Secteur, m: dict[str, dict]) -> str:
     tenus = {k: objectifs_tenus(v) for k, v in m.items()}
     autres = ", ".join(f"{nom_config(k)} : {n}" for k, n in tenus.items() if k != c)
     return (f"**Modèle retenu : {nom_config(c)}.** Règle : le moins cher qui tient tous les objectifs, sinon "
-            f"celui qui en tient le plus. Il en tient **{tenus[c]} sur {len(OBJECTIFS)}** sur les questions de test "
-            f"(les autres : {autres}), pour **{fmt('cout_moyen_usd', m[c]['cout_moyen_usd'])}** par question.")
+            f"celui qui en tient le plus. Il en tient **{tenus[c]} sur {len(OBJECTIFS)}** sur les questions de test"
+            f"{f' (les autres : {autres})' if autres else ''}, pour "
+            f"**{fmt('cout_moyen_usd', m[c]['cout_moyen_usd'])}** par question.")
 
 
 def relecture_en_attente(chemin: Path) -> bool:

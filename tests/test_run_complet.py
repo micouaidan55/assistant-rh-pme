@@ -104,3 +104,12 @@ def test_dernier_lit_un_essai_nomme(tmp_path):
         (tmp_path / nom).write_text("{}", encoding="utf-8")
     assert run_complet._dernier(_S, "sonnet_low", "dev").name == "complet_sonnet_low_dev_2026-11-29.json"
     assert run_complet._dernier(_S, "sonnet_low", "dev", "sans_seuil").name.startswith("complet_sonnet_low_dev_sans_seuil")
+
+
+def test_dernier_distingue_le_jeu_test_de_tous(tmp_path):
+    class _S:
+        resultats_dir = tmp_path
+    for nom in ("complet_sonnet_low_tous_2026-11-26.json", "complet_sonnet_low_test_2026-11-30.json"):
+        (tmp_path / nom).write_text("{}", encoding="utf-8")
+    assert run_complet._dernier(_S, "sonnet_low", "test").name == "complet_sonnet_low_test_2026-11-30.json"
+    assert run_complet._dernier(_S, "sonnet_low", "tous").name == "complet_sonnet_low_tous_2026-11-26.json"
